@@ -11,6 +11,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
 import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
+import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
@@ -27,6 +28,7 @@ import com.viktormykhailiv.kmp.health.aggregate.BloodPressureAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BodyFatAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BodyTemperatureAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.CyclingPedalingCadenceAggregatedRecord
@@ -46,6 +48,7 @@ import com.viktormykhailiv.kmp.health.records.DistanceRecord
 import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
+import com.viktormykhailiv.kmp.health.records.HeartRateVariabilityRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
@@ -235,6 +238,23 @@ suspend fun HealthManager.readHeartRate(
         endTime = endTime,
         type = HeartRate,
     ).map { it.filterIsInstance<HeartRateRecord>() }
+
+/**
+ * Reads [HeartRateVariabilityRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a list of [HeartRateVariabilityRecord]s.
+ */
+suspend fun HealthManager.readHeartRateVariability(
+    startTime: Instant,
+    endTime: Instant,
+): Result<List<HeartRateVariabilityRecord>> =
+    readData(
+        startTime = startTime,
+        endTime = endTime,
+        type = HeartRateVariability,
+    ).map { it.filterIsInstance<HeartRateVariabilityRecord>() }
 
 /**
  * Reads [HeightRecord]s within the specified time range.
@@ -562,6 +582,23 @@ suspend fun HealthManager.aggregateHeartRate(
     ).mapCatching { it as HeartRateAggregatedRecord }
 
 /**
+ * Aggregates [HeartRateVariabilityRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a [HeartRateVariabilityAggregatedRecord].
+ */
+suspend fun HealthManager.aggregateHeartRateVariability(
+    startTime: Instant,
+    endTime: Instant,
+): Result<HeartRateVariabilityAggregatedRecord> =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = HeartRateVariability,
+    ).mapCatching { it as HeartRateVariabilityAggregatedRecord }
+
+/**
  * Aggregates [HeightRecord]s within the specified time range.
  *
  * @param startTime The start time of the range (inclusive).
@@ -841,6 +878,26 @@ suspend fun HealthManager.aggregateHeartRateGroupByDuration(
         sliceWidth = sliceWidth,
         type = HeartRate,
     ).map { it.filterIsInstance<HeartRateAggregatedRecord>() }
+
+/**
+ * Slices [HeartRateVariabilityRecord]s aggregate data within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @param sliceWidth The width of an individual slice of [startTime, endTime).
+ * @return A [Result] containing a [HeartRateVariabilityAggregatedRecord].
+ */
+suspend fun HealthManager.aggregateHeartRateVariabilityGroupByDuration(
+    startTime: Instant,
+    endTime: Instant,
+    sliceWidth: Duration,
+): Result<List<HeartRateVariabilityAggregatedRecord>> =
+    aggregateGroupByDuration(
+        startTime = startTime,
+        endTime = endTime,
+        sliceWidth = sliceWidth,
+        type = HeartRateVariability,
+    ).map { it.filterIsInstance<HeartRateVariabilityAggregatedRecord>() }
 
 /**
  * Slices [HeightRecord]s aggregate data within the specified time range.

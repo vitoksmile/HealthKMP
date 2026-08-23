@@ -18,6 +18,7 @@ import androidx.health.connect.client.time.TimeRangeFilter
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyFat
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
+import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.region.RegionalPreferences
 import com.viktormykhailiv.kmp.health.region.TemperatureRegionalPreference
@@ -248,6 +249,7 @@ class HealthConnectManager(
         BloodGlucose -> aggregateBloodGlucose(startTime = startTime, endTime = endTime)
         BodyFat -> aggregateBodyFat(startTime = startTime, endTime = endTime)
         BodyTemperature -> aggregateBodyTemperature(startTime = startTime, endTime = endTime)
+        HeartRateVariability -> aggregateHeartRateVariability(startTime = startTime, endTime = endTime)
         LeanBodyMass -> aggregateLeanBodyMass(startTime = startTime, endTime = endTime)
         else -> throw IllegalArgumentException("Unsupported custom aggregate type: $type")
     }

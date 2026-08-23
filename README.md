@@ -33,6 +33,7 @@ Note that for Android, the target device **needs** to have [Google Fit](https://
 - Distance
 - Exercise (segments, laps, routes)
 - Heart rate
+- Heart rate variability*
 - Height
 - Lean body mass
 - Menstruation
@@ -43,6 +44,8 @@ Note that for Android, the target device **needs** to have [Google Fit](https://
 - Sleep
 - Steps
 - Weight
+
+> \* **Note on Heart rate variability (HRV)**: Android Health Connect measures HRV using the RMSSD calculation method ($ms$), whereas Apple HealthKit measures HRV using the SDNN calculation method ($ms$). Both are exposed via `HeartRateVariabilityRecord`.
 
 ## Supported units
 

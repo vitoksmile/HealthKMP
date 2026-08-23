@@ -39,6 +39,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
 import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
+import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
@@ -60,6 +61,8 @@ import com.viktormykhailiv.kmp.health.sample.dataType.CyclingPedalingCadenceScre
 import com.viktormykhailiv.kmp.health.sample.dataType.DistanceScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.ExerciseScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.HeartRateScreen
+import com.viktormykhailiv.kmp.health.sample.dataType.HeartRateVariabilityScreen
+import com.viktormykhailiv.kmp.health.sample.dataType.RestingHeartRateScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.HeightScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.LeanBodyMassScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.MenstruationFlowScreen
@@ -94,6 +97,7 @@ fun SampleApp() {
             Distance,
             Exercise(),
             HeartRate,
+            HeartRateVariability,
             Height,
             LeanBodyMass,
             MenstruationFlow,
@@ -118,12 +122,14 @@ fun SampleApp() {
             Distance,
             Exercise(),
             HeartRate,
+            HeartRateVariability,
             Height,
             LeanBodyMass,
             MenstruationFlow,
             MenstruationPeriod,
             OvulationTest,
             Power,
+            RestingHeartRate,
             SexualActivity,
             Sleep,
             Steps,
@@ -319,6 +325,7 @@ fun SampleApp() {
                                         "Distance" to NavDestinations.Distance,
                                         "Exercise" to NavDestinations.Exercise,
                                         "Heart rate" to NavDestinations.HeartRate,
+                                        "Heart rate variability" to NavDestinations.HeartRateVariability,
                                         "Height" to NavDestinations.Height,
                                         "Lean body mass" to NavDestinations.LeanBodyMass,
                                         "Menstruation flow" to NavDestinations.MenstruationFlow,
@@ -351,6 +358,7 @@ fun SampleApp() {
                 composable<NavDestinations.Distance> { DistanceScreen() }
                 composable<NavDestinations.Exercise> { ExerciseScreen() }
                 composable<NavDestinations.HeartRate> { HeartRateScreen() }
+                composable<NavDestinations.HeartRateVariability> { HeartRateVariabilityScreen() }
                 composable<NavDestinations.Height> { HeightScreen() }
                 composable<NavDestinations.LeanBodyMass> { LeanBodyMassScreen() }
                 composable<NavDestinations.MenstruationFlow> { MenstruationFlowScreen() }

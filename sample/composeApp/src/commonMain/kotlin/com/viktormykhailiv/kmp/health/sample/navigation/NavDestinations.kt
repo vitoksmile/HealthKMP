@@ -35,6 +35,9 @@ sealed interface NavDestinations {
     data object HeartRate : NavDestinations
 
     @Serializable
+    data object HeartRateVariability : NavDestinations
+
+    @Serializable
     data object Height : NavDestinations
 
     @Serializable

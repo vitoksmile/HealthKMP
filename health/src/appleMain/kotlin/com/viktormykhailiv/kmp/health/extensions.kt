@@ -8,6 +8,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.BodyFat
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
 import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
+import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
@@ -24,6 +25,7 @@ import com.viktormykhailiv.kmp.health.aggregate.BodyFatAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BodyTemperatureAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.CyclingPedalingCadenceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
@@ -328,6 +330,17 @@ suspend fun SwiftHealthManager.aggregateHeartRate(
         endTime = endTime,
         type = HeartRate,
     ) as HeartRateAggregatedRecord
+
+@Throws(Throwable::class)
+suspend fun SwiftHealthManager.aggregateHeartRateVariability(
+    startTime: NSDate,
+    endTime: NSDate,
+): HeartRateVariabilityAggregatedRecord =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = HeartRateVariability,
+    ) as HeartRateVariabilityAggregatedRecord
 
 @Throws(Throwable::class)
 suspend fun SwiftHealthManager.aggregateHeight(

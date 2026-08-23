@@ -14,6 +14,8 @@ import com.viktormykhailiv.kmp.health.records.ExerciseSegment
 import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseType
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
+import com.viktormykhailiv.kmp.health.records.HeartRateVariabilityRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.MealType
@@ -56,6 +58,8 @@ import androidx.health.connect.client.records.ExerciseRouteResult as HCExerciseR
 import androidx.health.connect.client.records.ExerciseSegment as HCExerciseSegment
 import androidx.health.connect.client.records.ExerciseSessionRecord as HCExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord as HCHeartRateRecord
+import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord as HCHeartRateVariabilityRmssdRecord
+import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestingHeartRateRecord
 import androidx.health.connect.client.records.HeightRecord as HCHeightRecord
 import androidx.health.connect.client.records.LeanBodyMassRecord as HCLeanBodyMassRecord
 import androidx.health.connect.client.records.MealType as HCMealType
@@ -354,6 +358,13 @@ internal fun HealthRecord.toHCRecord(
                 beatsPerMinute = sample.beatsPerMinute.toLong(),
             )
         },
+        metadata = record.metadata.toHCMetadata(),
+    )
+
+    is HeartRateVariabilityRecord -> HCHeartRateVariabilityRmssdRecord(
+        time = record.time.toJavaInstant(),
+        zoneOffset = null,
+        heartRateVariabilityMillis = record.heartRateVariabilityMillis,
         metadata = record.metadata.toHCMetadata(),
     )
 
@@ -783,6 +794,12 @@ internal fun HCRecord.toHealthRecord(
                 beatsPerMinute = sample.beatsPerMinute.toInt(),
             )
         },
+        metadata = record.metadata.toMetadata(),
+    )
+
+    is HCHeartRateVariabilityRmssdRecord -> HeartRateVariabilityRecord(
+        time = record.time.toKotlinInstant(),
+        heartRateVariabilityMillis = record.heartRateVariabilityMillis,
         metadata = record.metadata.toMetadata(),
     )
 

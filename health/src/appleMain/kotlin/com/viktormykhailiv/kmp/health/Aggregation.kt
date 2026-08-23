@@ -11,6 +11,8 @@ import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
 import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
+import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
@@ -30,6 +32,8 @@ import com.viktormykhailiv.kmp.health.aggregate.CyclingPedalingCadenceAggregated
 import com.viktormykhailiv.kmp.health.aggregate.DistanceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
@@ -55,6 +59,8 @@ import platform.HealthKit.HKQuantityTypeIdentifierCyclingCadence
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingPower
 import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
+import platform.HealthKit.HKQuantityTypeIdentifierHeartRateVariabilitySDNN
+import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
 import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
@@ -97,6 +103,9 @@ internal fun HealthDataType.toHKQuantityType(): List<HKQuantityType?> = when (th
 
     HeartRate ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierHeartRate))
+
+    HeartRateVariability ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierHeartRateVariabilitySDNN))
 
     Height ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierHeight))
@@ -161,6 +170,9 @@ internal fun HealthDataType.toHKStatisticOptions(): HKStatisticsOptions = when (
         discreteStatisticsOptions()
 
     HeartRate ->
+        discreteStatisticsOptions()
+
+    HeartRateVariability ->
         discreteStatisticsOptions()
 
     Height ->
@@ -300,6 +312,16 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
             )
         }
 
+        HKQuantityTypeIdentifierHeartRateVariabilitySDNN -> {
+            HeartRateVariabilityAggregatedRecord(
+                startTime = record.startDate.toKotlinInstant(),
+                endTime = record.endDate.toKotlinInstant(),
+                avg = record.averageQuantity().heartRateVariabilityValue,
+                min = record.minimumQuantity().heartRateVariabilityValue,
+                max = record.maximumQuantity().heartRateVariabilityValue,
+            )
+        }
+
         HKQuantityTypeIdentifierHeight -> {
             HeightAggregatedRecord(
                 startTime = record.startDate.toKotlinInstant(),
@@ -337,6 +359,16 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
                 avg = record.averageQuantity().wattValue.watts,
                 min = record.minimumQuantity().wattValue.watts,
                 max = record.maximumQuantity().wattValue.watts,
+            )
+        }
+
+        HKQuantityTypeIdentifierRestingHeartRate -> {
+            RestingHeartRateAggregatedRecord(
+                startTime = record.startDate.toKotlinInstant(),
+                endTime = record.endDate.toKotlinInstant(),
+                avg = record.averageQuantity().heartRateValue,
+                min = record.minimumQuantity().heartRateValue,
+                max = record.maximumQuantity().heartRateValue,
             )
         }
 

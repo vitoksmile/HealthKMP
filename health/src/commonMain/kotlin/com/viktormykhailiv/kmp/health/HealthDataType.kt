@@ -48,6 +48,9 @@ sealed interface HealthDataType {
     /** Heart rate measurement in beats per minute. */
     data object HeartRate : HealthDataType
 
+    /** Heart rate variability measurement in milliseconds. */
+    data object HeartRateVariability : HealthDataType
+
     /** Height measurement. */
     data object Height : HealthDataType
 

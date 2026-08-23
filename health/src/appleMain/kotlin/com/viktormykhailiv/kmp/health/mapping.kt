@@ -16,6 +16,8 @@ import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseType
 import com.viktormykhailiv.kmp.health.units.Energy
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
+import com.viktormykhailiv.kmp.health.records.HeartRateVariabilityRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
@@ -94,9 +96,10 @@ import platform.HealthKit.HKQuantityTypeIdentifierBodyTemperature
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingCadence
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingPower
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
+import platform.HealthKit.HKQuantityTypeIdentifierHeartRateVariabilitySDNN
+import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
-import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
 import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
 import platform.HealthKit.HKUnit
@@ -342,6 +345,16 @@ internal fun HealthRecord.toHKObjects(): List<HKObject>? {
             }.filterNotNull()
         }
 
+        is HeartRateVariabilityRecord -> {
+            quantityTypeIdentifier = HKQuantityTypeIdentifierHeartRateVariabilitySDNN
+            quantity = HKQuantity.quantityWithUnit(
+                unit = millisecondUnit,
+                doubleValue = record.heartRateVariabilityMillis,
+            )
+            startDate = record.time.toNSDate()
+            endDate = record.time.toNSDate()
+        }
+
         is HeightRecord -> {
             quantityTypeIdentifier = HKQuantityTypeIdentifierHeight
             quantity = HKQuantity.quantityWithUnit(
@@ -448,20 +461,13 @@ internal fun HealthRecord.toHKObjects(): List<HKObject>? {
         }
 
         is RestingHeartRateRecord -> {
-            return listOf(
-                HKQuantitySample.quantitySampleWithType(
-                    quantityType = HKQuantityType.quantityTypeForIdentifier(
-                        HKQuantityTypeIdentifierRestingHeartRate
-                    )!!,
-                    quantity = HKQuantity.quantityWithUnit(
-                        unit = heartRateUnit,
-                        doubleValue = record.beatsPerMinute.toDouble(),
-                    ),
-                    startDate = record.time.toNSDate(),
-                    endDate = record.time.toNSDate(),
-                    metadata = metadata,
-                )
+            quantityTypeIdentifier = HKQuantityTypeIdentifierRestingHeartRate
+            quantity = HKQuantity.quantityWithUnit(
+                unit = heartRateUnit,
+                doubleValue = record.beatsPerMinute.toDouble(),
             )
+            startDate = record.time.toNSDate()
+            endDate = record.time.toNSDate()
         }
 
         is SexualActivityRecord -> {
@@ -569,8 +575,8 @@ internal fun List<HKCategorySample>.toHealthRecords(): List<HealthRecord> {
             if (samples.isNotEmpty()) {
                 var periodStartedAt = samples.first().startDate.toKotlinInstant()
                 val timeZone = TimeZone.currentSystemDefault()
-                for (i in 0 until samples.size) {
-                    val sample = samples[i]
+                for ((i, element) in samples.withIndex()) {
+                    val sample = element
                     if (i > 0) {
                         val previousDate = samples[i - 1].startDate.toKotlinInstant().midnight()
                         val currentDate = sample.startDate.toKotlinInstant().midnight()
@@ -805,6 +811,16 @@ internal suspend fun List<HKQuantitySample>.toHealthRecord(
             }.group(metadata)
         }
 
+        HKQuantityTypeIdentifierHeartRateVariabilitySDNN -> {
+            map { sample ->
+                HeartRateVariabilityRecord(
+                    time = sample.startDate.toKotlinInstant(),
+                    heartRateVariabilityMillis = sample.quantity.heartRateVariabilityValue,
+                    metadata = sample.toMetadata(),
+                )
+            }
+        }
+
         HKQuantityTypeIdentifierHeight -> {
             map { sample ->
                 HeightRecord(
@@ -876,6 +892,16 @@ internal suspend fun List<HKQuantitySample>.toHealthRecord(
                         )
                     )
                 }
+        }
+
+        HKQuantityTypeIdentifierRestingHeartRate -> {
+            map { sample ->
+                RestingHeartRateRecord(
+                    time = sample.startDate.toKotlinInstant(),
+                    beatsPerMinute = sample.quantity.heartRateValue.toInt(),
+                    metadata = sample.toMetadata(),
+                )
+            }
         }
 
         else -> emptyList()
@@ -993,6 +1019,12 @@ internal val HKQuantity?.heartRateValue: Long
 
 private val heartRateUnit: HKUnit
     get() = HKUnit.countUnit().unitDividedByUnit(HKUnit.minuteUnit())
+
+internal val HKQuantity?.heartRateVariabilityValue: Double
+    get() = this?.doubleValueForUnit(millisecondUnit) ?: 0.0
+
+private val millisecondUnit: HKUnit
+    get() = HKUnit.unitFromString("ms")
 
 internal val HKQuantity?.heightValue: Length
     get() = Length.meters(

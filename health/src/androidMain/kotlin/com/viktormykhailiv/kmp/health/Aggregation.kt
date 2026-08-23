@@ -22,6 +22,8 @@ import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
 import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
+import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
@@ -41,6 +43,8 @@ import com.viktormykhailiv.kmp.health.aggregate.BodyTemperatureAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.CyclingPedalingCadenceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.DistanceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
@@ -74,7 +78,9 @@ internal val HealthDataType.isCustomAggregate: Boolean
         BloodGlucose,
         BodyFat,
         BodyTemperature,
-        LeanBodyMass -> true
+        HeartRateVariability,
+        LeanBodyMass,
+            -> true
 
         else -> false
     }
@@ -113,7 +119,7 @@ internal fun HealthDataType.toAggregateMetrics(): Set<AggregateMetric<Any>> = wh
         setOf(
             CyclingPedalingCadenceRecord.RPM_AVG,
             CyclingPedalingCadenceRecord.RPM_MIN,
-            CyclingPedalingCadenceRecord.RPM_MAX
+            CyclingPedalingCadenceRecord.RPM_MAX,
         )
 
     is Exercise ->
@@ -121,6 +127,9 @@ internal fun HealthDataType.toAggregateMetrics(): Set<AggregateMetric<Any>> = wh
 
     HeartRate ->
         setOf(HeartRateRecord.BPM_AVG, HeartRateRecord.BPM_MIN, HeartRateRecord.BPM_MAX)
+
+    HeartRateVariability ->
+        throw IllegalArgumentException("Aggregated HeartRateVariability is not supported and must be aggregated manually")
 
     Height ->
         setOf(HeightRecord.HEIGHT_AVG, HeightRecord.HEIGHT_MIN, HeightRecord.HEIGHT_MAX)
@@ -241,6 +250,9 @@ internal fun AggregationResult.toHealthAggregatedRecord(
             max = get(HeartRateRecord.BPM_MAX) ?: 0L,
         )
     }
+
+    is HeartRateVariability ->
+        throw IllegalArgumentException("Aggregated HeartRateVariability is not supported and must be aggregated manually")
 
     is Height -> {
         HeightAggregatedRecord(
@@ -398,5 +410,22 @@ internal suspend fun HealthConnectManager.aggregateLeanBodyMass(
             max = Mass.kilograms(
                 records.maxOfOrNull { it.mass.inKilograms } ?: 0.0
             ),
+        )
+    }.getOrThrow()
+
+internal suspend fun HealthConnectManager.aggregateHeartRateVariability(
+    startTime: Instant,
+    endTime: Instant,
+): HeartRateVariabilityAggregatedRecord =
+    readHeartRateVariability(
+        startTime = startTime,
+        endTime = endTime,
+    ).mapCatching { records ->
+        HeartRateVariabilityAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            avg = records.map { it.heartRateVariabilityMillis }.average(),
+            min = records.minOfOrNull { it.heartRateVariabilityMillis } ?: 0.0,
+            max = records.maxOfOrNull { it.heartRateVariabilityMillis } ?: 0.0,
         )
     }.getOrThrow()

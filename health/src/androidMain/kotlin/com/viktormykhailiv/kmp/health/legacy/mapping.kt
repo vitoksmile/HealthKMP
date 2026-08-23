@@ -16,6 +16,8 @@ import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
 import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
+import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
@@ -117,6 +119,9 @@ internal fun List<DataPoint>.toHealthRecords(type: HealthDataType): List<HealthR
                 )
             }
         }
+
+        is HeartRateVariability ->
+            throw IllegalArgumentException("HeartRateVariability is not supported")
 
         is Height -> {
             map { dataPoint ->

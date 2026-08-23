@@ -12,6 +12,8 @@ import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
 import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
+import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
@@ -62,6 +64,8 @@ internal fun HealthDataType.toDataType(): DataType = when (this) {
     is Exercise -> throw IllegalArgumentException("Exercise is not supported")
 
     is HeartRate -> DataType.TYPE_HEART_RATE_BPM
+
+    is HeartRateVariability -> throw IllegalArgumentException("HeartRateVariability is not supported")
 
     is Height -> DataType.TYPE_HEIGHT
 

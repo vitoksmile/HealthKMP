@@ -9,6 +9,7 @@ struct DataTypesView : View {
     let navigateToDistance: () -> Void
     let navigateToExercise: () -> Void
     let navigateToHeartRate: () -> Void
+    let navigateToHeartRateVariability: () -> Void
     let navigateToHeight: () -> Void
     let navigateToRestingHeartRate: () -> Void
     let navigateToSleep: () -> Void
@@ -44,6 +45,10 @@ struct DataTypesView : View {
             navigateToHeartRate()
         }
         
+        Button("Heart rate variability") {
+            navigateToHeartRateVariability()
+        }
+        
         Button("Height") {
             navigateToHeight()
         }
@@ -75,6 +80,8 @@ struct DataTypesView : View {
         navigateToDistance: {},
         navigateToExercise: {},
         navigateToHeartRate: {},
+        navigateToHeartRateVariabilityRmssd: {},
+        navigateToRestingHeartRate: {},
         navigateToHeight: {},
         navigateToRestingHeartRate: {},
         navigateToSleep: {},

@@ -12,6 +12,8 @@ import com.viktormykhailiv.kmp.health.records.ExerciseSegment
 import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseType
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
+import com.viktormykhailiv.kmp.health.records.HeartRateVariabilityRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
@@ -47,6 +49,8 @@ import androidx.health.connect.client.records.CyclingPedalingCadenceRecord as HC
 import androidx.health.connect.client.records.DistanceRecord as HCDistanceRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord as HCExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord as HCHeartRateRecord
+import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord as HCHeartRateVariabilityRmssdRecord
+import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestingHeartRateRecord
 import androidx.health.connect.client.records.HeightRecord as HCHeightRecord
 import androidx.health.connect.client.records.LeanBodyMassRecord as HCLeanBodyMassRecord
 import androidx.health.connect.client.records.MenstruationFlowRecord as HCMenstruationFlowRecord
@@ -239,6 +243,20 @@ class MappingTest {
     }
 
     @Test
+    fun heartRateVariabilityMapping() {
+        val common = HeartRateVariabilityRecord(
+            time = time,
+            heartRateVariabilityMillis = 45.0,
+            metadata = metadata
+        )
+        val hc = common.toHCRecord(tempPreference) as HCHeartRateVariabilityRmssdRecord
+        assertEquals(45.0, hc.heartRateVariabilityMillis)
+
+        val mappedBack = hc.toHealthRecord(tempPreference) as HeartRateVariabilityRecord
+        assertEquals(common.heartRateVariabilityMillis, mappedBack.heartRateVariabilityMillis)
+    }
+
+    @Test
     fun heightMapping() {
         val common = HeightRecord(time = time, height = 1.8.meters, metadata = metadata)
         val hc = common.toHCRecord(tempPreference) as HCHeightRecord
@@ -317,6 +335,20 @@ class MappingTest {
 
         val mappedBack = hc.toHealthRecord(tempPreference) as PowerRecord
         assertEquals(common.samples, mappedBack.samples)
+    }
+
+    @Test
+    fun restingHeartRateMapping() {
+        val common = RestingHeartRateRecord(
+            time = time,
+            beatsPerMinute = 62,
+            metadata = metadata
+        )
+        val hc = common.toHCRecord(tempPreference) as HCRestingHeartRateRecord
+        assertEquals(62, hc.beatsPerMinute)
+
+        val mappedBack = hc.toHealthRecord(tempPreference) as RestingHeartRateRecord
+        assertEquals(common.beatsPerMinute, mappedBack.beatsPerMinute)
     }
 
     @Test

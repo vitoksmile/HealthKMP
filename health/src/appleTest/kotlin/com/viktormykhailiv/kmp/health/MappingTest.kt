@@ -15,6 +15,8 @@ import com.viktormykhailiv.kmp.health.records.ExerciseSegment
 import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseType
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
+import com.viktormykhailiv.kmp.health.records.HeartRateVariabilityRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
@@ -253,6 +255,22 @@ class MappingTest {
     }
 
     @Test
+    fun heartRateVariabilityMapping() = runTest {
+        val common = HeartRateVariabilityRecord(
+            time = time,
+            heartRateVariabilityMillis = 45.0,
+            metadata = metadata
+        )
+        val hkList = common.toHKObjects()!!
+        val hk = hkList.first() as HKQuantitySample
+        val msUnit = HKUnit.unitFromString("ms")
+        assertEquals(45.0, hk.quantity.doubleValueForUnit(msUnit))
+
+        val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as HeartRateVariabilityRecord
+        assertEquals(common.heartRateVariabilityMillis, mappedBack.heartRateVariabilityMillis)
+    }
+
+    @Test
     fun heightMapping() = runTest {
         val common = HeightRecord(time = time, height = 1.8.meters, metadata = metadata)
         val hkList = common.toHKObjects()!!
@@ -334,6 +352,22 @@ class MappingTest {
 
         val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as PowerRecord
         assertEquals(common.samples, mappedBack.samples)
+    }
+
+    @Test
+    fun restingHeartRateMapping() = runTest {
+        val common = RestingHeartRateRecord(
+            time = time,
+            beatsPerMinute = 62,
+            metadata = metadata
+        )
+        val hkList = common.toHKObjects()!!
+        val hk = hkList.first() as HKQuantitySample
+        val heartRateUnit = HKUnit.countUnit().unitDividedByUnit(HKUnit.minuteUnit())
+        assertEquals(62.0, hk.quantity.doubleValueForUnit(heartRateUnit))
+
+        val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as RestingHeartRateRecord
+        assertEquals(common.beatsPerMinute, mappedBack.beatsPerMinute)
     }
 
     @Test
