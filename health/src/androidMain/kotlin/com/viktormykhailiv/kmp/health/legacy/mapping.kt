@@ -23,6 +23,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
+import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
 import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
@@ -146,6 +147,9 @@ internal fun List<DataPoint>.toHealthRecords(type: HealthDataType): List<HealthR
 
         is OvulationTest ->
             throw IllegalArgumentException("OvulationTest is not supported")
+
+        is OxygenSaturation ->
+            throw IllegalArgumentException("OxygenSaturation is not supported")
 
         is Power ->
             throw IllegalArgumentException("Power is not supported")

@@ -5,7 +5,7 @@ import kotlin.jvm.JvmSynthetic
 /**
  * Represents a value as a percentage, not a fraction - for example 100%, 89.62%, etc.
  */
-data class Percentage internal constructor(
+data class Percentage(
     val value: Double,
 ) : Comparable<Percentage> {
 

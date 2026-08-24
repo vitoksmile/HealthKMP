@@ -17,6 +17,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
+import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
 import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
@@ -31,6 +32,7 @@ import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.OxygenSaturationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.CyclingPedalingCadenceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.DistanceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
@@ -54,6 +56,7 @@ import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
+import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
 import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
@@ -340,6 +343,23 @@ suspend fun HealthManager.readOvulationTest(
         endTime = endTime,
         type = OvulationTest,
     ).map { it.filterIsInstance<OvulationTestRecord>() }
+
+/**
+ * Reads [OxygenSaturationRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a list of [OxygenSaturationRecord]s.
+ */
+suspend fun HealthManager.readOxygenSaturation(
+    startTime: Instant,
+    endTime: Instant,
+): Result<List<OxygenSaturationRecord>> =
+    readData(
+        startTime = startTime,
+        endTime = endTime,
+        type = OxygenSaturation,
+    ).map { it.filterIsInstance<OxygenSaturationRecord>() }
 
 /**
  * Reads [PowerRecord]s within the specified time range.
@@ -631,6 +651,23 @@ suspend fun HealthManager.aggregateLeanBodyMass(
         endTime = endTime,
         type = LeanBodyMass,
     ).mapCatching { it as LeanBodyMassAggregatedRecord }
+
+/**
+ * Aggregates [OxygenSaturationRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing an [OxygenSaturationAggregatedRecord].
+ */
+suspend fun HealthManager.aggregateOxygenSaturation(
+    startTime: Instant,
+    endTime: Instant,
+): Result<OxygenSaturationAggregatedRecord> =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = OxygenSaturation,
+    ).mapCatching { it as OxygenSaturationAggregatedRecord }
 
 /**
  * Aggregates [PowerRecord]s within the specified time range.
@@ -938,6 +975,26 @@ suspend fun HealthManager.aggregateLeanBodyMassGroupByDuration(
         sliceWidth = sliceWidth,
         type = LeanBodyMass,
     ).map { it.filterIsInstance<LeanBodyMassAggregatedRecord>() }
+
+/**
+ * Slices [OxygenSaturationRecord]s aggregate data within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @param sliceWidth The width of an individual slice of [startTime, endTime).
+ * @return A [Result] containing a list of [OxygenSaturationAggregatedRecord]s.
+ */
+suspend fun HealthManager.aggregateOxygenSaturationGroupByDuration(
+    startTime: Instant,
+    endTime: Instant,
+    sliceWidth: Duration,
+): Result<List<OxygenSaturationAggregatedRecord>> =
+    aggregateGroupByDuration(
+        startTime = startTime,
+        endTime = endTime,
+        sliceWidth = sliceWidth,
+        type = OxygenSaturation,
+    ).map { it.filterIsInstance<OxygenSaturationAggregatedRecord>() }
 
 /**
  * Slices [PowerRecord]s aggregate data within the specified time range.

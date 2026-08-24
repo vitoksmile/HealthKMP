@@ -18,87 +18,6 @@ class InstantaneousRecordsTest {
     private val metadata = Metadata.unknownRecordingMethod()
 
     @Test
-    fun weightRecord_validation() {
-        val record = WeightRecord(time = time, weight = 70.kilograms, metadata = metadata)
-        assertEquals(70.kilograms, record.weight)
-
-        assertFailsWith<IllegalArgumentException> {
-            WeightRecord(time = time, weight = (-1).kilograms, metadata = metadata)
-        }
-        assertFailsWith<IllegalArgumentException> {
-            WeightRecord(time = time, weight = 1001.kilograms, metadata = metadata)
-        }
-    }
-
-    @Test
-    fun heightRecord_validation() {
-        val record = HeightRecord(time = time, height = 1.8.meters, metadata = metadata)
-        assertEquals(1.8.meters, record.height)
-
-        assertFailsWith<IllegalArgumentException> {
-            HeightRecord(time = time, height = (-0.1).meters, metadata = metadata)
-        }
-        assertFailsWith<IllegalArgumentException> {
-            HeightRecord(time = time, height = 3.1.meters, metadata = metadata)
-        }
-    }
-
-    @Test
-    fun bodyFatRecord_validation() {
-        val record = BodyFatRecord(time = time, percentage = 20.percent, metadata = metadata)
-        assertEquals(20.percent, record.percentage)
-
-        assertFailsWith<IllegalArgumentException> {
-            BodyFatRecord(time = time, percentage = (-1).percent, metadata = metadata)
-        }
-        assertFailsWith<IllegalArgumentException> {
-            BodyFatRecord(time = time, percentage = 101.percent, metadata = metadata)
-        }
-    }
-
-    @Test
-    fun leanBodyMassRecord_validation() {
-        val record = LeanBodyMassRecord(time = time, mass = 60.kilograms, metadata = metadata)
-        assertEquals(60.kilograms, record.mass)
-
-        assertFailsWith<IllegalArgumentException> {
-            LeanBodyMassRecord(time = time, mass = (-1).kilograms, metadata = metadata)
-        }
-        assertFailsWith<IllegalArgumentException> {
-            LeanBodyMassRecord(time = time, mass = 1001.kilograms, metadata = metadata)
-        }
-    }
-
-    @Test
-    fun bodyTemperatureRecord_validation() {
-        val record = BodyTemperatureRecord(
-            time = time,
-            temperature = 36.6.celsius,
-            measurementLocation = BodyTemperatureRecord.MeasurementLocation.Mouth,
-            metadata = metadata
-        )
-        assertEquals(36.6.celsius, record.temperature)
-        assertEquals(BodyTemperatureRecord.MeasurementLocation.Mouth, record.measurementLocation)
-
-        assertFailsWith<IllegalArgumentException> {
-            BodyTemperatureRecord(
-                time = time,
-                temperature = (-1).celsius,
-                measurementLocation = null,
-                metadata = metadata
-            )
-        }
-        assertFailsWith<IllegalArgumentException> {
-            BodyTemperatureRecord(
-                time = time,
-                temperature = 101.celsius,
-                measurementLocation = null,
-                metadata = metadata
-            )
-        }
-    }
-
-    @Test
     fun bloodGlucoseRecord_validation() {
         val record = BloodGlucoseRecord(
             time = time,
@@ -164,6 +83,101 @@ class InstantaneousRecordsTest {
                 measurementLocation = null,
                 metadata = metadata
             )
+        }
+    }
+
+    @Test
+    fun bodyFatRecord_validation() {
+        val record = BodyFatRecord(time = time, percentage = 20.percent, metadata = metadata)
+        assertEquals(20.percent, record.percentage)
+
+        assertFailsWith<IllegalArgumentException> {
+            BodyFatRecord(time = time, percentage = (-1).percent, metadata = metadata)
+        }
+        assertFailsWith<IllegalArgumentException> {
+            BodyFatRecord(time = time, percentage = 101.percent, metadata = metadata)
+        }
+    }
+
+    @Test
+    fun bodyTemperatureRecord_validation() {
+        val record = BodyTemperatureRecord(
+            time = time,
+            temperature = 36.6.celsius,
+            measurementLocation = BodyTemperatureRecord.MeasurementLocation.Mouth,
+            metadata = metadata
+        )
+        assertEquals(36.6.celsius, record.temperature)
+        assertEquals(BodyTemperatureRecord.MeasurementLocation.Mouth, record.measurementLocation)
+
+        assertFailsWith<IllegalArgumentException> {
+            BodyTemperatureRecord(
+                time = time,
+                temperature = (-1).celsius,
+                measurementLocation = null,
+                metadata = metadata
+            )
+        }
+        assertFailsWith<IllegalArgumentException> {
+            BodyTemperatureRecord(
+                time = time,
+                temperature = 101.celsius,
+                measurementLocation = null,
+                metadata = metadata
+            )
+        }
+    }
+
+    @Test
+    fun heightRecord_validation() {
+        val record = HeightRecord(time = time, height = 1.8.meters, metadata = metadata)
+        assertEquals(1.8.meters, record.height)
+
+        assertFailsWith<IllegalArgumentException> {
+            HeightRecord(time = time, height = (-0.1).meters, metadata = metadata)
+        }
+        assertFailsWith<IllegalArgumentException> {
+            HeightRecord(time = time, height = 3.1.meters, metadata = metadata)
+        }
+    }
+
+    @Test
+    fun leanBodyMassRecord_validation() {
+        val record = LeanBodyMassRecord(time = time, mass = 60.kilograms, metadata = metadata)
+        assertEquals(60.kilograms, record.mass)
+
+        assertFailsWith<IllegalArgumentException> {
+            LeanBodyMassRecord(time = time, mass = (-1).kilograms, metadata = metadata)
+        }
+        assertFailsWith<IllegalArgumentException> {
+            LeanBodyMassRecord(time = time, mass = 1001.kilograms, metadata = metadata)
+        }
+    }
+
+    @Test
+    fun oxygenSaturationRecord_validation() {
+        val record =
+            OxygenSaturationRecord(time = time, percentage = 98.percent, metadata = metadata)
+        assertEquals(98.percent, record.percentage)
+
+        assertFailsWith<IllegalArgumentException> {
+            OxygenSaturationRecord(time = time, percentage = (-1).percent, metadata = metadata)
+        }
+        assertFailsWith<IllegalArgumentException> {
+            OxygenSaturationRecord(time = time, percentage = 101.percent, metadata = metadata)
+        }
+    }
+
+    @Test
+    fun weightRecord_validation() {
+        val record = WeightRecord(time = time, weight = 70.kilograms, metadata = metadata)
+        assertEquals(70.kilograms, record.weight)
+
+        assertFailsWith<IllegalArgumentException> {
+            WeightRecord(time = time, weight = (-1).kilograms, metadata = metadata)
+        }
+        assertFailsWith<IllegalArgumentException> {
+            WeightRecord(time = time, weight = 1001.kilograms, metadata = metadata)
         }
     }
 }

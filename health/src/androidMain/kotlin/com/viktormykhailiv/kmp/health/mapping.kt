@@ -22,6 +22,7 @@ import com.viktormykhailiv.kmp.health.records.MealType
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
+import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
 import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
@@ -66,6 +67,7 @@ import androidx.health.connect.client.records.MealType as HCMealType
 import androidx.health.connect.client.records.MenstruationPeriodRecord as HCMenstruationPeriodRecord
 import androidx.health.connect.client.records.MenstruationFlowRecord as HCMenstruationFlowRecord
 import androidx.health.connect.client.records.OvulationTestRecord as HCOvulationTestRecord
+import androidx.health.connect.client.records.OxygenSaturationRecord as HCOxygenSaturationRecord
 import androidx.health.connect.client.records.PowerRecord as HCPowerRecord
 import androidx.health.connect.client.records.Record as HCRecord
 import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestingHeartRateRecord
@@ -412,6 +414,13 @@ internal fun HealthRecord.toHCRecord(
             OvulationTestRecord.Result.Negative -> HCOvulationTestRecord.RESULT_NEGATIVE
             null -> HCOvulationTestRecord.RESULT_INCONCLUSIVE
         },
+        metadata = record.metadata.toHCMetadata(),
+    )
+
+    is OxygenSaturationRecord -> HCOxygenSaturationRecord(
+        time = record.time.toJavaInstant(),
+        zoneOffset = null,
+        percentage = HCPercentage(record.percentage.value),
         metadata = record.metadata.toHCMetadata(),
     )
 
@@ -841,6 +850,12 @@ internal fun HCRecord.toHealthRecord(
             HCOvulationTestRecord.RESULT_NEGATIVE -> OvulationTestRecord.Result.Negative
             else -> OvulationTestRecord.Result.Inconclusive
         },
+        metadata = record.metadata.toMetadata(),
+    )
+
+    is HCOxygenSaturationRecord -> OxygenSaturationRecord(
+        time = record.time.toKotlinInstant(),
+        percentage = record.percentage.value.percent,
         metadata = record.metadata.toMetadata(),
     )
 

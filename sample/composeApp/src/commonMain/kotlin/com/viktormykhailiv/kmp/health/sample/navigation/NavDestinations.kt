@@ -53,6 +53,9 @@ sealed interface NavDestinations {
     data object OvulationTest : NavDestinations
 
     @Serializable
+    data object OxygenSaturation : NavDestinations
+
+    @Serializable
     data object Power : NavDestinations
 
     @Serializable

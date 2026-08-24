@@ -111,6 +111,15 @@ class AggregatedRecordsTest {
         )
         assertEquals(HealthDataType.LeanBodyMass, leanBodyMass.dataType)
 
+        val oxygenSat = OxygenSaturationAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            avg = 98.percent,
+            min = 95.percent,
+            max = 99.percent,
+        )
+        assertEquals(HealthDataType.OxygenSaturation, oxygenSat.dataType)
+
         val power = PowerAggregatedRecord(
             startTime = startTime,
             endTime = endTime,

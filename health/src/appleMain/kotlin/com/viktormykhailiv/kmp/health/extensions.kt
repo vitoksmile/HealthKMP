@@ -18,6 +18,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
+import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.aggregate.BloodGlucoseAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodPressureAggregatedRecord
@@ -28,6 +29,7 @@ import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.OxygenSaturationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
@@ -363,6 +365,17 @@ suspend fun SwiftHealthManager.aggregateLeanBodyMass(
         endTime = endTime,
         type = LeanBodyMass,
     ) as LeanBodyMassAggregatedRecord
+
+@Throws(Throwable::class)
+suspend fun SwiftHealthManager.aggregateOxygenSaturation(
+    startTime: NSDate,
+    endTime: NSDate,
+): OxygenSaturationAggregatedRecord =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = OxygenSaturation,
+    ) as OxygenSaturationAggregatedRecord
 
 @Throws(Throwable::class)
 suspend fun SwiftHealthManager.aggregatePower(

@@ -19,6 +19,7 @@ import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
+import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
 import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
@@ -56,6 +57,7 @@ import androidx.health.connect.client.records.LeanBodyMassRecord as HCLeanBodyMa
 import androidx.health.connect.client.records.MenstruationFlowRecord as HCMenstruationFlowRecord
 import androidx.health.connect.client.records.MenstruationPeriodRecord as HCMenstruationPeriodRecord
 import androidx.health.connect.client.records.OvulationTestRecord as HCOvulationTestRecord
+import androidx.health.connect.client.records.OxygenSaturationRecord as HCOxygenSaturationRecord
 import androidx.health.connect.client.records.PowerRecord as HCPowerRecord
 import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestingHeartRateRecord
 import androidx.health.connect.client.records.SexualActivityRecord as HCSexualActivityRecord
@@ -320,6 +322,16 @@ class MappingTest {
 
         val mappedBack = hc.toHealthRecord(tempPreference) as OvulationTestRecord
         assertEquals(common.result, mappedBack.result)
+    }
+
+    @Test
+    fun oxygenSaturationMapping() {
+        val common = OxygenSaturationRecord(time = time, percentage = 98.percent, metadata = metadata)
+        val hc = common.toHCRecord(tempPreference) as HCOxygenSaturationRecord
+        assertEquals(98.0, hc.percentage.value)
+
+        val mappedBack = hc.toHealthRecord(tempPreference) as OxygenSaturationRecord
+        assertEquals(common.percentage, mappedBack.percentage)
     }
 
     @Test

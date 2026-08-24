@@ -18,6 +18,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
+import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
 import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
@@ -33,9 +34,9 @@ import com.viktormykhailiv.kmp.health.aggregate.DistanceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRecord
-import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.OxygenSaturationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
@@ -60,9 +61,9 @@ import platform.HealthKit.HKQuantityTypeIdentifierCyclingPower
 import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRateVariabilitySDNN
-import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
+import platform.HealthKit.HKQuantityTypeIdentifierOxygenSaturation
 import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
 import platform.HealthKit.HKStatistics
@@ -121,6 +122,9 @@ internal fun HealthDataType.toHKQuantityType(): List<HKQuantityType?> = when (th
 
     OvulationTest ->
         throw IllegalArgumentException("OvulationTest is not supported for aggregation")
+
+    OxygenSaturation ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierOxygenSaturation))
 
     Power ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierCyclingPower))
@@ -189,6 +193,9 @@ internal fun HealthDataType.toHKStatisticOptions(): HKStatisticsOptions = when (
 
     OvulationTest ->
         throw IllegalArgumentException("OvulationTest is not supported for aggregation")
+
+    OxygenSaturation ->
+        discreteStatisticsOptions()
 
     Power ->
         discreteStatisticsOptions()
@@ -268,9 +275,9 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
             BodyFatAggregatedRecord(
                 startTime = record.startDate.toKotlinInstant(),
                 endTime = record.endDate.toKotlinInstant(),
-                avg = record.averageQuantity().bodyFatValue,
-                min = record.minimumQuantity().bodyFatValue,
-                max = record.maximumQuantity().bodyFatValue,
+                avg = record.averageQuantity().percentValue,
+                min = record.minimumQuantity().percentValue,
+                max = record.maximumQuantity().percentValue,
             )
         }
 
@@ -342,6 +349,16 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
             )
         }
 
+        HKQuantityTypeIdentifierOxygenSaturation -> {
+            OxygenSaturationAggregatedRecord(
+                startTime = record.startDate.toKotlinInstant(),
+                endTime = record.endDate.toKotlinInstant(),
+                avg = record.averageQuantity().percentValue,
+                min = record.minimumQuantity().percentValue,
+                max = record.maximumQuantity().percentValue,
+            )
+        }
+
         HKQuantityTypeIdentifierRestingHeartRate -> {
             RestingHeartRateAggregatedRecord(
                 startTime = record.startDate.toKotlinInstant(),
@@ -349,6 +366,7 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
                 avg = record.averageQuantity().heartRateValue,
                 min = record.minimumQuantity().heartRateValue,
                 max = record.maximumQuantity().heartRateValue,
+            )
             )
         }
 

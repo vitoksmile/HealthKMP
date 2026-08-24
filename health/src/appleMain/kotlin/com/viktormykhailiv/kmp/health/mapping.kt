@@ -21,6 +21,7 @@ import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
+import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
@@ -100,6 +101,7 @@ import platform.HealthKit.HKQuantityTypeIdentifierHeartRateVariabilitySDNN
 import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
+import platform.HealthKit.HKQuantityTypeIdentifierOxygenSaturation
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
 import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
 import platform.HealthKit.HKUnit
@@ -253,7 +255,17 @@ internal fun HealthRecord.toHKObjects(): List<HKObject>? {
         is BodyFatRecord -> {
             quantityTypeIdentifier = HKQuantityTypeIdentifierBodyFatPercentage
             quantity = HKQuantity.quantityWithUnit(
-                unit = bodyFatUnit,
+                unit = percentUnit,
+                doubleValue = record.percentage.value / 100.0,
+            )
+            startDate = record.time.toNSDate()
+            endDate = record.time.toNSDate()
+        }
+
+        is OxygenSaturationRecord -> {
+            quantityTypeIdentifier = HKQuantityTypeIdentifierOxygenSaturation
+            quantity = HKQuantity.quantityWithUnit(
+                unit = percentUnit,
                 doubleValue = record.percentage.value / 100.0,
             )
             startDate = record.time.toNSDate()
@@ -758,7 +770,7 @@ internal suspend fun List<HKQuantitySample>.toHealthRecord(
             map { sample ->
                 BodyFatRecord(
                     time = sample.startDate.toKotlinInstant(),
-                    percentage = sample.quantity.bodyFatValue,
+                    percentage = sample.quantity.percentValue,
                     metadata = sample.toMetadata(),
                 )
             }
@@ -836,6 +848,16 @@ internal suspend fun List<HKQuantitySample>.toHealthRecord(
                 LeanBodyMassRecord(
                     time = sample.startDate.toKotlinInstant(),
                     mass = sample.quantity.massValue,
+                    metadata = sample.toMetadata(),
+                )
+            }
+        }
+
+        HKQuantityTypeIdentifierOxygenSaturation -> {
+            map { sample ->
+                OxygenSaturationRecord(
+                    time = sample.startDate.toKotlinInstant(),
+                    percentage = sample.quantity.percentValue,
                     metadata = sample.toMetadata(),
                 )
             }
@@ -1008,12 +1030,6 @@ internal fun Temperature.preferred(temperaturePreference: TemperatureRegionalPre
         TemperatureRegionalPreference.Fahrenheit -> Temperature.fahrenheit(inFahrenheit)
     }
 
-internal val HKQuantity?.bodyFatValue: Percentage
-    get() = (this?.doubleValueForUnit(bodyFatUnit)?.let { it * 100.0 } ?: 0.0).percent
-
-private val bodyFatUnit: HKUnit
-    get() = HKUnit.percentUnit()
-
 internal val HKQuantity?.heartRateValue: Long
     get() = this?.doubleValueForUnit(heartRateUnit)?.toLong() ?: 0L
 
@@ -1049,6 +1065,12 @@ internal val HKQuantity?.massValue: Mass
 
 private val massPoundUnit: HKUnit
     get() = HKUnit.poundUnit()
+
+internal val HKQuantity?.percentValue: Percentage
+    get() = (this?.doubleValueForUnit(percentUnit)?.let { it * 100.0 } ?: 0.0).percent
+
+private val percentUnit: HKUnit
+    get() = HKUnit.percentUnit()
 
 internal val HKQuantity?.stepsValue: Long
     get() = this?.doubleValueForUnit(stepsUnit)?.toLong() ?: 0L

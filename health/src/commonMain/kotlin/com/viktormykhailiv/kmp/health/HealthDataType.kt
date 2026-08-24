@@ -66,6 +66,9 @@ sealed interface HealthDataType {
     /** Ovulation test result. */
     data object OvulationTest : HealthDataType
 
+    /** Oxygen saturation percentage measurement. */
+    data object OxygenSaturation : HealthDataType
+
     /** Power measurement (e.g., cycling power). */
     data object Power : HealthDataType
 

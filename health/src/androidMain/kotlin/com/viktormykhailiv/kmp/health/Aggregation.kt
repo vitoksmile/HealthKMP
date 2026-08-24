@@ -29,6 +29,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
+import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
 import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
@@ -47,6 +48,7 @@ import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRe
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.OxygenSaturationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
@@ -80,6 +82,7 @@ internal val HealthDataType.isCustomAggregate: Boolean
         BodyTemperature,
         HeartRateVariability,
         LeanBodyMass,
+        OxygenSaturation,
             -> true
 
         else -> false
@@ -145,6 +148,9 @@ internal fun HealthDataType.toAggregateMetrics(): Set<AggregateMetric<Any>> = wh
 
     OvulationTest ->
         throw IllegalArgumentException("Aggregated OvulationTest is not supported and must be aggregated manually")
+
+    OxygenSaturation ->
+        throw IllegalArgumentException("Aggregated OxygenSaturation is not supported and must be aggregated manually")
 
     Power ->
         setOf(PowerRecord.POWER_AVG, PowerRecord.POWER_MIN, PowerRecord.POWER_MAX)
@@ -276,6 +282,9 @@ internal fun AggregationResult.toHealthAggregatedRecord(
     is OvulationTest ->
         throw IllegalArgumentException("Aggregated OvulationTest is not supported and must be aggregated manually")
 
+    is OxygenSaturation ->
+        throw IllegalArgumentException("Aggregated OxygenSaturation is not supported and must be aggregated manually")
+
     is Power -> {
         PowerAggregatedRecord(
             startTime = startTime,
@@ -390,6 +399,23 @@ internal suspend fun HealthConnectManager.aggregateBodyTemperature(
         )
     }.getOrThrow()
 
+internal suspend fun HealthConnectManager.aggregateHeartRateVariability(
+    startTime: Instant,
+    endTime: Instant,
+): HeartRateVariabilityAggregatedRecord =
+    readHeartRateVariability(
+        startTime = startTime,
+        endTime = endTime,
+    ).mapCatching { records ->
+        HeartRateVariabilityAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            avg = records.map { it.heartRateVariabilityMillis }.average(),
+            min = records.minOfOrNull { it.heartRateVariabilityMillis } ?: 0.0,
+            max = records.maxOfOrNull { it.heartRateVariabilityMillis } ?: 0.0,
+        )
+    }.getOrThrow()
+
 internal suspend fun HealthConnectManager.aggregateLeanBodyMass(
     startTime: Instant,
     endTime: Instant,
@@ -413,19 +439,19 @@ internal suspend fun HealthConnectManager.aggregateLeanBodyMass(
         )
     }.getOrThrow()
 
-internal suspend fun HealthConnectManager.aggregateHeartRateVariability(
+internal suspend fun HealthConnectManager.aggregateOxygenSaturation(
     startTime: Instant,
     endTime: Instant,
-): HeartRateVariabilityAggregatedRecord =
-    readHeartRateVariability(
+): OxygenSaturationAggregatedRecord =
+    readOxygenSaturation(
         startTime = startTime,
         endTime = endTime,
     ).mapCatching { records ->
-        HeartRateVariabilityAggregatedRecord(
+        OxygenSaturationAggregatedRecord(
             startTime = startTime,
             endTime = endTime,
-            avg = records.map { it.heartRateVariabilityMillis }.average(),
-            min = records.minOfOrNull { it.heartRateVariabilityMillis } ?: 0.0,
-            max = records.maxOfOrNull { it.heartRateVariabilityMillis } ?: 0.0,
+            avg = records.map { it.percentage.value }.average().percent,
+            min = records.minOfOrNull { it.percentage.value }?.percent ?: 0.percent,
+            max = records.maxOfOrNull { it.percentage.value }?.percent ?: 0.percent,
         )
     }.getOrThrow()
