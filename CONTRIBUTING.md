@@ -34,11 +34,46 @@ To keep the codebase predictable and maintainable, all data type declarations, e
 
 ---
 
+## ➕ Adding a New Health Data Type
+
+When introducing a new health data type, follow the complete pattern established in recent data type additions (e.g. `VO2Max`, `RespiratoryRate`, `OxygenSaturation`):
+
+1. **Common Core (`commonMain`)**:
+   - Add `HealthDataType.<Name>` data object in [HealthDataType.kt](health/src/commonMain/kotlin/com/viktormykhailiv/kmp/health/HealthDataType.kt) (**strict A-Z order**).
+   - Create `<Name>Record` (and `<Name>AggregatedRecord` if supported) in `commonMain/records/` and `commonMain/aggregate/`. Include `init` blocks with `require(...)` validation range checks.
+   - Add `read<Name>`, `write<Name>`, `aggregate<Name>`, and `aggregate<Name>GroupByDuration` extensions to `commonMain/extensions.kt` (**strict A-Z order**).
+
+2. **Android Platform (`androidMain`)**:
+   - Map in `HealthConnectDataType.kt` and `mapping.kt` (`toHCRecord()` / `toRecord()`).
+   - Map in `Aggregation.kt` (`toAggregateMetrics()` / `toHealthAggregatedRecord()`) or set `isCustomAggregate = true` and handle in `HealthConnectManager.aggregateCustom`.
+   - Map in `legacy/GoogleFitDataType.kt` and `legacy/mapping.kt` (throw `IllegalArgumentException` if unsupported on legacy Google Fit).
+
+3. **Apple Platform (`appleMain`)**:
+   - Map in `HealthKitDataType.kt` (`toHKSampleType()`) and `mapping.kt` (`toHKSample()` / `toRecord()` / `HKUnit` definitions).
+   - Map in `appleMain/Aggregation.kt` and `appleMain/extensions.kt` (`read<Name>` and `aggregate<Name>` for `SwiftHealthManager`).
+
+4. **Testing (`commonTest`, `androidHostTest`, `appleTest`)**:
+   - Add unit tests in `InstantaneousRecordsTest.kt` or `AggregatedRecordsTest.kt`.
+   - Add platform mapping tests in `androidHostTest/MappingTest.kt` and `appleTest/MappingTest.kt`.
+   - **MANDATORY:** Always use named arguments in all test instantiations and model creations.
+
+5. **Sample Applications**:
+   - **Compose Multiplatform** (`sample/composeApp`): Create `<Name>Screen.kt`, register in `NavDestinations.kt` and `SampleApp.kt` (**strict A-Z order**).
+   - **SwiftUI watchOS** (`sample/appleApps`): Create `<Name>View.swift`, register in `DataTypesView.swift`, `ContentView.swift`, and `EnvironmentValues.swift` (**strict A-Z order**).
+   - **Android Permission Requirement (CRITICAL)**: Declare the new Health Connect `READ_<NAME>` and `WRITE_<NAME>` permissions in `sample/composeApp/src/androidMain/AndroidManifest.xml`:
+     ```xml
+     <uses-permission android:name="android.permission.health.READ_<NAME>" />
+     <uses-permission android:name="android.permission.health.WRITE_<NAME>" />
+     ```
+
+---
+
 ## 📱 Sample App Update Requirement
 
 Every PR introducing a new health data type, aggregation metric, or feature **must update the sample app**:
 - Update `sample/composeApp` to include UI screens and controls for testing the new data type or feature.
 - Ensure empty list states (`records.isEmpty()`) are handled gracefully without causing division by zero or UI crashes.
+- Declare corresponding Health Connect permissions in `sample/composeApp/src/androidMain/AndroidManifest.xml`.
 
 ---
 
@@ -62,6 +97,11 @@ Every feature or bug fix must include corresponding tests:
 
 # 4. Verify Swift framework linking for Apple targets
 ./gradlew :health:linkDebugFrameworkIosArm64 :health:linkDebugFrameworkWatchosArm64
+
+# 5. Verify sample apps build cleanly for Android, iOS, and watchOS
+./gradlew :sample:androidApp:assembleDebug
+xcodebuild build -project sample/appleApps/appleApps.xcodeproj -scheme iosApp -destination 'generic/platform=iOS Simulator' CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
+xcodebuild build -project sample/appleApps/appleApps.xcodeproj -scheme watchosApp -destination 'generic/platform=watchOS Simulator' CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
 ```
 
 ---

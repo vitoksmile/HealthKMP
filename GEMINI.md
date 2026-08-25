@@ -34,8 +34,18 @@
 - **API Stability:** The project uses the **Binary Compatibility Validator** to ensure public API stability.
 - **Dependencies:** Always check `gradle/libs.versions.toml` before adding new dependencies. Use the version catalog for all declarations.
 
-## 5. Interaction Guidelines
+## 5. Interaction Guidelines & Adding New Data Types
 - **Discovery:** Always verify the existence of health data types and units in `health/src/commonMain/kotlin/com/viktormykhailiv/kmp/health/` before proposing changes.
+- **Workflow for Adding New Health Data Types:**
+  When adding a new health data type, strictly follow the established architecture patterns:
+  1. **Core (`commonMain`)**: Add `HealthDataType.<Name>` in `HealthDataType.kt` in **A-Z order**. Create `<Name>Record` (and `<Name>AggregatedRecord` if applicable) with `init { require(...) }` range validations. Add extension functions (`read<Name>`, `write<Name>`, `aggregate<Name>`, `aggregate<Name>GroupByDuration`) in `extensions.kt` in **A-Z order**.
+  2. **Android (`androidMain`)**: Map in `HealthConnectDataType.kt` and `mapping.kt`. Handle aggregation in `Aggregation.kt` and `HealthConnectManager.kt`. Update legacy `GoogleFitDataType.kt` and `legacy/mapping.kt`.
+  3. **Apple (`appleMain`)**: Map in `HealthKitDataType.kt`, `appleMain/mapping.kt` (`HKUnit`), `appleMain/Aggregation.kt`, and `appleMain/extensions.kt`.
+  4. **Tests (`commonTest`, `androidHostTest`, `appleTest`)**: Add unit tests and mapping tests. **Named arguments are MANDATORY** in all tests and record instantiations.
+  5. **Sample Apps**:
+     - Create Compose screen (`sample/composeApp`) and register in `NavDestinations.kt` and `SampleApp.kt` in **A-Z order**.
+     - Create SwiftUI view (`sample/appleApps`) and register in `DataTypesView.swift`, `ContentView.swift`, and `EnvironmentValues.swift` in **A-Z order**.
+     - **CRITICAL PERMISSION REQUIREMENT**: Add new Health Connect permissions to `sample/composeApp/src/androidMain/AndroidManifest.xml` (`READ_<NAME>` and `WRITE_<NAME>`).
 - **Cross-Platform Awareness:** When modifying `commonMain` interfaces, ensure that implementations in `androidMain` and `appleMain` (shared by `iosMain` and `watchosMain`) are updated accordingly.
 - **Build System:** If modifying the build configuration, be mindful of the custom XCFramework setup for Apple platforms and the specific dependencies for Android Health Connect/Google Fit.
 - **Testing Requirements:** Every feature or bug fix must include tests. Use `./gradlew :health:allTests` to verify changes across all supported platforms.
@@ -62,15 +72,15 @@ To verify that the Swift framework builds correctly and to update it for sample 
 ```
 
 ### 7.4. Sample App Verification
-- **Android/Compose:** Build and run via Android Studio or `./gradlew :sample:androidApp:installDebug`.
-- **Apple (macOS with Xcode):** 
+Verify that sample applications for all platforms build and compile cleanly:
+- **Android App:** `./gradlew :sample:androidApp:assembleDebug`
+- **Apple (iOS & watchOS) Apps:**
   ```bash
-  # Build for simulator with ad-hoc signing to embed entitlements
-  xcodebuild build -project sample/appleApps/appleApps.xcodeproj -scheme watchosApp -destination 'id=<SIMULATOR_ID>' CODE_SIGN_IDENTITY="-"
-  
-  # Install and launch
-  xcrun simctl install <SIMULATOR_ID> <PATH_TO_APP>
-  xcrun simctl launch <SIMULATOR_ID> <BUNDLE_ID>
+  # Build iOS sample app
+  xcodebuild build -project sample/appleApps/appleApps.xcodeproj -scheme iosApp -destination 'generic/platform=iOS Simulator' CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
+
+  # Build watchOS sample app
+  xcodebuild build -project sample/appleApps/appleApps.xcodeproj -scheme watchosApp -destination 'generic/platform=watchOS Simulator' CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
   ```
 
 ### 7.5. Releasing
@@ -79,8 +89,9 @@ To prepare a new release:
 2. Update `VERSION_NAME` in `gradle.properties`.
 3. Update version references in `README.md` if necessary.
 4. Run all tests and update the API dump (`./gradlew :health:allTests :health:apiDump`).
-5. Commit changes with message "Release X.Y.Z".
-6. Push changes: `git push`.
-7. The `publish.yml` workflow will automatically publish the release to Maven Central, create tag and Github release.
+5. **Sample App Pre-Release Check:** Verify Android, iOS, and watchOS sample apps build cleanly (`./gradlew :sample:androidApp:assembleDebug`, `xcodebuild -project sample/appleApps/appleApps.xcodeproj -scheme iosApp ...`, `xcodebuild -project sample/appleApps/appleApps.xcodeproj -scheme watchosApp ...`).
+6. Commit changes with message "Release X.Y.Z".
+7. Push changes: `git push`.
+8. The `publish.yml` workflow will automatically publish the release to Maven Central, create tag and Github release.
 
 
