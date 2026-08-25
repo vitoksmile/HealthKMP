@@ -30,6 +30,7 @@ import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.SleepStageType
 import com.viktormykhailiv.kmp.health.records.StepsRecord
+import com.viktormykhailiv.kmp.health.records.VO2MaxRecord
 import com.viktormykhailiv.kmp.health.records.WeightRecord
 import com.viktormykhailiv.kmp.health.records.metadata.Device
 import com.viktormykhailiv.kmp.health.records.metadata.DeviceType
@@ -76,6 +77,7 @@ import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestin
 import androidx.health.connect.client.records.SexualActivityRecord as HCSexualActivityRecord
 import androidx.health.connect.client.records.SleepSessionRecord as HCSleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord as HCStepsRecord
+import androidx.health.connect.client.records.Vo2MaxRecord as HCVo2MaxRecord
 import androidx.health.connect.client.records.WeightRecord as HCWeightRecord
 import androidx.health.connect.client.records.metadata.Metadata as HCMetadata
 import androidx.health.connect.client.records.metadata.Device as HCDevice
@@ -475,6 +477,21 @@ internal fun HealthRecord.toHCRecord(
         startZoneOffset = null,
         endZoneOffset = null,
         count = record.count.toLong(),
+        metadata = record.metadata.toHCMetadata(),
+    )
+
+    is VO2MaxRecord -> HCVo2MaxRecord(
+        time = record.time.toJavaInstant(),
+        zoneOffset = null,
+        vo2MillilitersPerMinuteKilogram = record.vo2Max,
+        measurementMethod = when (record.measurementMethod) {
+            VO2MaxRecord.MeasurementMethod.MetabolicCart -> HCVo2MaxRecord.MEASUREMENT_METHOD_METABOLIC_CART
+            VO2MaxRecord.MeasurementMethod.HeartRateRatio -> HCVo2MaxRecord.MEASUREMENT_METHOD_HEART_RATE_RATIO
+            VO2MaxRecord.MeasurementMethod.CooperTest -> HCVo2MaxRecord.MEASUREMENT_METHOD_COOPER_TEST
+            VO2MaxRecord.MeasurementMethod.MultistageFitnessTest -> HCVo2MaxRecord.MEASUREMENT_METHOD_MULTISTAGE_FITNESS_TEST
+            VO2MaxRecord.MeasurementMethod.RockportFitnessTest -> HCVo2MaxRecord.MEASUREMENT_METHOD_ROCKPORT_FITNESS_TEST
+            VO2MaxRecord.MeasurementMethod.Other -> HCVo2MaxRecord.MEASUREMENT_METHOD_OTHER
+        },
         metadata = record.metadata.toHCMetadata(),
     )
 
@@ -928,6 +945,20 @@ internal fun HCRecord.toHealthRecord(
         startTime = record.startTime.toKotlinInstant(),
         endTime = record.endTime.toKotlinInstant(),
         count = record.count.toInt(),
+        metadata = record.metadata.toMetadata(),
+    )
+
+    is HCVo2MaxRecord -> VO2MaxRecord(
+        time = record.time.toKotlinInstant(),
+        vo2Max = record.vo2MillilitersPerMinuteKilogram,
+        measurementMethod = when (record.measurementMethod) {
+            HCVo2MaxRecord.MEASUREMENT_METHOD_METABOLIC_CART -> VO2MaxRecord.MeasurementMethod.MetabolicCart
+            HCVo2MaxRecord.MEASUREMENT_METHOD_HEART_RATE_RATIO -> VO2MaxRecord.MeasurementMethod.HeartRateRatio
+            HCVo2MaxRecord.MEASUREMENT_METHOD_COOPER_TEST -> VO2MaxRecord.MeasurementMethod.CooperTest
+            HCVo2MaxRecord.MEASUREMENT_METHOD_MULTISTAGE_FITNESS_TEST -> VO2MaxRecord.MeasurementMethod.MultistageFitnessTest
+            HCVo2MaxRecord.MEASUREMENT_METHOD_ROCKPORT_FITNESS_TEST -> VO2MaxRecord.MeasurementMethod.RockportFitnessTest
+            else -> VO2MaxRecord.MeasurementMethod.Other
+        },
         metadata = record.metadata.toMetadata(),
     )
 

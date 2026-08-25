@@ -74,6 +74,9 @@ sealed interface NavDestinations {
     data object Steps : NavDestinations
 
     @Serializable
+    data object VO2Max : NavDestinations
+
+    @Serializable
     data object Weight : NavDestinations
 
 }

@@ -30,6 +30,7 @@ import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.SleepStageType
 import com.viktormykhailiv.kmp.health.records.StepsRecord
+import com.viktormykhailiv.kmp.health.records.VO2MaxRecord
 import com.viktormykhailiv.kmp.health.records.WeightRecord
 import com.viktormykhailiv.kmp.health.records.metadata.Metadata
 import com.viktormykhailiv.kmp.health.region.TemperatureRegionalPreference
@@ -56,6 +57,8 @@ import platform.HealthKit.HKCategoryValueMenstrualFlowUnspecified
 import platform.HealthKit.HKHealthStore
 import platform.HealthKit.HKQuantitySample
 import platform.HealthKit.HKQuantityTypeIdentifierBloodPressureDiastolic
+import platform.HealthKit.HKMetricPrefixKilo
+import platform.HealthKit.HKMetricPrefixMilli
 import platform.HealthKit.HKQuantityTypeIdentifierBloodPressureSystolic
 import platform.HealthKit.HKUnit
 import platform.HealthKit.HKWorkout
@@ -63,13 +66,15 @@ import platform.HealthKit.HKWorkoutActivityTypeRunning
 import platform.HealthKit.HKUnitMolarMassBloodGlucose
 import platform.HealthKit.countUnit
 import platform.HealthKit.degreeFahrenheitUnit
+import platform.HealthKit.gramUnitWithMetricPrefix
 import platform.HealthKit.kilocalorieUnit
+import platform.HealthKit.literUnit
+import platform.HealthKit.literUnitWithMetricPrefix
 import platform.HealthKit.meterUnit
 import platform.HealthKit.millimeterOfMercuryUnit
 import platform.HealthKit.percentUnit
 import platform.HealthKit.poundUnit
 import platform.HealthKit.wattUnit
-import platform.HealthKit.literUnit
 import platform.HealthKit.minuteUnit
 import platform.HealthKit.moleUnitWithMolarMass
 import platform.HealthKit.unitDividedByUnit
@@ -466,6 +471,24 @@ class MappingTest {
         val shareTypes = listOf(HealthDataType.HeartRate, HealthDataType.RestingHeartRate).toHKShareTypes()
 
         assertEquals(HealthDataType.HeartRate.toHKSampleType().filterNotNull().toSet(), shareTypes)
+    }
+
+    @Test
+    fun vo2MaxMapping() = runTest {
+        val common = VO2MaxRecord(
+            time = time,
+            vo2Max = 45.0,
+            measurementMethod = VO2MaxRecord.MeasurementMethod.MetabolicCart,
+            metadata = metadata,
+        )
+        val hkList = common.toHKObjects()!!
+        val hk = hkList.first() as HKQuantitySample
+        val hkUnit = HKUnit.unitFromString("mL/kg*min")
+        assertEquals(45.0, hk.quantity.doubleValueForUnit(hkUnit))
+
+        val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as VO2MaxRecord
+        assertEquals(common.vo2Max, mappedBack.vo2Max)
+        assertEquals(common.measurementMethod, mappedBack.measurementMethod)
     }
 
     @Test

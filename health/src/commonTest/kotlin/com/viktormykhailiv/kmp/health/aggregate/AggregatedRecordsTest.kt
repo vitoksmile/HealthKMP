@@ -160,6 +160,15 @@ class AggregatedRecordsTest {
         )
         assertEquals(HealthDataType.Steps, steps.dataType)
 
+        val vo2Max = VO2MaxAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            avg = 45.0,
+            min = 40.0,
+            max = 50.0,
+        )
+        assertEquals(HealthDataType.VO2Max, vo2Max.dataType)
+
         val weight = WeightAggregatedRecord(
             startTime = startTime,
             endTime = endTime,

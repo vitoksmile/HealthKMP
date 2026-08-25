@@ -187,10 +187,39 @@ class InstantaneousRecordsTest {
         assertEquals(70.kilograms, record.weight)
 
         assertFailsWith<IllegalArgumentException> {
-            WeightRecord(time = time, weight = (-1).kilograms, metadata = metadata)
+            WeightRecord(time = time, weight = (-0.1).kilograms, metadata = metadata)
         }
         assertFailsWith<IllegalArgumentException> {
             WeightRecord(time = time, weight = 1001.kilograms, metadata = metadata)
+        }
+    }
+
+    @Test
+    fun vo2MaxRecord_validation() {
+        val record = VO2MaxRecord(
+            time = time,
+            vo2Max = 45.0,
+            measurementMethod = VO2MaxRecord.MeasurementMethod.MetabolicCart,
+            metadata = metadata,
+        )
+        assertEquals(45.0, record.vo2Max)
+        assertEquals(VO2MaxRecord.MeasurementMethod.MetabolicCart, record.measurementMethod)
+
+        assertFailsWith<IllegalArgumentException> {
+            VO2MaxRecord(
+                time = time,
+                vo2Max = -1.0,
+                measurementMethod = VO2MaxRecord.MeasurementMethod.Other,
+                metadata = metadata,
+            )
+        }
+        assertFailsWith<IllegalArgumentException> {
+            VO2MaxRecord(
+                time = time,
+                vo2Max = 151.0,
+                measurementMethod = VO2MaxRecord.MeasurementMethod.Other,
+                metadata = metadata,
+            )
         }
     }
 }

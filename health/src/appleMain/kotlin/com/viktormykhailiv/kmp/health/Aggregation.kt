@@ -25,6 +25,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
+import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import com.viktormykhailiv.kmp.health.aggregate.BloodGlucoseAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodPressureAggregatedRecord
@@ -43,6 +44,7 @@ import com.viktormykhailiv.kmp.health.aggregate.RespiratoryRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.VO2MaxAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.region.TemperatureRegionalPreference
@@ -69,6 +71,7 @@ import platform.HealthKit.HKQuantityTypeIdentifierOxygenSaturation
 import platform.HealthKit.HKQuantityTypeIdentifierRespiratoryRate
 import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
+import platform.HealthKit.HKQuantityTypeIdentifierVO2Max
 import platform.HealthKit.HKStatistics
 import platform.HealthKit.HKStatisticsOptionCumulativeSum
 import platform.HealthKit.HKStatisticsOptionDiscreteAverage
@@ -147,6 +150,9 @@ internal fun HealthDataType.toHKQuantityType(): List<HKQuantityType?> = when (th
     Steps ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierStepCount))
 
+    VO2Max ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierVO2Max))
+
     Weight ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierBodyMass))
 }
@@ -220,6 +226,9 @@ internal fun HealthDataType.toHKStatisticOptions(): HKStatisticsOptions = when (
 
     Steps ->
         HKStatisticsOptionCumulativeSum
+
+    VO2Max ->
+        discreteStatisticsOptions()
 
     Weight ->
         discreteStatisticsOptions()
@@ -414,6 +423,16 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
                 startTime = record.startDate.toKotlinInstant(),
                 endTime = record.endDate.toKotlinInstant(),
                 count = record.sumQuantity().stepsValue,
+            )
+        }
+
+        HKQuantityTypeIdentifierVO2Max -> {
+            VO2MaxAggregatedRecord(
+                startTime = record.startDate.toKotlinInstant(),
+                endTime = record.endDate.toKotlinInstant(),
+                avg = record.averageQuantity().vo2MaxUnitValue,
+                min = record.minimumQuantity().vo2MaxUnitValue,
+                max = record.maximumQuantity().vo2MaxUnitValue,
             )
         }
 

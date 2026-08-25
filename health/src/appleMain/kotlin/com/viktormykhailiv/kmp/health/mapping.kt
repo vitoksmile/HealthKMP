@@ -31,6 +31,7 @@ import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.SleepStageType
 import com.viktormykhailiv.kmp.health.records.StepsRecord
+import com.viktormykhailiv.kmp.health.records.VO2MaxRecord
 import com.viktormykhailiv.kmp.health.records.WeightRecord
 import com.viktormykhailiv.kmp.health.records.metadata.Device
 import com.viktormykhailiv.kmp.health.records.metadata.DeviceType
@@ -58,6 +59,7 @@ import platform.CoreLocation.CLLocation
 import platform.CoreLocation.CLLocationCoordinate2DMake
 import platform.Foundation.NSDate
 import platform.Foundation.NSDateInterval
+import platform.Foundation.NSNumber
 import platform.Foundation.NSUUID
 import platform.Foundation.compare
 import platform.HealthKit.HKCategorySample
@@ -101,11 +103,12 @@ import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRateVariabilitySDNN
 import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
+import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
 import platform.HealthKit.HKQuantityTypeIdentifierOxygenSaturation
 import platform.HealthKit.HKQuantityTypeIdentifierRespiratoryRate
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
-import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
+import platform.HealthKit.HKQuantityTypeIdentifierVO2Max
 import platform.HealthKit.HKUnit
 import platform.HealthKit.HKUnitMolarMassBloodGlucose
 import platform.HealthKit.HKWorkout
@@ -282,6 +285,22 @@ internal fun HealthRecord.toHKObjects(): List<HKObject>? {
             )
             startDate = record.time.toNSDate()
             endDate = record.time.toNSDate()
+        }
+
+        is VO2MaxRecord -> {
+            quantityTypeIdentifier = HKQuantityTypeIdentifierVO2Max
+            quantity = HKQuantity.quantityWithUnit(
+                unit = vo2MaxUnit,
+                doubleValue = record.vo2Max,
+            )
+            startDate = record.time.toNSDate()
+            endDate = record.time.toNSDate()
+            when (record.measurementMethod) {
+                VO2MaxRecord.MeasurementMethod.MetabolicCart -> metadata[HKMetadataKeyVO2MaxTestType] = HKVO2MaxTestTypeMaximalExerciseTest
+                VO2MaxRecord.MeasurementMethod.HeartRateRatio -> metadata[HKMetadataKeyVO2MaxTestType] = HKVO2MaxTestTypePredictionSubMaxExerciseTest
+                VO2MaxRecord.MeasurementMethod.RockportFitnessTest -> metadata[HKMetadataKeyVO2MaxTestType] = HKVO2MaxTestTypePredictionNonExercise
+                else -> {}
+            }
         }
 
         is BodyTemperatureRecord -> {
@@ -885,6 +904,22 @@ internal suspend fun List<HKQuantitySample>.toHealthRecord(
             }
         }
 
+        HKQuantityTypeIdentifierVO2Max -> {
+            map { sample ->
+                VO2MaxRecord(
+                    time = sample.startDate.toKotlinInstant(),
+                    vo2Max = sample.quantity.vo2MaxUnitValue,
+                    measurementMethod = when ((sample.metadata?.get(HKMetadataKeyVO2MaxTestType) as? NSNumber)?.longValue?.toLong()) {
+                        HKVO2MaxTestTypeMaximalExerciseTest -> VO2MaxRecord.MeasurementMethod.MetabolicCart
+                        HKVO2MaxTestTypePredictionSubMaxExerciseTest -> VO2MaxRecord.MeasurementMethod.HeartRateRatio
+                        HKVO2MaxTestTypePredictionNonExercise -> VO2MaxRecord.MeasurementMethod.RockportFitnessTest
+                        else -> VO2MaxRecord.MeasurementMethod.Other
+                    },
+                    metadata = sample.toMetadata(),
+                )
+            }
+        }
+
         HKQuantityTypeIdentifierStepCount -> {
             map { sample ->
                 StepsRecord(
@@ -1392,6 +1427,18 @@ private const val HKMetadataKeyBloodGlucoseMealTime = "HKBloodGlucoseMealTime"
 private const val HKBloodGlucoseMealTimePreprandial = 1.0
 private const val HKBloodGlucoseMealTimePostprandial = 2.0
 
+internal val HKQuantity?.vo2MaxUnitValue: Double
+    get() = this?.doubleValueForUnit(vo2MaxUnit) ?: 0.0
+
+private val vo2MaxUnit: HKUnit
+    get() = HKUnit.unitFromString("mL/kg*min")
+
 // Sexual activity
 private const val HKMetadataKeySexualActivityProtectionUsed = "HKSexualActivityProtectionUsed"
+
+// VO2 max test type
+private const val HKMetadataKeyVO2MaxTestType = "HKVO2MaxTestType"
+private const val HKVO2MaxTestTypeMaximalExerciseTest = 1L
+private const val HKVO2MaxTestTypePredictionSubMaxExerciseTest = 2L
+private const val HKVO2MaxTestTypePredictionNonExercise = 3L
 // endregion

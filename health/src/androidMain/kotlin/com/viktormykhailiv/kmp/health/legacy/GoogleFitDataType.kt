@@ -26,6 +26,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
+import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 
 internal fun fitnessOptions(
@@ -92,6 +93,8 @@ internal fun HealthDataType.toDataType(): DataType = when (this) {
     is Sleep -> DataType.TYPE_SLEEP_SEGMENT
 
     is Steps -> DataType.TYPE_STEP_COUNT_DELTA
+
+    is VO2Max -> throw IllegalArgumentException("VO2Max is not supported")
 
     is Weight -> DataType.TYPE_WEIGHT
 }

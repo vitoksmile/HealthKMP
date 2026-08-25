@@ -37,6 +37,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
+import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodGlucoseAggregatedRecord
@@ -56,6 +57,7 @@ import com.viktormykhailiv.kmp.health.aggregate.RespiratoryRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.VO2MaxAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.units.BloodGlucose as BloodGlucoseUnit
 import com.viktormykhailiv.kmp.health.units.Mass
@@ -87,6 +89,7 @@ internal val HealthDataType.isCustomAggregate: Boolean
         LeanBodyMass,
         OxygenSaturation,
         RespiratoryRate,
+        VO2Max,
             -> true
 
         else -> false
@@ -177,6 +180,9 @@ internal fun HealthDataType.toAggregateMetrics(): Set<AggregateMetric<Any>> = wh
 
     Steps ->
         setOf(StepsRecord.COUNT_TOTAL)
+
+    VO2Max ->
+        throw IllegalArgumentException("Aggregated VO2Max is not supported and must be aggregated manually")
 
     Weight ->
         setOf(WeightRecord.WEIGHT_AVG, WeightRecord.WEIGHT_MIN, WeightRecord.WEIGHT_MAX)
@@ -335,6 +341,9 @@ internal fun AggregationResult.toHealthAggregatedRecord(
         )
     }
 
+    is VO2Max ->
+        throw IllegalArgumentException("Aggregated VO2Max is not supported and must be aggregated manually")
+
     is Weight -> {
         WeightAggregatedRecord(
             startTime = startTime,
@@ -480,5 +489,22 @@ internal suspend fun HealthConnectManager.aggregateRespiratoryRate(
             avg = records.map { it.rate }.average(),
             min = records.minOfOrNull { it.rate } ?: 0.0,
             max = records.maxOfOrNull { it.rate } ?: 0.0,
+        )
+    }.getOrThrow()
+
+internal suspend fun HealthConnectManager.aggregateVO2Max(
+    startTime: Instant,
+    endTime: Instant,
+): VO2MaxAggregatedRecord =
+    readVO2Max(
+        startTime = startTime,
+        endTime = endTime,
+    ).mapCatching { records ->
+        VO2MaxAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            avg = records.map { it.vo2Max }.average(),
+            min = records.minOfOrNull { it.vo2Max } ?: 0.0,
+            max = records.maxOfOrNull { it.vo2Max } ?: 0.0,
         )
     }.getOrThrow()

@@ -24,6 +24,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
+import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import com.viktormykhailiv.kmp.health.aggregate.BloodGlucoseAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodPressureAggregatedRecord
@@ -42,6 +43,7 @@ import com.viktormykhailiv.kmp.health.aggregate.RespiratoryRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.VO2MaxAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.records.BloodGlucoseRecord
 import com.viktormykhailiv.kmp.health.records.BloodPressureRecord
@@ -65,6 +67,7 @@ import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.StepsRecord
+import com.viktormykhailiv.kmp.health.records.VO2MaxRecord
 import com.viktormykhailiv.kmp.health.records.WeightRecord
 import com.viktormykhailiv.kmp.health.records.metadata.Device
 import com.viktormykhailiv.kmp.health.records.metadata.Metadata
@@ -467,6 +470,23 @@ suspend fun HealthManager.readSteps(
     ).map { it.filterIsInstance<StepsRecord>() }
 
 /**
+ * Reads [VO2MaxRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a list of [VO2MaxRecord]s.
+ */
+suspend fun HealthManager.readVO2Max(
+    startTime: Instant,
+    endTime: Instant,
+): Result<List<VO2MaxRecord>> =
+    readData(
+        startTime = startTime,
+        endTime = endTime,
+        type = VO2Max,
+    ).map { it.filterIsInstance<VO2MaxRecord>() }
+
+/**
  * Reads [WeightRecord]s within the specified time range.
  *
  * @param startTime The start time of the range (inclusive).
@@ -773,6 +793,23 @@ suspend fun HealthManager.aggregateSteps(
         endTime = endTime,
         type = Steps,
     ).mapCatching { it as StepsAggregatedRecord }
+
+/**
+ * Aggregates [VO2MaxRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a [VO2MaxAggregatedRecord].
+ */
+suspend fun HealthManager.aggregateVO2Max(
+    startTime: Instant,
+    endTime: Instant,
+): Result<VO2MaxAggregatedRecord> =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = VO2Max,
+    ).mapCatching { it as VO2MaxAggregatedRecord }
 
 /**
  * Aggregates [WeightRecord]s within the specified time range.
@@ -1132,6 +1169,26 @@ suspend fun HealthManager.aggregateStepsGroupByDuration(
         sliceWidth = sliceWidth,
         type = Steps,
     ).map { it.filterIsInstance<StepsAggregatedRecord>() }
+
+/**
+ * Slices [VO2MaxRecord]s aggregate data within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @param sliceWidth The width of an individual slice of [startTime, endTime).
+ * @return A [Result] containing a [VO2MaxAggregatedRecord].
+ */
+suspend fun HealthManager.aggregateVO2MaxGroupByDuration(
+    startTime: Instant,
+    endTime: Instant,
+    sliceWidth: Duration,
+): Result<List<VO2MaxAggregatedRecord>> =
+    aggregateGroupByDuration(
+        startTime = startTime,
+        endTime = endTime,
+        sliceWidth = sliceWidth,
+        type = VO2Max,
+    ).map { it.filterIsInstance<VO2MaxAggregatedRecord>() }
 
 /**
  * Slices [WeightRecord]s aggregate data within the specified time range.

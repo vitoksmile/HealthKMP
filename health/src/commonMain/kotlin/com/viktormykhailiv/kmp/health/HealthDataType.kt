@@ -93,6 +93,9 @@ sealed interface HealthDataType {
     /** Step count record. */
     data object Steps : HealthDataType
 
+    /** VO2Max measurement in mL/(kg·min). */
+    data object VO2Max : HealthDataType
+
     /** Body weight measurement. */
     data object Weight : HealthDataType
 }

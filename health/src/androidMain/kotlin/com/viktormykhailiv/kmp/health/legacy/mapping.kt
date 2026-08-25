@@ -30,6 +30,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
+import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import com.viktormykhailiv.kmp.health.HealthRecord
 import com.viktormykhailiv.kmp.health.groupByRecords
@@ -196,6 +197,9 @@ internal fun List<DataPoint>.toHealthRecords(type: HealthDataType): List<HealthR
                 )
             }
         }
+
+        is VO2Max ->
+            throw IllegalArgumentException("VO2Max is not supported")
 
         is Weight -> {
             map { dataPoint ->

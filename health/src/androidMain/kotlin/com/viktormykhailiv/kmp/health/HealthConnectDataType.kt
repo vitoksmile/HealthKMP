@@ -24,6 +24,7 @@ import androidx.health.connect.client.records.RestingHeartRateRecord
 import androidx.health.connect.client.records.SexualActivityRecord
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.records.Vo2MaxRecord as HCVo2MaxRecord
 import androidx.health.connect.client.records.WeightRecord
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.Distance
@@ -47,6 +48,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
+import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import kotlin.reflect.KClass
 
@@ -94,6 +96,8 @@ internal fun HealthDataType.toRecordType(): KClass<out Record> = when (this) {
     Sleep -> SleepSessionRecord::class
 
     Steps -> StepsRecord::class
+
+    VO2Max -> HCVo2MaxRecord::class
 
     Weight -> WeightRecord::class
 }

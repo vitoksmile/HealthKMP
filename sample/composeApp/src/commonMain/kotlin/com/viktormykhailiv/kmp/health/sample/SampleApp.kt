@@ -52,6 +52,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
+import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import com.viktormykhailiv.kmp.health.HealthManagerFactory
 import com.viktormykhailiv.kmp.health.sample.dataType.ActiveEnergyBurnedScreen
@@ -77,6 +78,7 @@ import com.viktormykhailiv.kmp.health.sample.dataType.RestingHeartRateScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.SexualActivityScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.SleepScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.StepsScreen
+import com.viktormykhailiv.kmp.health.sample.dataType.VO2MaxScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.WeightScreen
 import com.viktormykhailiv.kmp.health.sample.navigation.LocalNavController
 import com.viktormykhailiv.kmp.health.sample.navigation.NavDestinations
@@ -114,6 +116,7 @@ fun SampleApp() {
             SexualActivity,
             Sleep,
             Steps,
+            VO2Max,
             Weight,
         )
     }
@@ -141,6 +144,7 @@ fun SampleApp() {
             SexualActivity,
             Sleep,
             Steps,
+            VO2Max,
             Weight,
         )
     }
@@ -346,6 +350,7 @@ fun SampleApp() {
                                         "Sexual activity" to NavDestinations.SexualActivity,
                                         "Sleep" to NavDestinations.Sleep,
                                         "Steps" to NavDestinations.Steps,
+                                        "VO2 Max" to NavDestinations.VO2Max,
                                         "Weight" to NavDestinations.Weight,
                                     ).forEach { (title, destination) ->
                                         AppButton(
@@ -381,6 +386,7 @@ fun SampleApp() {
                 composable<NavDestinations.SexualActivity> { SexualActivityScreen() }
                 composable<NavDestinations.Sleep> { SleepScreen() }
                 composable<NavDestinations.Steps> { StepsScreen() }
+                composable<NavDestinations.VO2Max> { VO2MaxScreen() }
                 composable<NavDestinations.Weight> { WeightScreen() }
             }
         }

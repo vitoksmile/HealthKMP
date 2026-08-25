@@ -700,6 +700,12 @@ sealed interface com.viktormykhailiv.kmp.health/HealthDataType { // com.viktormy
         final fun toString(): kotlin/String // com.viktormykhailiv.kmp.health/HealthDataType.Steps.toString|toString(){}[0]
     }
 
+    final object VO2Max : com.viktormykhailiv.kmp.health/HealthDataType { // com.viktormykhailiv.kmp.health/HealthDataType.VO2Max|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.viktormykhailiv.kmp.health/HealthDataType.VO2Max.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.viktormykhailiv.kmp.health/HealthDataType.VO2Max.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.viktormykhailiv.kmp.health/HealthDataType.VO2Max.toString|toString(){}[0]
+    }
+
     final object Weight : com.viktormykhailiv.kmp.health/HealthDataType { // com.viktormykhailiv.kmp.health/HealthDataType.Weight|null[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // com.viktormykhailiv.kmp.health/HealthDataType.Weight.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // com.viktormykhailiv.kmp.health/HealthDataType.Weight.hashCode|hashCode(){}[0]
@@ -1129,6 +1135,33 @@ final class com.viktormykhailiv.kmp.health.aggregate/StepsAggregatedRecord : com
     final fun equals(kotlin/Any?): kotlin/Boolean // com.viktormykhailiv.kmp.health.aggregate/StepsAggregatedRecord.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.viktormykhailiv.kmp.health.aggregate/StepsAggregatedRecord.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // com.viktormykhailiv.kmp.health.aggregate/StepsAggregatedRecord.toString|toString(){}[0]
+}
+
+final class com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord : com.viktormykhailiv.kmp.health/HealthAggregatedRecord { // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord|null[0]
+    constructor <init>(kotlin.time/Instant, kotlin.time/Instant, kotlin/Double, kotlin/Double, kotlin/Double) // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.<init>|<init>(kotlin.time.Instant;kotlin.time.Instant;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+
+    final val avg // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.avg|{}avg[0]
+        final fun <get-avg>(): kotlin/Double // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.avg.<get-avg>|<get-avg>(){}[0]
+    final val dataType // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.dataType|{}dataType[0]
+        final fun <get-dataType>(): com.viktormykhailiv.kmp.health/HealthDataType // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.dataType.<get-dataType>|<get-dataType>(){}[0]
+    final val endTime // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.endTime|{}endTime[0]
+        final fun <get-endTime>(): kotlin.time/Instant // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.endTime.<get-endTime>|<get-endTime>(){}[0]
+    final val max // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.max|{}max[0]
+        final fun <get-max>(): kotlin/Double // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.max.<get-max>|<get-max>(){}[0]
+    final val min // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.min|{}min[0]
+        final fun <get-min>(): kotlin/Double // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.min.<get-min>|<get-min>(){}[0]
+    final val startTime // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.startTime|{}startTime[0]
+        final fun <get-startTime>(): kotlin.time/Instant // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.startTime.<get-startTime>|<get-startTime>(){}[0]
+
+    final fun component1(): kotlin.time/Instant // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.component1|component1(){}[0]
+    final fun component2(): kotlin.time/Instant // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.component2|component2(){}[0]
+    final fun component3(): kotlin/Double // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.component3|component3(){}[0]
+    final fun component4(): kotlin/Double // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.component4|component4(){}[0]
+    final fun component5(): kotlin/Double // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.component5|component5(){}[0]
+    final fun copy(kotlin.time/Instant = ..., kotlin.time/Instant = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.copy|copy(kotlin.time.Instant;kotlin.time.Instant;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord.toString|toString(){}[0]
 }
 
 final class com.viktormykhailiv.kmp.health.aggregate/WeightAggregatedRecord : com.viktormykhailiv.kmp.health/HealthAggregatedRecord { // com.viktormykhailiv.kmp.health.aggregate/WeightAggregatedRecord|null[0]
@@ -2435,6 +2468,45 @@ final class com.viktormykhailiv.kmp.health.records/StepsRecord : com.viktormykha
     final fun toString(): kotlin/String // com.viktormykhailiv.kmp.health.records/StepsRecord.toString|toString(){}[0]
 }
 
+final class com.viktormykhailiv.kmp.health.records/VO2MaxRecord : com.viktormykhailiv.kmp.health/InstantaneousRecord { // com.viktormykhailiv.kmp.health.records/VO2MaxRecord|null[0]
+    constructor <init>(kotlin.time/Instant, kotlin/Double, com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod = ..., com.viktormykhailiv.kmp.health.records.metadata/Metadata) // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.<init>|<init>(kotlin.time.Instant;kotlin.Double;com.viktormykhailiv.kmp.health.records.VO2MaxRecord.MeasurementMethod;com.viktormykhailiv.kmp.health.records.metadata.Metadata){}[0]
+
+    final val dataType // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.dataType|{}dataType[0]
+        final fun <get-dataType>(): com.viktormykhailiv.kmp.health/HealthDataType // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.dataType.<get-dataType>|<get-dataType>(){}[0]
+    final val measurementMethod // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.measurementMethod|{}measurementMethod[0]
+        final fun <get-measurementMethod>(): com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.measurementMethod.<get-measurementMethod>|<get-measurementMethod>(){}[0]
+    final val metadata // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.metadata|{}metadata[0]
+        final fun <get-metadata>(): com.viktormykhailiv.kmp.health.records.metadata/Metadata // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.metadata.<get-metadata>|<get-metadata>(){}[0]
+    final val time // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.time|{}time[0]
+        final fun <get-time>(): kotlin.time/Instant // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.time.<get-time>|<get-time>(){}[0]
+    final val vo2Max // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.vo2Max|{}vo2Max[0]
+        final fun <get-vo2Max>(): kotlin/Double // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.vo2Max.<get-vo2Max>|<get-vo2Max>(){}[0]
+
+    final fun component1(): kotlin.time/Instant // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.component1|component1(){}[0]
+    final fun component2(): kotlin/Double // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.component2|component2(){}[0]
+    final fun component3(): com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.component3|component3(){}[0]
+    final fun component4(): com.viktormykhailiv.kmp.health.records.metadata/Metadata // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.component4|component4(){}[0]
+    final fun copy(kotlin.time/Instant = ..., kotlin/Double = ..., com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod = ..., com.viktormykhailiv.kmp.health.records.metadata/Metadata = ...): com.viktormykhailiv.kmp.health.records/VO2MaxRecord // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.copy|copy(kotlin.time.Instant;kotlin.Double;com.viktormykhailiv.kmp.health.records.VO2MaxRecord.MeasurementMethod;com.viktormykhailiv.kmp.health.records.metadata.Metadata){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.toString|toString(){}[0]
+
+    final enum class MeasurementMethod : kotlin/Enum<com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod> { // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod|null[0]
+        enum entry CooperTest // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod.CooperTest|null[0]
+        enum entry HeartRateRatio // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod.HeartRateRatio|null[0]
+        enum entry MetabolicCart // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod.MetabolicCart|null[0]
+        enum entry MultistageFitnessTest // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod.MultistageFitnessTest|null[0]
+        enum entry Other // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod.Other|null[0]
+        enum entry RockportFitnessTest // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod.RockportFitnessTest|null[0]
+
+        final val entries // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod.entries|#static{}entries[0]
+            final fun <get-entries>(): kotlin.enums/EnumEntries<com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod> // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod.entries.<get-entries>|<get-entries>#static(){}[0]
+
+        final fun valueOf(kotlin/String): com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod.valueOf|valueOf#static(kotlin.String){}[0]
+        final fun values(): kotlin/Array<com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod> // com.viktormykhailiv.kmp.health.records/VO2MaxRecord.MeasurementMethod.values|values#static(){}[0]
+    }
+}
+
 final class com.viktormykhailiv.kmp.health.records/WeightRecord : com.viktormykhailiv.kmp.health/InstantaneousRecord { // com.viktormykhailiv.kmp.health.records/WeightRecord|null[0]
     constructor <init>(kotlin.time/Instant, com.viktormykhailiv.kmp.health.units/Mass, com.viktormykhailiv.kmp.health.records.metadata/Metadata) // com.viktormykhailiv.kmp.health.records/WeightRecord.<init>|<init>(kotlin.time.Instant;com.viktormykhailiv.kmp.health.units.Mass;com.viktormykhailiv.kmp.health.records.metadata.Metadata){}[0]
 
@@ -2872,6 +2944,8 @@ final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykha
 final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/aggregateSleepGroupByDuration(kotlin.time/Instant, kotlin.time/Instant, kotlin.time/Duration): kotlin/Result<kotlin.collections/List<com.viktormykhailiv.kmp.health.aggregate/SleepAggregatedRecord>> // com.viktormykhailiv.kmp.health/aggregateSleepGroupByDuration|aggregateSleepGroupByDuration@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant;kotlin.time.Duration){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/aggregateSteps(kotlin.time/Instant, kotlin.time/Instant): kotlin/Result<com.viktormykhailiv.kmp.health.aggregate/StepsAggregatedRecord> // com.viktormykhailiv.kmp.health/aggregateSteps|aggregateSteps@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/aggregateStepsGroupByDuration(kotlin.time/Instant, kotlin.time/Instant, kotlin.time/Duration): kotlin/Result<kotlin.collections/List<com.viktormykhailiv.kmp.health.aggregate/StepsAggregatedRecord>> // com.viktormykhailiv.kmp.health/aggregateStepsGroupByDuration|aggregateStepsGroupByDuration@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant;kotlin.time.Duration){}[0]
+final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/aggregateVO2Max(kotlin.time/Instant, kotlin.time/Instant): kotlin/Result<com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord> // com.viktormykhailiv.kmp.health/aggregateVO2Max|aggregateVO2Max@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant){}[0]
+final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/aggregateVO2MaxGroupByDuration(kotlin.time/Instant, kotlin.time/Instant, kotlin.time/Duration): kotlin/Result<kotlin.collections/List<com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord>> // com.viktormykhailiv.kmp.health/aggregateVO2MaxGroupByDuration|aggregateVO2MaxGroupByDuration@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant;kotlin.time.Duration){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/aggregateWeight(kotlin.time/Instant, kotlin.time/Instant): kotlin/Result<com.viktormykhailiv.kmp.health.aggregate/WeightAggregatedRecord> // com.viktormykhailiv.kmp.health/aggregateWeight|aggregateWeight@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/aggregateWeightGroupByDuration(kotlin.time/Instant, kotlin.time/Instant, kotlin.time/Duration): kotlin/Result<kotlin.collections/List<com.viktormykhailiv.kmp.health.aggregate/WeightAggregatedRecord>> // com.viktormykhailiv.kmp.health/aggregateWeightGroupByDuration|aggregateWeightGroupByDuration@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant;kotlin.time.Duration){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/readActiveEnergyBurned(kotlin.time/Instant, kotlin.time/Instant): kotlin/Result<kotlin.collections/List<com.viktormykhailiv.kmp.health.records/ActiveEnergyBurnedRecord>> // com.viktormykhailiv.kmp.health/readActiveEnergyBurned|readActiveEnergyBurned@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant){}[0]
@@ -2895,6 +2969,7 @@ final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykha
 final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/readSexualActivity(kotlin.time/Instant, kotlin.time/Instant): kotlin/Result<kotlin.collections/List<com.viktormykhailiv.kmp.health.records/SexualActivityRecord>> // com.viktormykhailiv.kmp.health/readSexualActivity|readSexualActivity@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/readSleep(kotlin.time/Instant, kotlin.time/Instant): kotlin/Result<kotlin.collections/List<com.viktormykhailiv.kmp.health.records/SleepSessionRecord>> // com.viktormykhailiv.kmp.health/readSleep|readSleep@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/readSteps(kotlin.time/Instant, kotlin.time/Instant): kotlin/Result<kotlin.collections/List<com.viktormykhailiv.kmp.health.records/StepsRecord>> // com.viktormykhailiv.kmp.health/readSteps|readSteps@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant){}[0]
+final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/readVO2Max(kotlin.time/Instant, kotlin.time/Instant): kotlin/Result<kotlin.collections/List<com.viktormykhailiv.kmp.health.records/VO2MaxRecord>> // com.viktormykhailiv.kmp.health/readVO2Max|readVO2Max@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/HealthManager).com.viktormykhailiv.kmp.health/readWeight(kotlin.time/Instant, kotlin.time/Instant): kotlin/Result<kotlin.collections/List<com.viktormykhailiv.kmp.health.records/WeightRecord>> // com.viktormykhailiv.kmp.health/readWeight|readWeight@com.viktormykhailiv.kmp.health.HealthManager(kotlin.time.Instant;kotlin.time.Instant){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/aggregateBloodGlucose(platform.Foundation/NSDate, platform.Foundation/NSDate): com.viktormykhailiv.kmp.health.aggregate/BloodGlucoseAggregatedRecord // com.viktormykhailiv.kmp.health/aggregateBloodGlucose|aggregateBloodGlucose@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/aggregateBloodPressure(platform.Foundation/NSDate, platform.Foundation/NSDate): com.viktormykhailiv.kmp.health.aggregate/BloodPressureAggregatedRecord // com.viktormykhailiv.kmp.health/aggregateBloodPressure|aggregateBloodPressure@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
@@ -2909,6 +2984,7 @@ final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktor
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/aggregatePower(platform.Foundation/NSDate, platform.Foundation/NSDate): com.viktormykhailiv.kmp.health.aggregate/PowerAggregatedRecord // com.viktormykhailiv.kmp.health/aggregatePower|aggregatePower@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/aggregateRestingHeartRate(platform.Foundation/NSDate, platform.Foundation/NSDate): com.viktormykhailiv.kmp.health.aggregate/RestingHeartRateAggregatedRecord // com.viktormykhailiv.kmp.health/aggregateRestingHeartRate|aggregateRestingHeartRate@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/aggregateSleep(platform.Foundation/NSDate, platform.Foundation/NSDate): com.viktormykhailiv.kmp.health.aggregate/SleepAggregatedRecord // com.viktormykhailiv.kmp.health/aggregateSleep|aggregateSleep@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
+final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/aggregateVO2Max(platform.Foundation/NSDate, platform.Foundation/NSDate): com.viktormykhailiv.kmp.health.aggregate/VO2MaxAggregatedRecord // com.viktormykhailiv.kmp.health/aggregateVO2Max|aggregateVO2Max@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/aggregateWeight(platform.Foundation/NSDate, platform.Foundation/NSDate): com.viktormykhailiv.kmp.health.aggregate/WeightAggregatedRecord // com.viktormykhailiv.kmp.health/aggregateWeight|aggregateWeight@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/readBloodGlucose(platform.Foundation/NSDate, platform.Foundation/NSDate): kotlin.collections/List<com.viktormykhailiv.kmp.health.records/BloodGlucoseRecord> // com.viktormykhailiv.kmp.health/readBloodGlucose|readBloodGlucose@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/readBloodPressure(platform.Foundation/NSDate, platform.Foundation/NSDate): kotlin.collections/List<com.viktormykhailiv.kmp.health.records/BloodPressureRecord> // com.viktormykhailiv.kmp.health/readBloodPressure|readBloodPressure@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
@@ -2925,4 +3001,5 @@ final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktor
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/readRestingHeartRate(platform.Foundation/NSDate, platform.Foundation/NSDate): kotlin.collections/List<com.viktormykhailiv.kmp.health.records/RestingHeartRateRecord> // com.viktormykhailiv.kmp.health/readRestingHeartRate|readRestingHeartRate@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/readSexualActivity(platform.Foundation/NSDate, platform.Foundation/NSDate): kotlin.collections/List<com.viktormykhailiv.kmp.health.records/SexualActivityRecord> // com.viktormykhailiv.kmp.health/readSexualActivity|readSexualActivity@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/readSleep(platform.Foundation/NSDate, platform.Foundation/NSDate): kotlin.collections/List<com.viktormykhailiv.kmp.health.records/SleepSessionRecord> // com.viktormykhailiv.kmp.health/readSleep|readSleep@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
+final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/readVO2Max(platform.Foundation/NSDate, platform.Foundation/NSDate): kotlin.collections/List<com.viktormykhailiv.kmp.health.records/VO2MaxRecord> // com.viktormykhailiv.kmp.health/readVO2Max|readVO2Max@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]
 final suspend fun (com.viktormykhailiv.kmp.health/SwiftHealthManager).com.viktormykhailiv.kmp.health/readWeight(platform.Foundation/NSDate, platform.Foundation/NSDate): kotlin.collections/List<com.viktormykhailiv.kmp.health.records/WeightRecord> // com.viktormykhailiv.kmp.health/readWeight|readWeight@com.viktormykhailiv.kmp.health.SwiftHealthManager(platform.Foundation.NSDate;platform.Foundation.NSDate){}[0]

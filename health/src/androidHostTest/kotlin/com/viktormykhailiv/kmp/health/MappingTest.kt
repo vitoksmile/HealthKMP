@@ -27,6 +27,7 @@ import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.SleepStageType
 import com.viktormykhailiv.kmp.health.records.StepsRecord
+import com.viktormykhailiv.kmp.health.records.VO2MaxRecord
 import com.viktormykhailiv.kmp.health.records.WeightRecord
 import com.viktormykhailiv.kmp.health.records.metadata.Metadata
 import com.viktormykhailiv.kmp.health.region.TemperatureRegionalPreference
@@ -65,6 +66,7 @@ import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestin
 import androidx.health.connect.client.records.SexualActivityRecord as HCSexualActivityRecord
 import androidx.health.connect.client.records.SleepSessionRecord as HCSleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord as HCStepsRecord
+import androidx.health.connect.client.records.Vo2MaxRecord as HCVo2MaxRecord
 import androidx.health.connect.client.records.WeightRecord as HCWeightRecord
 
 class MappingTest {
@@ -434,6 +436,23 @@ class MappingTest {
 
         val mappedBack = hc.toHealthRecord(tempPreference) as RestingHeartRateRecord
         assertEquals(common.beatsPerMinute, mappedBack.beatsPerMinute)
+    }
+
+    @Test
+    fun vo2MaxMapping() {
+        val common = VO2MaxRecord(
+            time = time,
+            vo2Max = 45.0,
+            measurementMethod = VO2MaxRecord.MeasurementMethod.MetabolicCart,
+            metadata = metadata,
+        )
+        val hc = common.toHCRecord(tempPreference) as HCVo2MaxRecord
+        assertEquals(45.0, hc.vo2MillilitersPerMinuteKilogram)
+        assertEquals(HCVo2MaxRecord.MEASUREMENT_METHOD_METABOLIC_CART, hc.measurementMethod)
+
+        val mappedBack = hc.toHealthRecord(tempPreference) as VO2MaxRecord
+        assertEquals(common.vo2Max, mappedBack.vo2Max)
+        assertEquals(common.measurementMethod, mappedBack.measurementMethod)
     }
 
     @Test

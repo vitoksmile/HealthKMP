@@ -25,6 +25,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.RespiratoryRate
 import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
+import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodGlucoseAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodPressureAggregatedRecord
@@ -42,6 +43,7 @@ import com.viktormykhailiv.kmp.health.aggregate.RespiratoryRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.VO2MaxAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.records.BloodGlucoseRecord
 import com.viktormykhailiv.kmp.health.records.BloodPressureRecord
@@ -59,6 +61,7 @@ import com.viktormykhailiv.kmp.health.records.RespiratoryRateRecord
 import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
+import com.viktormykhailiv.kmp.health.records.VO2MaxRecord
 import com.viktormykhailiv.kmp.health.records.WeightRecord
 import kotlin.time.Duration
 import kotlin.time.Instant
@@ -274,6 +277,17 @@ suspend fun SwiftHealthManager.readSleep(
     ).filterIsInstance<SleepSessionRecord>()
 
 @Throws(Throwable::class)
+suspend fun SwiftHealthManager.readVO2Max(
+    startTime: NSDate,
+    endTime: NSDate,
+): List<VO2MaxRecord> =
+    readData(
+        startTime = startTime,
+        endTime = endTime,
+        type = VO2Max,
+    ).filterIsInstance<VO2MaxRecord>()
+
+@Throws(Throwable::class)
 suspend fun SwiftHealthManager.readWeight(
     startTime: NSDate,
     endTime: NSDate,
@@ -439,6 +453,17 @@ suspend fun SwiftHealthManager.aggregateSleep(
         endTime = endTime,
         type = Sleep,
     ) as SleepAggregatedRecord
+
+@Throws(Throwable::class)
+suspend fun SwiftHealthManager.aggregateVO2Max(
+    startTime: NSDate,
+    endTime: NSDate,
+): VO2MaxAggregatedRecord =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = VO2Max,
+    ) as VO2MaxAggregatedRecord
 
 @Throws(Throwable::class)
 suspend fun SwiftHealthManager.aggregateWeight(

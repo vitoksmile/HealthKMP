@@ -22,6 +22,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
+import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import platform.HealthKit.HKCategoryType
 import platform.HealthKit.HKCategoryTypeIdentifierMenstrualFlow
@@ -51,6 +52,7 @@ import platform.HealthKit.HKQuantityTypeIdentifierRespiratoryRate
 import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierRunningSpeed
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
+import platform.HealthKit.HKQuantityTypeIdentifierVO2Max
 import platform.HealthKit.HKSampleType
 import platform.HealthKit.HKSeriesType
 
@@ -152,6 +154,9 @@ internal fun HealthDataType.toHKSampleType(): List<HKSampleType?> = when (this) 
 
     Steps ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierStepCount))
+
+    VO2Max ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierVO2Max))
 
     Weight ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierBodyMass))

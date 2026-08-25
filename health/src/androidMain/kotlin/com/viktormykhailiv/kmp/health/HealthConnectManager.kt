@@ -22,6 +22,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.RespiratoryRate
+import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.region.RegionalPreferences
 import com.viktormykhailiv.kmp.health.region.TemperatureRegionalPreference
 import kotlinx.coroutines.CancellationException
@@ -255,6 +256,7 @@ class HealthConnectManager(
         LeanBodyMass -> aggregateLeanBodyMass(startTime = startTime, endTime = endTime)
         OxygenSaturation -> aggregateOxygenSaturation(startTime = startTime, endTime = endTime)
         RespiratoryRate -> aggregateRespiratoryRate(startTime = startTime, endTime = endTime)
+        VO2Max -> aggregateVO2Max(startTime = startTime, endTime = endTime)
         else -> throw IllegalArgumentException("Unsupported custom aggregate type: $type")
     }
 

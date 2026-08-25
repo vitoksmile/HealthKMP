@@ -15,6 +15,7 @@ enum Destination: Hashable {
     case respiratoryRate
     case restingHeartRate
     case steps
+    case vo2Max
     case weight
 }
 
@@ -72,6 +73,7 @@ struct ContentView: View {
                             navigateToRestingHeartRate: { navigation.append(Destination.restingHeartRate) },
                             navigateToSleep: {},
                             navigateToSteps: { navigation.append(Destination.steps) },
+                            navigateToVO2Max: { navigation.append(Destination.vo2Max) },
                             navigateToWeight: { navigation.append(Destination.weight) },
                         )
                     }
@@ -106,6 +108,8 @@ struct ContentView: View {
                     RestingHeartRateView()
                 case .steps:
                     StepsView()
+                case .vo2Max:
+                    VO2MaxView()
                 case .weight:
                     WeightView()
                 }

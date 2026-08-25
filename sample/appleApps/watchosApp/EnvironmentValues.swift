@@ -19,6 +19,7 @@ extension EnvironmentValues {
         HealthDataTypeRestingHeartRate(),
         HealthDataTypeSleep(),
         HealthDataTypeSteps(),
+        HealthDataTypeVO2Max(),
         HealthDataTypeWeight(),
     ]
     @Entry var writeTypes: [HealthDataType] = [
@@ -36,6 +37,7 @@ extension EnvironmentValues {
         HealthDataTypeRestingHeartRate(),
         HealthDataTypeSleep(),
         HealthDataTypeSteps(),
+        HealthDataTypeVO2Max(),
         HealthDataTypeWeight(),
     ]
 }
