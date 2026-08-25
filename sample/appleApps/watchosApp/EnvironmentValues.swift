@@ -6,6 +6,7 @@ extension EnvironmentValues {
     
     @Entry var readTypes: [HealthDataType] = [
         HealthDataTypeActiveEnergyBurned(),
+        HealthDataTypeBasalEnergyBurned(),
         HealthDataTypeBloodGlucose(),
         HealthDataTypeBloodPressure(),
         HealthDataTypeBodyTemperature(),
@@ -14,6 +15,8 @@ extension EnvironmentValues {
         HealthDataTypeHeartRate(),
         HealthDataTypeHeartRateVariability(),
         HealthDataTypeHeight(),
+        HealthDataTypeHydration(),
+        HealthDataTypeNutrition(),
         HealthDataTypeOxygenSaturation(),
         HealthDataTypeRespiratoryRate(),
         HealthDataTypeRestingHeartRate(),
@@ -24,6 +27,7 @@ extension EnvironmentValues {
     ]
     @Entry var writeTypes: [HealthDataType] = [
         HealthDataTypeActiveEnergyBurned(),
+        HealthDataTypeBasalEnergyBurned(),
         HealthDataTypeBloodGlucose(),
         HealthDataTypeBloodPressure(),
         HealthDataTypeBodyTemperature(),
@@ -32,6 +36,8 @@ extension EnvironmentValues {
         HealthDataTypeHeartRate(),
         HealthDataTypeHeartRateVariability(),
         HealthDataTypeHeight(),
+        HealthDataTypeHydration(),
+        HealthDataTypeNutrition(),
         HealthDataTypeOxygenSaturation(),
         HealthDataTypeRespiratoryRate(),
         HealthDataTypeRestingHeartRate(),

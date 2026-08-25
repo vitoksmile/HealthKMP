@@ -2,21 +2,23 @@
 
 package com.viktormykhailiv.kmp.health
 
-import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
-import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.ActiveEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BasalEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodPressure
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyFat
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
 import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
+import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
-import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
+import com.viktormykhailiv.kmp.health.HealthDataType.Hydration
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
+import com.viktormykhailiv.kmp.health.HealthDataType.Nutrition
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
@@ -27,17 +29,20 @@ import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
 import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
+import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.BasalEnergyBurnedAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodGlucoseAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodPressureAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BodyFatAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BodyTemperatureAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.CyclingPedalingCadenceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.DistanceAggregatedRecord
-import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.HydrationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.NutritionAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.OxygenSaturationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RespiratoryRateAggregatedRecord
@@ -48,12 +53,14 @@ import com.viktormykhailiv.kmp.health.aggregate.VO2MaxAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.region.TemperatureRegionalPreference
+import com.viktormykhailiv.kmp.health.units.liters
 import com.viktormykhailiv.kmp.health.units.watts
 import kotlinx.cinterop.UnsafeNumber
 import kotlin.time.Instant
 import kotlinx.datetime.toKotlinInstant
 import platform.HealthKit.HKQuantityType
 import platform.HealthKit.HKQuantityTypeIdentifierActiveEnergyBurned
+import platform.HealthKit.HKQuantityTypeIdentifierBasalEnergyBurned
 import platform.HealthKit.HKQuantityTypeIdentifierBloodGlucose
 import platform.HealthKit.HKQuantityTypeIdentifierBloodPressureDiastolic
 import platform.HealthKit.HKQuantityTypeIdentifierBloodPressureSystolic
@@ -62,17 +69,24 @@ import platform.HealthKit.HKQuantityTypeIdentifierBodyMass
 import platform.HealthKit.HKQuantityTypeIdentifierBodyTemperature
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingCadence
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingPower
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryCarbohydrates
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryEnergyConsumed
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryFatTotal
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryWater
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryProtein
 import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRateVariabilitySDNN
+import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
 import platform.HealthKit.HKQuantityTypeIdentifierOxygenSaturation
 import platform.HealthKit.HKQuantityTypeIdentifierRespiratoryRate
-import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
 import platform.HealthKit.HKQuantityTypeIdentifierVO2Max
 import platform.HealthKit.HKStatistics
+import platform.HealthKit.HKUnit
+import platform.HealthKit.literUnit
 import platform.HealthKit.HKStatisticsOptionCumulativeSum
 import platform.HealthKit.HKStatisticsOptionDiscreteAverage
 import platform.HealthKit.HKStatisticsOptionDiscreteMax
@@ -81,14 +95,14 @@ import platform.HealthKit.HKStatisticsOptions
 import kotlin.time.Duration.Companion.seconds
 
 internal fun HealthDataType.toHKQuantityType(): List<HKQuantityType?> = when (this) {
-    BloodGlucose ->
-        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierBloodGlucose))
-
-    Distance ->
-        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierDistanceWalkingRunning))
-
     ActiveEnergyBurned ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierActiveEnergyBurned))
+
+    BasalEnergyBurned ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierBasalEnergyBurned))
+
+    BloodGlucose ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierBloodGlucose))
 
     BloodPressure ->
         listOf(
@@ -105,6 +119,9 @@ internal fun HealthDataType.toHKQuantityType(): List<HKQuantityType?> = when (th
     CyclingPedalingCadence ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierCyclingCadence))
 
+    Distance ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierDistanceWalkingRunning))
+
     is Exercise ->
         throw IllegalArgumentException("Exercise is not supported for aggregation")
 
@@ -117,6 +134,9 @@ internal fun HealthDataType.toHKQuantityType(): List<HKQuantityType?> = when (th
     Height ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierHeight))
 
+    Hydration ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierDietaryWater))
+
     LeanBodyMass ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierLeanBodyMass))
 
@@ -125,6 +145,14 @@ internal fun HealthDataType.toHKQuantityType(): List<HKQuantityType?> = when (th
 
     MenstruationPeriod ->
         throw IllegalArgumentException("MenstruationPeriod is not supported for aggregation")
+
+    Nutrition ->
+        listOf(
+            HKQuantityTypeIdentifierDietaryEnergyConsumed,
+            HKQuantityTypeIdentifierDietaryCarbohydrates,
+            HKQuantityTypeIdentifierDietaryProtein,
+            HKQuantityTypeIdentifierDietaryFatTotal,
+        ).map { HKQuantityType.quantityTypeForIdentifier(it) }
 
     OvulationTest ->
         throw IllegalArgumentException("OvulationTest is not supported for aggregation")
@@ -161,14 +189,14 @@ internal fun HealthDataType.toHKQuantityType(): List<HKQuantityType?> = when (th
  * Note: following `AggregateMetric` must be aligned with [toHealthAggregatedRecord].
  */
 internal fun HealthDataType.toHKStatisticOptions(): HKStatisticsOptions = when (this) {
-    BloodGlucose ->
-        discreteStatisticsOptions()
-
-    Distance ->
-        HKStatisticsOptionCumulativeSum
-
     ActiveEnergyBurned ->
         HKStatisticsOptionCumulativeSum
+
+    BasalEnergyBurned ->
+        HKStatisticsOptionCumulativeSum
+
+    BloodGlucose ->
+        discreteStatisticsOptions()
 
     BloodPressure ->
         discreteStatisticsOptions()
@@ -182,6 +210,9 @@ internal fun HealthDataType.toHKStatisticOptions(): HKStatisticsOptions = when (
     CyclingPedalingCadence ->
         discreteStatisticsOptions()
 
+    Distance ->
+        HKStatisticsOptionCumulativeSum
+
     is Exercise ->
         discreteStatisticsOptions()
 
@@ -194,6 +225,9 @@ internal fun HealthDataType.toHKStatisticOptions(): HKStatisticsOptions = when (
     Height ->
         discreteStatisticsOptions()
 
+    Hydration ->
+        HKStatisticsOptionCumulativeSum
+
     LeanBodyMass ->
         discreteStatisticsOptions()
 
@@ -202,6 +236,9 @@ internal fun HealthDataType.toHKStatisticOptions(): HKStatisticsOptions = when (
 
     MenstruationPeriod ->
         throw IllegalArgumentException("MenstruationPeriod is not supported for aggregation")
+
+    Nutrition ->
+        HKStatisticsOptionCumulativeSum
 
     OvulationTest ->
         throw IllegalArgumentException("OvulationTest is not supported for aggregation")
@@ -251,6 +288,14 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
                 startTime = record.startDate.toKotlinInstant(),
                 endTime = record.endDate.toKotlinInstant(),
                 energy = record.sumQuantity().energyValue,
+            )
+        }
+
+        HKQuantityTypeIdentifierBasalEnergyBurned -> {
+            BasalEnergyBurnedAggregatedRecord(
+                startTime = record.startDate.toKotlinInstant(),
+                endTime = record.endDate.toKotlinInstant(),
+                totalEnergyBurned = record.sumQuantity()?.energyValue ?: com.viktormykhailiv.kmp.health.units.Energy.kilocalories(0.0),
             )
         }
 
@@ -357,6 +402,14 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
             )
         }
 
+        HKQuantityTypeIdentifierDietaryWater -> {
+            HydrationAggregatedRecord(
+                startTime = record.startDate.toKotlinInstant(),
+                endTime = record.endDate.toKotlinInstant(),
+                totalVolume = record.sumQuantity()?.doubleValueForUnit(HKUnit.literUnit())?.liters ?: com.viktormykhailiv.kmp.health.units.Volume.zero(),
+            )
+        }
+
         HKQuantityTypeIdentifierLeanBodyMass -> {
             LeanBodyMassAggregatedRecord(
                 startTime = record.startDate.toKotlinInstant(),
@@ -367,6 +420,20 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
             )
         }
 
+        HKQuantityTypeIdentifierDietaryEnergyConsumed,
+        HKQuantityTypeIdentifierDietaryCarbohydrates,
+        HKQuantityTypeIdentifierDietaryProtein,
+        HKQuantityTypeIdentifierDietaryFatTotal -> {
+            NutritionAggregatedRecord(
+                startTime = record.startDate.toKotlinInstant(),
+                endTime = record.endDate.toKotlinInstant(),
+                totalEnergy = firstOrNull { it.quantityType.identifier == HKQuantityTypeIdentifierDietaryEnergyConsumed }?.sumQuantity()?.energyValue,
+                totalCarbohydrate = firstOrNull { it.quantityType.identifier == HKQuantityTypeIdentifierDietaryCarbohydrates }?.sumQuantity()?.massValue,
+                totalProtein = firstOrNull { it.quantityType.identifier == HKQuantityTypeIdentifierDietaryProtein }?.sumQuantity()?.massValue,
+                totalFat = firstOrNull { it.quantityType.identifier == HKQuantityTypeIdentifierDietaryFatTotal }?.sumQuantity()?.massValue,
+            )
+        }
+
         HKQuantityTypeIdentifierOxygenSaturation -> {
             OxygenSaturationAggregatedRecord(
                 startTime = record.startDate.toKotlinInstant(),
@@ -374,17 +441,6 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
                 avg = record.averageQuantity().percentValue,
                 min = record.minimumQuantity().percentValue,
                 max = record.maximumQuantity().percentValue,
-            )
-        }
-
-        HKQuantityTypeIdentifierRestingHeartRate -> {
-            RestingHeartRateAggregatedRecord(
-                startTime = record.startDate.toKotlinInstant(),
-                endTime = record.endDate.toKotlinInstant(),
-                avg = record.averageQuantity().heartRateValue,
-                min = record.minimumQuantity().heartRateValue,
-                max = record.maximumQuantity().heartRateValue,
-            )
             )
         }
 

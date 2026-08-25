@@ -8,6 +8,9 @@ sealed interface HealthDataType {
     /** Active energy burned measurement. */
     data object ActiveEnergyBurned : HealthDataType
 
+    /** Energy burned at rest (basal metabolic rate). */
+    data object BasalEnergyBurned : HealthDataType
+
     /** Blood glucose measurement. */
     data object BloodGlucose : HealthDataType
 
@@ -54,6 +57,9 @@ sealed interface HealthDataType {
     /** Height measurement. */
     data object Height : HealthDataType
 
+    /** Volume of liquid consumed. */
+    data object Hydration : HealthDataType
+
     /** Lean body mass measurement. */
     data object LeanBodyMass : HealthDataType
 
@@ -62,6 +68,9 @@ sealed interface HealthDataType {
 
     /** Menstruation period date range. */
     data object MenstruationPeriod : HealthDataType
+
+    /** Dietary food intake. */
+    data object Nutrition : HealthDataType
 
     /** Ovulation test result. */
     data object OvulationTest : HealthDataType
@@ -75,7 +84,6 @@ sealed interface HealthDataType {
     /** Respiratory rate measurement in breaths per minute. */
     data object RespiratoryRate : HealthDataType
 
-    /** Resting heart rate measurement in beats per minute. */
     /**
      * Resting heart rate measurement in beats per minute.
      *

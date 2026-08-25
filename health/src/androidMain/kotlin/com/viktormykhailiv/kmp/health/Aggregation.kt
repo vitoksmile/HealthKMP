@@ -8,6 +8,8 @@ import androidx.health.connect.client.records.CyclingPedalingCadenceRecord
 import androidx.health.connect.client.records.DistanceRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeightRecord
+import androidx.health.connect.client.records.HydrationRecord as HCHydrationRecord
+import androidx.health.connect.client.records.NutritionRecord as HCNutritionRecord
 import androidx.health.connect.client.records.PowerRecord
 import androidx.health.connect.client.records.RespiratoryRateRecord
 import androidx.health.connect.client.records.RestingHeartRateRecord
@@ -15,6 +17,7 @@ import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.records.WeightRecord
 import com.viktormykhailiv.kmp.health.HealthDataType.ActiveEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BasalEnergyBurned
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodPressure
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyFat
@@ -24,11 +27,12 @@ import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
-import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
+import com.viktormykhailiv.kmp.health.HealthDataType.Hydration
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
+import com.viktormykhailiv.kmp.health.HealthDataType.Nutrition
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
@@ -40,6 +44,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.Steps
 import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.BasalEnergyBurnedAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodGlucoseAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodPressureAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BodyFatAggregatedRecord
@@ -48,9 +53,10 @@ import com.viktormykhailiv.kmp.health.aggregate.CyclingPedalingCadenceAggregated
 import com.viktormykhailiv.kmp.health.aggregate.DistanceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRecord
-import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.HydrationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.NutritionAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.OxygenSaturationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RespiratoryRateAggregatedRecord
@@ -60,10 +66,13 @@ import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.VO2MaxAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.units.BloodGlucose as BloodGlucoseUnit
+import com.viktormykhailiv.kmp.health.units.Energy
 import com.viktormykhailiv.kmp.health.units.Mass
 import com.viktormykhailiv.kmp.health.units.Temperature
+import com.viktormykhailiv.kmp.health.units.Volume
 import com.viktormykhailiv.kmp.health.units.kilocalories
 import com.viktormykhailiv.kmp.health.units.kilograms
+import com.viktormykhailiv.kmp.health.units.liters
 import com.viktormykhailiv.kmp.health.units.meters
 import com.viktormykhailiv.kmp.health.units.millimetersOfMercury
 import com.viktormykhailiv.kmp.health.units.percent
@@ -82,6 +91,7 @@ import kotlin.time.toKotlinDuration
  */
 internal val HealthDataType.isCustomAggregate: Boolean
     get() = when (this) {
+        BasalEnergyBurned,
         BloodGlucose,
         BodyFat,
         BodyTemperature,
@@ -103,6 +113,9 @@ internal val HealthDataType.isCustomAggregate: Boolean
 internal fun HealthDataType.toAggregateMetrics(): Set<AggregateMetric<Any>> = when (this) {
     ActiveEnergyBurned ->
         setOf(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL)
+
+    BasalEnergyBurned ->
+        throw IllegalArgumentException("Aggregated BasalEnergyBurned is not supported and must be aggregated manually")
 
     BloodGlucose ->
         throw IllegalArgumentException("Aggregated BloodGlucose is not supported and must be aggregated manually")
@@ -144,6 +157,9 @@ internal fun HealthDataType.toAggregateMetrics(): Set<AggregateMetric<Any>> = wh
     Height ->
         setOf(HeightRecord.HEIGHT_AVG, HeightRecord.HEIGHT_MIN, HeightRecord.HEIGHT_MAX)
 
+    Hydration ->
+        setOf(HCHydrationRecord.VOLUME_TOTAL)
+
     LeanBodyMass ->
         throw IllegalArgumentException("Aggregated LeanBodyMass is not supported and must be aggregated manually")
 
@@ -152,6 +168,14 @@ internal fun HealthDataType.toAggregateMetrics(): Set<AggregateMetric<Any>> = wh
 
     MenstruationPeriod ->
         throw IllegalArgumentException("Aggregated MenstruationPeriod is not supported and must be aggregated manually")
+
+    Nutrition ->
+        setOf(
+            HCNutritionRecord.ENERGY_TOTAL,
+            HCNutritionRecord.PROTEIN_TOTAL,
+            HCNutritionRecord.TOTAL_CARBOHYDRATE_TOTAL,
+            HCNutritionRecord.TOTAL_FAT_TOTAL,
+        )
 
     OvulationTest ->
         throw IllegalArgumentException("Aggregated OvulationTest is not supported and must be aggregated manually")
@@ -206,6 +230,9 @@ internal fun AggregationResult.toHealthAggregatedRecord(
                 ?: 0.kilocalories,
         )
     }
+
+    is BasalEnergyBurned ->
+        throw IllegalArgumentException("Aggregated BasalEnergyBurned is not supported and must be aggregated manually")
 
     is BloodGlucose ->
         throw IllegalArgumentException("Aggregated BloodGlucose is not supported and must be aggregated manually")
@@ -283,6 +310,14 @@ internal fun AggregationResult.toHealthAggregatedRecord(
         )
     }
 
+    is Hydration -> {
+        HydrationAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            totalVolume = get(HCHydrationRecord.VOLUME_TOTAL)?.inLiters?.liters ?: 0.liters,
+        )
+    }
+
     is LeanBodyMass ->
         throw IllegalArgumentException("Aggregated LeanBodyMass is not supported and must be aggregated manually")
 
@@ -291,6 +326,17 @@ internal fun AggregationResult.toHealthAggregatedRecord(
 
     is MenstruationPeriod ->
         throw IllegalArgumentException("Aggregated MenstruationPeriod is not supported and must be aggregated manually")
+
+    is Nutrition -> {
+        NutritionAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            totalEnergy = get(HCNutritionRecord.ENERGY_TOTAL)?.toEnergy(),
+            totalProtein = get(HCNutritionRecord.PROTEIN_TOTAL)?.toMass(),
+            totalCarbohydrate = get(HCNutritionRecord.TOTAL_CARBOHYDRATE_TOTAL)?.toMass(),
+            totalFat = get(HCNutritionRecord.TOTAL_FAT_TOTAL)?.toMass(),
+        )
+    }
 
     is OvulationTest ->
         throw IllegalArgumentException("Aggregated OvulationTest is not supported and must be aggregated manually")
@@ -354,6 +400,23 @@ internal fun AggregationResult.toHealthAggregatedRecord(
         )
     }
 }
+
+internal suspend fun HealthConnectManager.aggregateBasalEnergyBurned(
+    startTime: Instant,
+    endTime: Instant,
+): BasalEnergyBurnedAggregatedRecord =
+    readBasalEnergyBurned(
+        startTime = startTime,
+        endTime = endTime,
+    ).mapCatching { records ->
+        BasalEnergyBurnedAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            totalEnergyBurned = Energy.kilocalories(
+                records.sumOf { it.energy.inKilocalories }
+            ),
+        )
+    }.getOrThrow()
 
 internal suspend fun HealthConnectManager.aggregateBloodGlucose(
     startTime: Instant,

@@ -25,6 +25,7 @@ Note that for Android, the target device **needs** to have [Google Fit](https://
 ## Supported data types (iOS, watchOS, Android)
 
 - Active energy burned
+- Basal energy burned
 - Blood glucose
 - Blood pressure
 - Body fat
@@ -35,14 +36,19 @@ Note that for Android, the target device **needs** to have [Google Fit](https://
 - Heart rate
 - Heart rate variability*
 - Height
+- Hydration
 - Lean body mass
 - Menstruation
+- Nutrition
 - Ovulation test
+- Oxygen saturation
 - Power
+- Respiratory rate
 - Resting heart rate (read-only on iOS and watchOS)
 - Sexual activity
 - Sleep
 - Steps
+- VO2 Max
 - Weight
 
 > \* **Note on Heart rate variability (HRV)**: Android Health Connect measures HRV using the RMSSD calculation method ($ms$), whereas Apple HealthKit measures HRV using the SDNN calculation method ($ms$). Both are exposed via `HeartRateVariabilityRecord`.
@@ -57,6 +63,7 @@ Note that for Android, the target device **needs** to have [Google Fit](https://
 - Percentage: e.g. 100%, 89.62%
 - Pressure: millimeters of Mercury (mmHg)
 - Temperature: Celsius, Fahrenheit
+- Volume: liters, milliliters, fluid ounces
 
 ## Supported regional preferences
 

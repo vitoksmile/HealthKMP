@@ -1,19 +1,22 @@
 package com.viktormykhailiv.kmp.health
 
-import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
-import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.ActiveEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BasalEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodPressure
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyFat
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
 import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
+import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
+import com.viktormykhailiv.kmp.health.HealthDataType.Hydration
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
+import com.viktormykhailiv.kmp.health.HealthDataType.Nutrition
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
@@ -32,6 +35,7 @@ import platform.HealthKit.HKCategoryTypeIdentifierSleepAnalysis
 import platform.HealthKit.HKObjectType
 import platform.HealthKit.HKQuantityType
 import platform.HealthKit.HKQuantityTypeIdentifierActiveEnergyBurned
+import platform.HealthKit.HKQuantityTypeIdentifierBasalEnergyBurned
 import platform.HealthKit.HKQuantityTypeIdentifierBloodGlucose
 import platform.HealthKit.HKQuantityTypeIdentifierBloodPressureDiastolic
 import platform.HealthKit.HKQuantityTypeIdentifierBloodPressureSystolic
@@ -41,6 +45,15 @@ import platform.HealthKit.HKQuantityTypeIdentifierBodyTemperature
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingCadence
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingPower
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingSpeed
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryCarbohydrates
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryEnergyConsumed
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryFatSaturated
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryFatTotal
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryFiber
+import platform.HealthKit.HKQuantityTypeIdentifierDietarySodium
+import platform.HealthKit.HKQuantityTypeIdentifierDietarySugar
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryWater
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryProtein
 import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
 import platform.HealthKit.HKQuantityTypeIdentifierFlightsClimbed
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
@@ -69,6 +82,9 @@ internal fun List<HealthDataType>.toHKShareTypes(): Set<HKSampleType> =
 internal fun HealthDataType.toHKSampleType(): List<HKSampleType?> = when (this) {
     ActiveEnergyBurned ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierActiveEnergyBurned))
+
+    BasalEnergyBurned ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierBasalEnergyBurned))
 
     BloodGlucose ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierBloodGlucose))
@@ -122,6 +138,9 @@ internal fun HealthDataType.toHKSampleType(): List<HKSampleType?> = when (this) 
     Height ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierHeight))
 
+    Hydration ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierDietaryWater))
+
     LeanBodyMass ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierLeanBodyMass))
 
@@ -130,6 +149,18 @@ internal fun HealthDataType.toHKSampleType(): List<HKSampleType?> = when (this) 
 
     MenstruationPeriod ->
         listOf(HKCategoryType.categoryTypeForIdentifier(HKCategoryTypeIdentifierMenstrualFlow))
+
+    Nutrition ->
+        listOf(
+            HKQuantityTypeIdentifierDietaryEnergyConsumed,
+            HKQuantityTypeIdentifierDietaryCarbohydrates,
+            HKQuantityTypeIdentifierDietaryProtein,
+            HKQuantityTypeIdentifierDietaryFatTotal,
+            HKQuantityTypeIdentifierDietaryFatSaturated,
+            HKQuantityTypeIdentifierDietaryFiber,
+            HKQuantityTypeIdentifierDietarySugar,
+            HKQuantityTypeIdentifierDietarySodium,
+        ).map { HKQuantityType.quantityTypeForIdentifier(it) }
 
     OvulationTest ->
         listOf(HKCategoryType.categoryTypeForIdentifier(HKCategoryTypeIdentifierOvulationTestResult))

@@ -11,6 +11,9 @@ sealed interface NavDestinations {
     data object ActiveEnergyBurned : NavDestinations
 
     @Serializable
+    data object BasalEnergyBurned : NavDestinations
+
+    @Serializable
     data object BloodGlucose : NavDestinations
 
     @Serializable
@@ -41,6 +44,9 @@ sealed interface NavDestinations {
     data object Height : NavDestinations
 
     @Serializable
+    data object Hydration : NavDestinations
+
+    @Serializable
     data object LeanBodyMass : NavDestinations
 
     @Serializable
@@ -48,6 +54,9 @@ sealed interface NavDestinations {
 
     @Serializable
     data object MenstruationPeriod : NavDestinations
+
+    @Serializable
+    data object Nutrition : NavDestinations
 
     @Serializable
     data object OvulationTest : NavDestinations

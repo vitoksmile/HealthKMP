@@ -7,21 +7,23 @@ import com.google.android.gms.fitness.data.DataSource
 import com.google.android.gms.fitness.data.Field
 import com.google.android.gms.fitness.data.SleepStages
 import com.viktormykhailiv.kmp.health.HealthDataType
-import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
-import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.ActiveEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BasalEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodPressure
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyFat
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
 import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
+import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
-import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
+import com.viktormykhailiv.kmp.health.HealthDataType.Hydration
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
+import com.viktormykhailiv.kmp.health.HealthDataType.Nutrition
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
@@ -34,11 +36,14 @@ import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import com.viktormykhailiv.kmp.health.HealthRecord
 import com.viktormykhailiv.kmp.health.groupByRecords
+import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
+import com.viktormykhailiv.kmp.health.records.BasalEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.BodyFatRecord
 import com.viktormykhailiv.kmp.health.records.DistanceRecord
-import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
+import com.viktormykhailiv.kmp.health.records.HydrationRecord
+import com.viktormykhailiv.kmp.health.records.NutritionRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.SleepStageType
 import com.viktormykhailiv.kmp.health.records.StepsRecord
@@ -68,6 +73,9 @@ internal fun List<DataPoint>.toHealthRecords(type: HealthDataType): List<HealthR
                 )
             }
         }
+
+        is BasalEnergyBurned ->
+            throw IllegalArgumentException("BasalEnergyBurned is not supported")
 
         is BloodGlucose ->
             throw IllegalArgumentException("BloodGlucose is not supported")
@@ -138,6 +146,9 @@ internal fun List<DataPoint>.toHealthRecords(type: HealthDataType): List<HealthR
             }
         }
 
+        is Hydration ->
+            throw IllegalArgumentException("Hydration is not supported")
+
         is LeanBodyMass ->
             throw IllegalArgumentException("LeanBodyMass is not supported")
 
@@ -146,6 +157,9 @@ internal fun List<DataPoint>.toHealthRecords(type: HealthDataType): List<HealthR
 
         is MenstruationPeriod ->
             throw IllegalArgumentException("MenstruationPeriod is not supported")
+
+        is Nutrition ->
+            throw IllegalArgumentException("Nutrition is not supported")
 
         is OvulationTest ->
             throw IllegalArgumentException("OvulationTest is not supported")
@@ -251,6 +265,9 @@ private fun HealthRecord.toDataPoints(
         )
     }
 
+    is BasalEnergyBurnedRecord ->
+        throw IllegalArgumentException("BasalEnergyBurned is not supported")
+
     is DistanceRecord -> {
         listOf(
             DataPoint.builder(dataSource)
@@ -288,6 +305,12 @@ private fun HealthRecord.toDataPoints(
                 .build()
         )
     }
+
+    is HydrationRecord ->
+        throw IllegalArgumentException("Hydration is not supported")
+
+    is NutritionRecord ->
+        throw IllegalArgumentException("Nutrition is not supported")
 
     is SleepSessionRecord -> {
         record.stages.map { stage ->

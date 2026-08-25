@@ -3,6 +3,7 @@ import SwiftUI
 struct DataTypesView : View {
     
     let navigateToActiveEnergyBurned: () -> Void
+    let navigateToBasalEnergyBurned: () -> Void
     let navigateToBloodGlucose: () -> Void
     let navigateToBloodPressure: () -> Void
     let navigateToBodyTemperature: () -> Void
@@ -11,6 +12,8 @@ struct DataTypesView : View {
     let navigateToHeartRate: () -> Void
     let navigateToHeartRateVariability: () -> Void
     let navigateToHeight: () -> Void
+    let navigateToHydration: () -> Void
+    let navigateToNutrition: () -> Void
     let navigateToOxygenSaturation: () -> Void
     let navigateToRespiratoryRate: () -> Void
     let navigateToRestingHeartRate: () -> Void
@@ -22,6 +25,10 @@ struct DataTypesView : View {
     var body: some View {
         Button("Active energy burned") {
             navigateToActiveEnergyBurned()
+        }
+
+        Button("Basal energy burned") {
+            navigateToBasalEnergyBurned()
         }
         
         Button("Blood glucose") {
@@ -54,6 +61,14 @@ struct DataTypesView : View {
         
         Button("Height") {
             navigateToHeight()
+        }
+
+        Button("Hydration") {
+            navigateToHydration()
+        }
+
+        Button("Nutrition") {
+            navigateToNutrition()
         }
         
         Button("Oxygen saturation") {
@@ -89,6 +104,7 @@ struct DataTypesView : View {
 #Preview {
     DataTypesView(
         navigateToActiveEnergyBurned: {},
+        navigateToBasalEnergyBurned: {},
         navigateToBloodGlucose: {},
         navigateToBloodPressure: {},
         navigateToBodyTemperature: {},
@@ -97,12 +113,14 @@ struct DataTypesView : View {
         navigateToHeartRate: {},
         navigateToHeartRateVariability: {},
         navigateToHeight: {},
+        navigateToHydration: {},
+        navigateToNutrition: {},
         navigateToOxygenSaturation: {},
         navigateToRespiratoryRate: {},
         navigateToRestingHeartRate: {},
         navigateToSleep: {},
         navigateToSteps: {},
         navigateToVO2Max: {},
-        navigateToWeight: {},
+        navigateToWeight: {}
     )
 }

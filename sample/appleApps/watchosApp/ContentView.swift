@@ -3,6 +3,7 @@ import HealthKMP
 
 enum Destination: Hashable {
     case activeEnergyBurned
+    case basalEnergyBurned
     case bloodGlucose
     case bloodPressure
     case bodyTemperature
@@ -11,6 +12,8 @@ enum Destination: Hashable {
     case heartRate
     case heartRateVariability
     case height
+    case hydration
+    case nutrition
     case oxygenSaturation
     case respiratoryRate
     case restingHeartRate
@@ -60,6 +63,7 @@ struct ContentView: View {
                         
                         DataTypesView(
                             navigateToActiveEnergyBurned: { navigation.append(Destination.activeEnergyBurned) },
+                            navigateToBasalEnergyBurned: { navigation.append(Destination.basalEnergyBurned) },
                             navigateToBloodGlucose: { navigation.append(Destination.bloodGlucose) },
                             navigateToBloodPressure: { navigation.append(Destination.bloodPressure) },
                             navigateToBodyTemperature: { navigation.append(Destination.bodyTemperature) },
@@ -68,13 +72,15 @@ struct ContentView: View {
                             navigateToHeartRate: { navigation.append(Destination.heartRate) },
                             navigateToHeartRateVariability: { navigation.append(Destination.heartRateVariability) },
                             navigateToHeight: { navigation.append(Destination.height) },
+                            navigateToHydration: { navigation.append(Destination.hydration) },
+                            navigateToNutrition: { navigation.append(Destination.nutrition) },
                             navigateToOxygenSaturation: { navigation.append(Destination.oxygenSaturation) },
                             navigateToRespiratoryRate: { navigation.append(Destination.respiratoryRate) },
                             navigateToRestingHeartRate: { navigation.append(Destination.restingHeartRate) },
                             navigateToSleep: {},
                             navigateToSteps: { navigation.append(Destination.steps) },
                             navigateToVO2Max: { navigation.append(Destination.vo2Max) },
-                            navigateToWeight: { navigation.append(Destination.weight) },
+                            navigateToWeight: { navigation.append(Destination.weight) }
                         )
                     }
                 }
@@ -84,6 +90,8 @@ struct ContentView: View {
                 switch destination {
                 case .activeEnergyBurned:
                     ActiveEnergyBurnedView()
+                case .basalEnergyBurned:
+                    BasalEnergyBurnedView()
                 case .bloodGlucose:
                     BloodGlucoseView()
                 case .bloodPressure:
@@ -100,6 +108,10 @@ struct ContentView: View {
                     HeartRateVariabilityView()
                 case .height:
                     HeightView()
+                case .hydration:
+                    HydrationView()
+                case .nutrition:
+                    NutritionView()
                 case .oxygenSaturation:
                     OxygenSaturationView()
                 case .respiratoryRate:

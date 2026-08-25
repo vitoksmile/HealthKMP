@@ -2,20 +2,23 @@
 
 package com.viktormykhailiv.kmp.health
 
-import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
-import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.ActiveEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BasalEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodPressure
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyFat
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
 import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
+import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
+import com.viktormykhailiv.kmp.health.HealthDataType.Hydration
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
+import com.viktormykhailiv.kmp.health.HealthDataType.Nutrition
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
@@ -26,18 +29,21 @@ import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
 import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
+import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.BasalEnergyBurnedAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodGlucoseAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BloodPressureAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BodyFatAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.BodyTemperatureAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.CyclingPedalingCadenceAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.DistanceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeartRateVariabilityAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.HydrationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.NutritionAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.OxygenSaturationAggregatedRecord
-import com.viktormykhailiv.kmp.health.aggregate.CyclingPedalingCadenceAggregatedRecord
-import com.viktormykhailiv.kmp.health.aggregate.DistanceAggregatedRecord
-import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RespiratoryRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
@@ -45,19 +51,22 @@ import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.VO2MaxAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
+import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
+import com.viktormykhailiv.kmp.health.records.BasalEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.BloodGlucoseRecord
 import com.viktormykhailiv.kmp.health.records.BloodPressureRecord
 import com.viktormykhailiv.kmp.health.records.BodyFatRecord
 import com.viktormykhailiv.kmp.health.records.BodyTemperatureRecord
 import com.viktormykhailiv.kmp.health.records.CyclingPedalingCadenceRecord
 import com.viktormykhailiv.kmp.health.records.DistanceRecord
-import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeartRateVariabilityRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
+import com.viktormykhailiv.kmp.health.records.HydrationRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
+import com.viktormykhailiv.kmp.health.records.NutritionRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
@@ -109,6 +118,23 @@ suspend fun HealthManager.readActiveEnergyBurned(
         endTime = endTime,
         type = ActiveEnergyBurned,
     ).map { it.filterIsInstance<ActiveEnergyBurnedRecord>() }
+
+/**
+ * Reads [BasalEnergyBurnedRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a list of [BasalEnergyBurnedRecord]s.
+ */
+suspend fun HealthManager.readBasalEnergyBurned(
+    startTime: Instant,
+    endTime: Instant,
+): Result<List<BasalEnergyBurnedRecord>> =
+    readData(
+        startTime = startTime,
+        endTime = endTime,
+        type = BasalEnergyBurned,
+    ).map { it.filterIsInstance<BasalEnergyBurnedRecord>() }
 
 /**
  * Reads [BloodGlucoseRecord]s within the specified time range.
@@ -283,6 +309,23 @@ suspend fun HealthManager.readHeight(
     ).map { it.filterIsInstance<HeightRecord>() }
 
 /**
+ * Reads [HydrationRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a list of [HydrationRecord]s.
+ */
+suspend fun HealthManager.readHydration(
+    startTime: Instant,
+    endTime: Instant,
+): Result<List<HydrationRecord>> =
+    readData(
+        startTime = startTime,
+        endTime = endTime,
+        type = Hydration,
+    ).map { it.filterIsInstance<HydrationRecord>() }
+
+/**
  * Reads [LeanBodyMassRecord]s within the specified time range.
  *
  * @param startTime The start time of the range (inclusive).
@@ -332,6 +375,23 @@ suspend fun HealthManager.readMenstruationPeriod(
         endTime = endTime,
         type = MenstruationPeriod,
     ).map { it.filterIsInstance<MenstruationPeriodRecord>() }
+
+/**
+ * Reads [NutritionRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a list of [NutritionRecord]s.
+ */
+suspend fun HealthManager.readNutrition(
+    startTime: Instant,
+    endTime: Instant,
+): Result<List<NutritionRecord>> =
+    readData(
+        startTime = startTime,
+        endTime = endTime,
+        type = Nutrition,
+    ).map { it.filterIsInstance<NutritionRecord>() }
 
 /**
  * Reads [OvulationTestRecord]s within the specified time range.
@@ -523,6 +583,23 @@ suspend fun HealthManager.aggregateActiveEnergyBurned(
     ).map { it as ActiveEnergyBurnedAggregatedRecord }
 
 /**
+ * Aggregates [BasalEnergyBurnedRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a [BasalEnergyBurnedAggregatedRecord].
+ */
+suspend fun HealthManager.aggregateBasalEnergyBurned(
+    startTime: Instant,
+    endTime: Instant,
+): Result<BasalEnergyBurnedAggregatedRecord> =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = BasalEnergyBurned,
+    ).map { it as BasalEnergyBurnedAggregatedRecord }
+
+/**
  * Aggregates [BloodGlucoseRecord]s within the specified time range.
  *
  * @param startTime The start time of the range (inclusive).
@@ -676,6 +753,23 @@ suspend fun HealthManager.aggregateHeight(
     ).mapCatching { it as HeightAggregatedRecord }
 
 /**
+ * Aggregates [HydrationRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a [HydrationAggregatedRecord].
+ */
+suspend fun HealthManager.aggregateHydration(
+    startTime: Instant,
+    endTime: Instant,
+): Result<HydrationAggregatedRecord> =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = Hydration,
+    ).map { it as HydrationAggregatedRecord }
+
+/**
  * Aggregates [LeanBodyMassRecord]s within the specified time range.
  *
  * @param startTime The start time of the range (inclusive).
@@ -691,6 +785,23 @@ suspend fun HealthManager.aggregateLeanBodyMass(
         endTime = endTime,
         type = LeanBodyMass,
     ).mapCatching { it as LeanBodyMassAggregatedRecord }
+
+/**
+ * Aggregates [NutritionRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a [NutritionAggregatedRecord].
+ */
+suspend fun HealthManager.aggregateNutrition(
+    startTime: Instant,
+    endTime: Instant,
+): Result<NutritionAggregatedRecord> =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = Nutrition,
+    ).map { it as NutritionAggregatedRecord }
 
 /**
  * Aggregates [OxygenSaturationRecord]s within the specified time range.
@@ -849,6 +960,26 @@ suspend fun HealthManager.aggregateActiveEnergyBurnedGroupByDuration(
         sliceWidth = sliceWidth,
         type = ActiveEnergyBurned,
     ).map { it.filterIsInstance<ActiveEnergyBurnedAggregatedRecord>() }
+
+/**
+ * Slices [BasalEnergyBurnedRecord]s aggregate data within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @param sliceWidth The width of an individual slice of [startTime, endTime).
+ * @return A [Result] containing a list of [BasalEnergyBurnedAggregatedRecord]s.
+ */
+suspend fun HealthManager.aggregateBasalEnergyBurnedGroupByDuration(
+    startTime: Instant,
+    endTime: Instant,
+    sliceWidth: Duration,
+): Result<List<BasalEnergyBurnedAggregatedRecord>> =
+    aggregateGroupByDuration(
+        startTime = startTime,
+        endTime = endTime,
+        sliceWidth = sliceWidth,
+        type = BasalEnergyBurned,
+    ).map { it.filterIsInstance<BasalEnergyBurnedAggregatedRecord>() }
 
 /**
  * Slices [BloodGlucoseRecord]s aggregate data within the specified time range.
@@ -1031,6 +1162,26 @@ suspend fun HealthManager.aggregateHeightGroupByDuration(
     ).map { it.filterIsInstance<HeightAggregatedRecord>() }
 
 /**
+ * Slices [HydrationRecord]s aggregate data within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @param sliceWidth The width of an individual slice of [startTime, endTime).
+ * @return A [Result] containing a list of [HydrationAggregatedRecord]s.
+ */
+suspend fun HealthManager.aggregateHydrationGroupByDuration(
+    startTime: Instant,
+    endTime: Instant,
+    sliceWidth: Duration,
+): Result<List<HydrationAggregatedRecord>> =
+    aggregateGroupByDuration(
+        startTime = startTime,
+        endTime = endTime,
+        sliceWidth = sliceWidth,
+        type = Hydration,
+    ).map { it.filterIsInstance<HydrationAggregatedRecord>() }
+
+/**
  * Slices [LeanBodyMassRecord]s aggregate data within the specified time range.
  *
  * @param startTime The start time of the range (inclusive).
@@ -1049,6 +1200,26 @@ suspend fun HealthManager.aggregateLeanBodyMassGroupByDuration(
         sliceWidth = sliceWidth,
         type = LeanBodyMass,
     ).map { it.filterIsInstance<LeanBodyMassAggregatedRecord>() }
+
+/**
+ * Slices [NutritionRecord]s aggregate data within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @param sliceWidth The width of an individual slice of [startTime, endTime).
+ * @return A [Result] containing a list of [NutritionAggregatedRecord]s.
+ */
+suspend fun HealthManager.aggregateNutritionGroupByDuration(
+    startTime: Instant,
+    endTime: Instant,
+    sliceWidth: Duration,
+): Result<List<NutritionAggregatedRecord>> =
+    aggregateGroupByDuration(
+        startTime = startTime,
+        endTime = endTime,
+        sliceWidth = sliceWidth,
+        type = Nutrition,
+    ).map { it.filterIsInstance<NutritionAggregatedRecord>() }
 
 /**
  * Slices [OxygenSaturationRecord]s aggregate data within the specified time range.

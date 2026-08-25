@@ -1,6 +1,7 @@
 package com.viktormykhailiv.kmp.health
 
 import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
+import com.viktormykhailiv.kmp.health.records.BasalEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.BloodGlucoseRecord
 import com.viktormykhailiv.kmp.health.records.BloodPressureRecord
 import com.viktormykhailiv.kmp.health.records.BodyFatRecord
@@ -13,11 +14,13 @@ import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseType
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeartRateVariabilityRecord
-import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
+import com.viktormykhailiv.kmp.health.records.HydrationRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
+import com.viktormykhailiv.kmp.health.records.MealType
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
+import com.viktormykhailiv.kmp.health.records.NutritionRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
@@ -33,8 +36,10 @@ import com.viktormykhailiv.kmp.health.records.metadata.Metadata
 import com.viktormykhailiv.kmp.health.region.TemperatureRegionalPreference
 import com.viktormykhailiv.kmp.health.units.BloodGlucose
 import com.viktormykhailiv.kmp.health.units.celsius
+import com.viktormykhailiv.kmp.health.units.grams
 import com.viktormykhailiv.kmp.health.units.kilocalories
 import com.viktormykhailiv.kmp.health.units.kilograms
+import com.viktormykhailiv.kmp.health.units.liters
 import com.viktormykhailiv.kmp.health.units.meters
 import com.viktormykhailiv.kmp.health.units.millimetersOfMercury
 import com.viktormykhailiv.kmp.health.units.percent
@@ -44,6 +49,7 @@ import kotlin.test.assertEquals
 import kotlin.time.Instant
 import kotlin.time.toJavaInstant
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord as HCActiveCaloriesBurnedRecord
+import androidx.health.connect.client.records.BasalMetabolicRateRecord as HCBasalMetabolicRateRecord
 import androidx.health.connect.client.records.BloodGlucoseRecord as HCBloodGlucoseRecord
 import androidx.health.connect.client.records.BloodPressureRecord as HCBloodPressureRecord
 import androidx.health.connect.client.records.BodyFatRecord as HCBodyFatRecord
@@ -53,11 +59,12 @@ import androidx.health.connect.client.records.DistanceRecord as HCDistanceRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord as HCExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord as HCHeartRateRecord
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord as HCHeartRateVariabilityRmssdRecord
-import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestingHeartRateRecord
 import androidx.health.connect.client.records.HeightRecord as HCHeightRecord
+import androidx.health.connect.client.records.HydrationRecord as HCHydrationRecord
 import androidx.health.connect.client.records.LeanBodyMassRecord as HCLeanBodyMassRecord
 import androidx.health.connect.client.records.MenstruationFlowRecord as HCMenstruationFlowRecord
 import androidx.health.connect.client.records.MenstruationPeriodRecord as HCMenstruationPeriodRecord
+import androidx.health.connect.client.records.NutritionRecord as HCNutritionRecord
 import androidx.health.connect.client.records.OvulationTestRecord as HCOvulationTestRecord
 import androidx.health.connect.client.records.OxygenSaturationRecord as HCOxygenSaturationRecord
 import androidx.health.connect.client.records.PowerRecord as HCPowerRecord
@@ -100,6 +107,19 @@ class MappingTest {
             expected = setOf(HCActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL),
             actual = HealthDataType.ActiveEnergyBurned.toAggregateMetrics(),
         )
+    }
+
+    @Test
+    fun basalEnergyBurnedMapping() {
+        val common = BasalEnergyBurnedRecord(
+            startTime = startTime,
+            endTime = startTime + kotlin.time.Duration.parse("24h"),
+            energy = 1500.kilocalories,
+            metadata = metadata,
+        )
+        val hc = common.toHCRecord(tempPreference) as HCBasalMetabolicRateRecord
+        val mappedBack = hc.toHealthRecord(tempPreference) as BasalEnergyBurnedRecord
+        assertEquals(common.energy, mappedBack.energy)
     }
 
     @Test
@@ -273,6 +293,21 @@ class MappingTest {
     }
 
     @Test
+    fun hydrationMapping() {
+        val common = HydrationRecord(
+            startTime = startTime,
+            endTime = endTime,
+            volume = 0.5.liters,
+            metadata = metadata,
+        )
+        val hc = common.toHCRecord(tempPreference) as HCHydrationRecord
+        assertEquals(0.5, hc.volume.inLiters)
+
+        val mappedBack = hc.toHealthRecord(tempPreference) as HydrationRecord
+        assertEquals(common.volume, mappedBack.volume)
+    }
+
+    @Test
     fun leanBodyMassMapping() {
         val common = LeanBodyMassRecord(time = time, mass = 70.kilograms, metadata = metadata)
         val hc = common.toHCRecord(tempPreference) as HCLeanBodyMassRecord
@@ -312,6 +347,30 @@ class MappingTest {
         val mappedBack = hc.toHealthRecord(tempPreference) as MenstruationPeriodRecord
         assertEquals(common.startTime, mappedBack.startTime)
         assertEquals(common.endTime, mappedBack.endTime)
+    }
+
+    @Test
+    fun nutritionMapping() {
+        val common = NutritionRecord(
+            startTime = startTime,
+            endTime = endTime,
+            mealType = MealType.Breakfast,
+            name = "Oatmeal",
+            energy = 300.kilocalories,
+            totalCarbohydrate = 50.grams,
+            protein = 10.grams,
+            totalFat = 5.grams,
+            metadata = metadata,
+        )
+        val hc = common.toHCRecord(tempPreference) as HCNutritionRecord
+        assertEquals("Oatmeal", hc.name)
+        assertEquals(300.0, hc.energy?.inKilocalories)
+
+        val mappedBack = hc.toHealthRecord(tempPreference) as NutritionRecord
+        assertEquals(common.energy?.inKilocalories, mappedBack.energy?.inKilocalories)
+        assertEquals(common.totalCarbohydrate?.inGrams, mappedBack.totalCarbohydrate?.inGrams)
+        assertEquals(common.protein?.inGrams, mappedBack.protein?.inGrams)
+        assertEquals(common.totalFat?.inGrams, mappedBack.totalFat?.inGrams)
     }
 
     @Test
@@ -422,20 +481,6 @@ class MappingTest {
 
         val mappedBack = hc.toHealthRecord(tempPreference) as StepsRecord
         assertEquals(common.count, mappedBack.count)
-    }
-
-    @Test
-    fun restingHeartRateMapping() {
-        val common = RestingHeartRateRecord(
-            time = time,
-            beatsPerMinute = 55,
-            metadata = metadata
-        )
-        val hc = common.toHCRecord(tempPreference) as HCRestingHeartRateRecord
-        assertEquals(55L, hc.beatsPerMinute)
-
-        val mappedBack = hc.toHealthRecord(tempPreference) as RestingHeartRateRecord
-        assertEquals(common.beatsPerMinute, mappedBack.beatsPerMinute)
     }
 
     @Test

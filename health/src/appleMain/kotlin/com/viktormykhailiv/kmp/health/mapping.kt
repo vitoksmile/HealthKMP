@@ -2,30 +2,31 @@
 
 package com.viktormykhailiv.kmp.health
 
+import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
+import com.viktormykhailiv.kmp.health.records.BasalEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.BloodGlucoseRecord
 import com.viktormykhailiv.kmp.health.records.BloodPressureRecord
 import com.viktormykhailiv.kmp.health.records.BodyFatRecord
 import com.viktormykhailiv.kmp.health.records.BodyTemperatureRecord
 import com.viktormykhailiv.kmp.health.records.CyclingPedalingCadenceRecord
 import com.viktormykhailiv.kmp.health.records.DistanceRecord
-import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseLap
 import com.viktormykhailiv.kmp.health.records.ExerciseRoute
 import com.viktormykhailiv.kmp.health.records.ExerciseSegment
 import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseType
-import com.viktormykhailiv.kmp.health.units.Energy
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeartRateVariabilityRecord
-import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
+import com.viktormykhailiv.kmp.health.records.HydrationRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
-import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
-import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
-import com.viktormykhailiv.kmp.health.records.RespiratoryRateRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
+import com.viktormykhailiv.kmp.health.records.NutritionRecord
+import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
+import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
+import com.viktormykhailiv.kmp.health.records.RespiratoryRateRecord
 import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
@@ -37,12 +38,15 @@ import com.viktormykhailiv.kmp.health.records.metadata.Device
 import com.viktormykhailiv.kmp.health.records.metadata.DeviceType
 import com.viktormykhailiv.kmp.health.records.metadata.Metadata
 import com.viktormykhailiv.kmp.health.region.TemperatureRegionalPreference
-import com.viktormykhailiv.kmp.health.units.Length
 import com.viktormykhailiv.kmp.health.units.BloodGlucose as BloodGlucoseUnit
+import com.viktormykhailiv.kmp.health.units.Energy
+import com.viktormykhailiv.kmp.health.units.Length
 import com.viktormykhailiv.kmp.health.units.Mass
 import com.viktormykhailiv.kmp.health.units.Percentage
 import com.viktormykhailiv.kmp.health.units.Pressure
 import com.viktormykhailiv.kmp.health.units.Temperature
+import com.viktormykhailiv.kmp.health.units.Volume
+import com.viktormykhailiv.kmp.health.units.liters
 import com.viktormykhailiv.kmp.health.units.percent
 import com.viktormykhailiv.kmp.health.units.watts
 import kotlinx.cinterop.ExperimentalForeignApi
@@ -91,6 +95,7 @@ import platform.HealthKit.HKQuantity
 import platform.HealthKit.HKQuantitySample
 import platform.HealthKit.HKQuantityType
 import platform.HealthKit.HKQuantityTypeIdentifierActiveEnergyBurned
+import platform.HealthKit.HKQuantityTypeIdentifierBasalEnergyBurned
 import platform.HealthKit.HKQuantityTypeIdentifierBloodGlucose
 import platform.HealthKit.HKQuantityTypeIdentifierBloodPressureDiastolic
 import platform.HealthKit.HKQuantityTypeIdentifierBloodPressureSystolic
@@ -99,6 +104,15 @@ import platform.HealthKit.HKQuantityTypeIdentifierBodyMass
 import platform.HealthKit.HKQuantityTypeIdentifierBodyTemperature
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingCadence
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingPower
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryCarbohydrates
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryEnergyConsumed
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryFatSaturated
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryFatTotal
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryFiber
+import platform.HealthKit.HKQuantityTypeIdentifierDietarySodium
+import platform.HealthKit.HKQuantityTypeIdentifierDietarySugar
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryWater
+import platform.HealthKit.HKQuantityTypeIdentifierDietaryProtein
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRateVariabilitySDNN
 import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
@@ -167,6 +181,7 @@ import platform.HealthKit.HKWorkoutRoute
 import platform.HealthKit.HKWorkoutRouteQuery
 import platform.HealthKit.countUnit
 import platform.HealthKit.degreeFahrenheitUnit
+import platform.HealthKit.gramUnit
 import platform.HealthKit.kilocalorieUnit
 import platform.HealthKit.literUnit
 import platform.HealthKit.meterUnit
@@ -194,6 +209,16 @@ internal fun HealthRecord.toHKObjects(): List<HKObject>? {
     when (record) {
         is ActiveEnergyBurnedRecord -> {
             quantityTypeIdentifier = HKQuantityTypeIdentifierActiveEnergyBurned
+            quantity = HKQuantity.quantityWithUnit(
+                unit = energyUnit,
+                doubleValue = record.energy.inKilocalories,
+            )
+            startDate = record.startTime.toNSDate()
+            endDate = record.endTime.toNSDate()
+        }
+
+        is BasalEnergyBurnedRecord -> {
+            quantityTypeIdentifier = HKQuantityTypeIdentifierBasalEnergyBurned
             quantity = HKQuantity.quantityWithUnit(
                 unit = energyUnit,
                 doubleValue = record.energy.inKilocalories,
@@ -408,6 +433,16 @@ internal fun HealthRecord.toHKObjects(): List<HKObject>? {
             endDate = record.time.toNSDate()
         }
 
+        is HydrationRecord -> {
+            quantityTypeIdentifier = HKQuantityTypeIdentifierDietaryWater
+            quantity = HKQuantity.quantityWithUnit(
+                unit = volumeUnit,
+                doubleValue = record.volume.inLiters,
+            )
+            startDate = record.startTime.toNSDate()
+            endDate = record.endTime.toNSDate()
+        }
+
         is LeanBodyMassRecord -> {
             quantityTypeIdentifier = HKQuantityTypeIdentifierLeanBodyMass
             quantity = HKQuantity.quantityWithUnit(
@@ -461,6 +496,36 @@ internal fun HealthRecord.toHKObjects(): List<HKObject>? {
                     metadata = metadata,
                 )
             }
+        }
+
+        is NutritionRecord -> {
+            val samples = mutableListOf<HKQuantitySample>()
+            fun addQuantity(identifier: String?, doubleValue: Double?, unit: HKUnit) {
+                if (identifier != null && doubleValue != null) {
+                    val type = HKQuantityType.quantityTypeForIdentifier(identifier) ?: return
+                    val q = HKQuantity.quantityWithUnit(unit = unit, doubleValue = doubleValue)
+                    samples.add(
+                        HKQuantitySample.quantitySampleWithType(
+                            quantityType = type,
+                            quantity = q,
+                            startDate = record.startTime.toNSDate(),
+                            endDate = record.endTime.toNSDate(),
+                            metadata = metadata,
+                        )
+                    )
+                }
+            }
+
+            addQuantity(HKQuantityTypeIdentifierDietaryEnergyConsumed, record.energy?.inKilocalories, energyUnit)
+            addQuantity(HKQuantityTypeIdentifierDietaryCarbohydrates, record.totalCarbohydrate?.inGrams, gramUnit)
+            addQuantity(HKQuantityTypeIdentifierDietaryProtein, record.protein?.inGrams, gramUnit)
+            addQuantity(HKQuantityTypeIdentifierDietaryFatTotal, record.totalFat?.inGrams, gramUnit)
+            addQuantity(HKQuantityTypeIdentifierDietaryFatSaturated, record.saturatedFat?.inGrams, gramUnit)
+            addQuantity(HKQuantityTypeIdentifierDietaryFiber, record.dietaryFiber?.inGrams, gramUnit)
+            addQuantity(HKQuantityTypeIdentifierDietarySugar, record.sugar?.inGrams, gramUnit)
+            addQuantity(HKQuantityTypeIdentifierDietarySodium, record.sodium?.inGrams, gramUnit)
+
+            return samples
         }
 
         is OvulationTestRecord -> {
@@ -764,6 +829,17 @@ internal suspend fun List<HKQuantitySample>.toHealthRecord(
             }
         }
 
+        HKQuantityTypeIdentifierBasalEnergyBurned -> {
+            map { sample ->
+                BasalEnergyBurnedRecord(
+                    startTime = sample.startDate.toKotlinInstant(),
+                    endTime = sample.endDate.toKotlinInstant(),
+                    energy = sample.quantity.energyValue,
+                    metadata = sample.toMetadata(),
+                )
+            }
+        }
+
         HKQuantityTypeIdentifierBloodPressureSystolic,
         HKQuantityTypeIdentifierBloodPressureDiastolic -> {
             val systolicList =
@@ -870,6 +946,46 @@ internal suspend fun List<HKQuantitySample>.toHealthRecord(
                     time = sample.startDate.toKotlinInstant(),
                     height = sample.quantity.heightValue,
                     metadata = sample.toMetadata(),
+                )
+            }
+        }
+
+        HKQuantityTypeIdentifierDietaryWater -> {
+            map { sample ->
+                HydrationRecord(
+                    startTime = sample.startDate.toKotlinInstant(),
+                    endTime = sample.endDate.toKotlinInstant(),
+                    volume = sample.quantity.doubleValueForUnit(volumeUnit).liters,
+                    metadata = sample.toMetadata(),
+                )
+            }
+        }
+
+        HKQuantityTypeIdentifierDietaryEnergyConsumed,
+        HKQuantityTypeIdentifierDietaryCarbohydrates,
+        HKQuantityTypeIdentifierDietaryProtein,
+        HKQuantityTypeIdentifierDietaryFatTotal,
+        HKQuantityTypeIdentifierDietaryFatSaturated,
+        HKQuantityTypeIdentifierDietaryFiber,
+        HKQuantityTypeIdentifierDietarySugar,
+        HKQuantityTypeIdentifierDietarySodium -> {
+            val grouped = groupBy { sample ->
+                sample.startDate.toKotlinInstant() to sample.endDate.toKotlinInstant()
+            }
+            grouped.map { (dates, samples) ->
+                val firstSample = samples.first()
+                NutritionRecord(
+                    startTime = dates.first,
+                    endTime = dates.second,
+                    energy = samples.find { it.quantityType.identifier == HKQuantityTypeIdentifierDietaryEnergyConsumed }?.quantity?.energyValue,
+                    totalCarbohydrate = samples.find { it.quantityType.identifier == HKQuantityTypeIdentifierDietaryCarbohydrates }?.quantity?.massValue,
+                    protein = samples.find { it.quantityType.identifier == HKQuantityTypeIdentifierDietaryProtein }?.quantity?.massValue,
+                    totalFat = samples.find { it.quantityType.identifier == HKQuantityTypeIdentifierDietaryFatTotal }?.quantity?.massValue,
+                    saturatedFat = samples.find { it.quantityType.identifier == HKQuantityTypeIdentifierDietaryFatSaturated }?.quantity?.massValue,
+                    dietaryFiber = samples.find { it.quantityType.identifier == HKQuantityTypeIdentifierDietaryFiber }?.quantity?.massValue,
+                    sugar = samples.find { it.quantityType.identifier == HKQuantityTypeIdentifierDietarySugar }?.quantity?.massValue,
+                    sodium = samples.find { it.quantityType.identifier == HKQuantityTypeIdentifierDietarySodium }?.quantity?.massValue,
+                    metadata = firstSample.toMetadata(),
                 )
             }
         }
@@ -1432,6 +1548,12 @@ internal val HKQuantity?.vo2MaxUnitValue: Double
 
 private val vo2MaxUnit: HKUnit
     get() = HKUnit.unitFromString("mL/kg*min")
+
+private val gramUnit: HKUnit
+    get() = HKUnit.gramUnit()
+
+private val volumeUnit: HKUnit
+    get() = HKUnit.literUnit()
 
 // Sexual activity
 private const val HKMetadataKeySexualActivityProtectionUsed = "HKSexualActivityProtectionUsed"

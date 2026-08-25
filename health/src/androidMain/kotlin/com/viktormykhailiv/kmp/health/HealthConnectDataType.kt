@@ -2,6 +2,7 @@ package com.viktormykhailiv.kmp.health
 
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
+import androidx.health.connect.client.records.BasalMetabolicRateRecord
 import androidx.health.connect.client.records.BloodGlucoseRecord
 import androidx.health.connect.client.records.BloodPressureRecord
 import androidx.health.connect.client.records.BodyFatRecord
@@ -12,9 +13,11 @@ import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
 import androidx.health.connect.client.records.HeightRecord
+import androidx.health.connect.client.records.HydrationRecord as HCHydrationRecord
 import androidx.health.connect.client.records.LeanBodyMassRecord
 import androidx.health.connect.client.records.MenstruationFlowRecord
 import androidx.health.connect.client.records.MenstruationPeriodRecord
+import androidx.health.connect.client.records.NutritionRecord as HCNutritionRecord
 import androidx.health.connect.client.records.OvulationTestRecord
 import androidx.health.connect.client.records.OxygenSaturationRecord as HCOxygenSaturationRecord
 import androidx.health.connect.client.records.PowerRecord
@@ -26,20 +29,23 @@ import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.records.Vo2MaxRecord as HCVo2MaxRecord
 import androidx.health.connect.client.records.WeightRecord
-import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
-import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.ActiveEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BasalEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodPressure
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyFat
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
 import com.viktormykhailiv.kmp.health.HealthDataType.CyclingPedalingCadence
+import com.viktormykhailiv.kmp.health.HealthDataType.Distance
 import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
+import com.viktormykhailiv.kmp.health.HealthDataType.Hydration
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
+import com.viktormykhailiv.kmp.health.HealthDataType.Nutrition
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
@@ -54,6 +60,8 @@ import kotlin.reflect.KClass
 
 internal fun HealthDataType.toRecordType(): KClass<out Record> = when (this) {
     ActiveEnergyBurned -> ActiveCaloriesBurnedRecord::class
+
+    BasalEnergyBurned -> BasalMetabolicRateRecord::class
 
     BloodGlucose -> BloodGlucoseRecord::class
 
@@ -75,11 +83,15 @@ internal fun HealthDataType.toRecordType(): KClass<out Record> = when (this) {
 
     Height -> HeightRecord::class
 
+    Hydration -> HCHydrationRecord::class
+
     LeanBodyMass -> LeanBodyMassRecord::class
 
     MenstruationFlow -> MenstruationFlowRecord::class
 
     MenstruationPeriod -> MenstruationPeriodRecord::class
+
+    Nutrition -> HCNutritionRecord::class
 
     OvulationTest -> OvulationTestRecord::class
 

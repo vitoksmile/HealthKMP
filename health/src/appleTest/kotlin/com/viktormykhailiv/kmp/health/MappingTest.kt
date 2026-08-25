@@ -4,6 +4,7 @@
 package com.viktormykhailiv.kmp.health
 
 import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
+import com.viktormykhailiv.kmp.health.records.BasalEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.BloodGlucoseRecord
 import com.viktormykhailiv.kmp.health.records.BloodPressureRecord
 import com.viktormykhailiv.kmp.health.records.BodyFatRecord
@@ -16,16 +17,18 @@ import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseType
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeartRateVariabilityRecord
-import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
+import com.viktormykhailiv.kmp.health.records.HydrationRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
+import com.viktormykhailiv.kmp.health.records.MealType
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
-import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
+import com.viktormykhailiv.kmp.health.records.NutritionRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
-import com.viktormykhailiv.kmp.health.records.RespiratoryRateRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
+import com.viktormykhailiv.kmp.health.records.RespiratoryRateRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.SleepStageType
@@ -38,8 +41,10 @@ import com.viktormykhailiv.kmp.health.units.BloodGlucose
 import com.viktormykhailiv.kmp.health.units.Mass
 import com.viktormykhailiv.kmp.health.units.Temperature
 import com.viktormykhailiv.kmp.health.units.celsius
+import com.viktormykhailiv.kmp.health.units.grams
 import com.viktormykhailiv.kmp.health.units.kilocalories
 import com.viktormykhailiv.kmp.health.units.kilograms
+import com.viktormykhailiv.kmp.health.units.liters
 import com.viktormykhailiv.kmp.health.units.meters
 import com.viktormykhailiv.kmp.health.units.millimetersOfMercury
 import com.viktormykhailiv.kmp.health.units.percent
@@ -100,7 +105,23 @@ class MappingTest {
         val hk = hkList.first() as HKQuantitySample
         assertEquals(100.0, hk.quantity.doubleValueForUnit(HKUnit.kilocalorieUnit()))
 
-        val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as ActiveEnergyBurnedRecord
+        val mappedBack = (listOf(hk).toHealthRecord(tempPreference) as List<ActiveEnergyBurnedRecord>).first()
+        assertEquals(common.energy, mappedBack.energy)
+    }
+
+    @Test
+    fun basalEnergyBurnedMapping() = runTest {
+        val common = BasalEnergyBurnedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            energy = 1500.kilocalories,
+            metadata = metadata,
+        )
+        val hkList = common.toHKObjects()!!
+        val hk = hkList.first() as HKQuantitySample
+        assertEquals(1500.0, hk.quantity.doubleValueForUnit(HKUnit.kilocalorieUnit()))
+
+        val mappedBack = (listOf(hk).toHealthRecord(tempPreference) as List<BasalEnergyBurnedRecord>).first()
         assertEquals(common.energy, mappedBack.energy)
     }
 
@@ -289,6 +310,22 @@ class MappingTest {
     }
 
     @Test
+    fun hydrationMapping() = runTest {
+        val common = HydrationRecord(
+            startTime = startTime,
+            endTime = endTime,
+            volume = 0.5.liters,
+            metadata = metadata,
+        )
+        val hkList = common.toHKObjects()!!
+        val hk = hkList.first() as HKQuantitySample
+        assertEquals(0.5, hk.quantity.doubleValueForUnit(HKUnit.literUnit()))
+
+        val mappedBack = (listOf(hk).toHealthRecord(tempPreference) as List<HydrationRecord>).first()
+        assertEquals(common.volume, mappedBack.volume)
+    }
+
+    @Test
     fun leanBodyMassMapping() = runTest {
         val common = LeanBodyMassRecord(time = time, mass = 70.kilograms, metadata = metadata)
         val hkList = common.toHKObjects()!!
@@ -328,6 +365,29 @@ class MappingTest {
         val mappedBack = (hkList as List<HKCategorySample>).toHealthRecords().find { it is MenstruationPeriodRecord } as MenstruationPeriodRecord
         assertEquals(common.startTime, mappedBack.startTime)
         assertEquals(common.endTime, mappedBack.endTime)
+    }
+
+    @Test
+    fun nutritionMapping() = runTest {
+        val common = NutritionRecord(
+            startTime = startTime,
+            endTime = endTime,
+            mealType = MealType.Breakfast,
+            name = "Oatmeal",
+            energy = 300.kilocalories,
+            totalCarbohydrate = 50.grams,
+            protein = 10.grams,
+            totalFat = 5.grams,
+            metadata = metadata,
+        )
+        val hkList = common.toHKObjects()!!
+        val samples = hkList.filterIsInstance<HKQuantitySample>()
+
+        val mappedBack = (samples.toHealthRecord(tempPreference) as List<NutritionRecord>).first()
+        assertEquals(common.energy!!.inKilocalories, mappedBack.energy!!.inKilocalories, 0.1)
+        assertEquals(common.totalCarbohydrate!!.inGrams, mappedBack.totalCarbohydrate!!.inGrams, 0.1)
+        assertEquals(common.protein!!.inGrams, mappedBack.protein!!.inGrams, 0.1)
+        assertEquals(common.totalFat!!.inGrams, mappedBack.totalFat!!.inGrams, 0.1)
     }
 
     @Test
@@ -451,29 +511,6 @@ class MappingTest {
     }
 
     @Test
-    fun restingHeartRateMapping() = runTest {
-        val common = RestingHeartRateRecord(
-            time = time,
-            beatsPerMinute = 55,
-            metadata = metadata
-        )
-        val hkList = common.toHKObjects()!!
-        val hk = hkList.first() as HKQuantitySample
-        val heartRateUnit = HKUnit.countUnit().unitDividedByUnit(HKUnit.minuteUnit())
-        assertEquals(55.0, hk.quantity.doubleValueForUnit(heartRateUnit))
-
-        val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as RestingHeartRateRecord
-        assertEquals(common.beatsPerMinute, mappedBack.beatsPerMinute)
-    }
-
-    @Test
-    fun restingHeartRateIsExcludedFromShareTypes() {
-        val shareTypes = listOf(HealthDataType.HeartRate, HealthDataType.RestingHeartRate).toHKShareTypes()
-
-        assertEquals(HealthDataType.HeartRate.toHKSampleType().filterNotNull().toSet(), shareTypes)
-    }
-
-    @Test
     fun vo2MaxMapping() = runTest {
         val common = VO2MaxRecord(
             time = time,
@@ -489,6 +526,13 @@ class MappingTest {
         val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as VO2MaxRecord
         assertEquals(common.vo2Max, mappedBack.vo2Max)
         assertEquals(common.measurementMethod, mappedBack.measurementMethod)
+    }
+
+    @Test
+    fun restingHeartRateIsExcludedFromShareTypes() {
+        val shareTypes = listOf(HealthDataType.HeartRate, HealthDataType.RestingHeartRate).toHKShareTypes()
+
+        assertEquals(HealthDataType.HeartRate.toHKSampleType().filterNotNull().toSet(), shareTypes)
     }
 
     @Test

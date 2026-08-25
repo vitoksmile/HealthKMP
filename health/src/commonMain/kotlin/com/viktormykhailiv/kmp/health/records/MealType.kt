@@ -4,6 +4,8 @@ package com.viktormykhailiv.kmp.health.records
  * Type of meal.
  */
 enum class MealType {
+    Unknown,
+
     /**
      * Use this for the first meal of the day, usually the morning meal.
      */

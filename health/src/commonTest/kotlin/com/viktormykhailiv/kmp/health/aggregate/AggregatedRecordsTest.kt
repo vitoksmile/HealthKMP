@@ -5,6 +5,7 @@ import com.viktormykhailiv.kmp.health.units.BloodGlucose
 import com.viktormykhailiv.kmp.health.units.celsius
 import com.viktormykhailiv.kmp.health.units.kilocalories
 import com.viktormykhailiv.kmp.health.units.kilograms
+import com.viktormykhailiv.kmp.health.units.liters
 import com.viktormykhailiv.kmp.health.units.meters
 import com.viktormykhailiv.kmp.health.units.millimetersOfMercury
 import com.viktormykhailiv.kmp.health.units.percent
@@ -137,6 +138,7 @@ class AggregatedRecordsTest {
             max = 20.0,
         )
         assertEquals(HealthDataType.RespiratoryRate, respiratoryRate.dataType)
+
         val restingHeartRate = RestingHeartRateAggregatedRecord(
             startTime = startTime,
             endTime = endTime,
@@ -168,6 +170,27 @@ class AggregatedRecordsTest {
             max = 50.0,
         )
         assertEquals(HealthDataType.VO2Max, vo2Max.dataType)
+
+        val basalEnergy = BasalEnergyBurnedAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            totalEnergyBurned = 1500.kilocalories,
+        )
+        assertEquals(HealthDataType.BasalEnergyBurned, basalEnergy.dataType)
+
+        val hydration = HydrationAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            totalVolume = 2.0.liters,
+        )
+        assertEquals(HealthDataType.Hydration, hydration.dataType)
+
+        val nutrition = NutritionAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            totalEnergy = 2000.kilocalories,
+        )
+        assertEquals(HealthDataType.Nutrition, nutrition.dataType)
 
         val weight = WeightAggregatedRecord(
             startTime = startTime,

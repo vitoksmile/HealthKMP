@@ -15,6 +15,7 @@ import androidx.health.connect.client.request.AggregateGroupByDurationRequest
 import androidx.health.connect.client.request.AggregateRequest
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
+import com.viktormykhailiv.kmp.health.HealthDataType.BasalEnergyBurned
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyFat
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
@@ -249,6 +250,7 @@ class HealthConnectManager(
         endTime: Instant,
         type: HealthDataType,
     ): HealthAggregatedRecord = when (type) {
+        BasalEnergyBurned -> aggregateBasalEnergyBurned(startTime = startTime, endTime = endTime)
         BloodGlucose -> aggregateBloodGlucose(startTime = startTime, endTime = endTime)
         BodyFat -> aggregateBodyFat(startTime = startTime, endTime = endTime)
         BodyTemperature -> aggregateBodyTemperature(startTime = startTime, endTime = endTime)

@@ -8,9 +8,9 @@ import kotlin.time.Instant
 /**
  * Captures the aggregated user's resting heart rate.
  *
- * @param avg Average resting heart rate
- * @param min Minimum resting heart rate
- * @param max Maximum resting heart rate
+ * @param avg Average resting heart rate in beats per minute.
+ * @param min Minimum resting heart rate in beats per minute.
+ * @param max Maximum resting heart rate in beats per minute.
  */
 data class RestingHeartRateAggregatedRecord(
     val startTime: Instant,

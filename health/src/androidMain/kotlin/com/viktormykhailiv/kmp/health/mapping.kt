@@ -1,13 +1,14 @@
 package com.viktormykhailiv.kmp.health
 
 import android.annotation.SuppressLint
+import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
+import com.viktormykhailiv.kmp.health.records.BasalEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.BloodGlucoseRecord
 import com.viktormykhailiv.kmp.health.records.BloodPressureRecord
 import com.viktormykhailiv.kmp.health.records.BodyFatRecord
 import com.viktormykhailiv.kmp.health.records.BodyTemperatureRecord
 import com.viktormykhailiv.kmp.health.records.CyclingPedalingCadenceRecord
 import com.viktormykhailiv.kmp.health.records.DistanceRecord
-import com.viktormykhailiv.kmp.health.records.ActiveEnergyBurnedRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseLap
 import com.viktormykhailiv.kmp.health.records.ExerciseRoute
 import com.viktormykhailiv.kmp.health.records.ExerciseSegment
@@ -15,12 +16,13 @@ import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseType
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeartRateVariabilityRecord
-import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
+import com.viktormykhailiv.kmp.health.records.HydrationRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.MealType
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
+import com.viktormykhailiv.kmp.health.records.NutritionRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
@@ -43,11 +45,15 @@ import com.viktormykhailiv.kmp.health.units.Mass
 import com.viktormykhailiv.kmp.health.units.Power
 import com.viktormykhailiv.kmp.health.units.Pressure
 import com.viktormykhailiv.kmp.health.units.Temperature
-import com.viktormykhailiv.kmp.health.units.percent
+import com.viktormykhailiv.kmp.health.units.Volume
 import com.viktormykhailiv.kmp.health.units.kilocalories
+import com.viktormykhailiv.kmp.health.units.liters
+import com.viktormykhailiv.kmp.health.units.percent
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.toJavaInstant
 import kotlin.time.toKotlinInstant
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord as HCActiveCaloriesBurnedRecord
+import androidx.health.connect.client.records.BasalMetabolicRateRecord as HCBasalMetabolicRateRecord
 import androidx.health.connect.client.records.BloodGlucoseRecord as HCBloodGlucoseRecord
 import androidx.health.connect.client.records.BloodPressureRecord as HCBloodPressureRecord
 import androidx.health.connect.client.records.BodyFatRecord as HCBodyFatRecord
@@ -62,12 +68,13 @@ import androidx.health.connect.client.records.ExerciseSegment as HCExerciseSegme
 import androidx.health.connect.client.records.ExerciseSessionRecord as HCExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord as HCHeartRateRecord
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord as HCHeartRateVariabilityRmssdRecord
-import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestingHeartRateRecord
 import androidx.health.connect.client.records.HeightRecord as HCHeightRecord
+import androidx.health.connect.client.records.HydrationRecord as HCHydrationRecord
 import androidx.health.connect.client.records.LeanBodyMassRecord as HCLeanBodyMassRecord
 import androidx.health.connect.client.records.MealType as HCMealType
 import androidx.health.connect.client.records.MenstruationPeriodRecord as HCMenstruationPeriodRecord
 import androidx.health.connect.client.records.MenstruationFlowRecord as HCMenstruationFlowRecord
+import androidx.health.connect.client.records.NutritionRecord as HCNutritionRecord
 import androidx.health.connect.client.records.OvulationTestRecord as HCOvulationTestRecord
 import androidx.health.connect.client.records.OxygenSaturationRecord as HCOxygenSaturationRecord
 import androidx.health.connect.client.records.PowerRecord as HCPowerRecord
@@ -89,6 +96,7 @@ import androidx.health.connect.client.units.Percentage as HCPercentage
 import androidx.health.connect.client.units.Power as HCPower
 import androidx.health.connect.client.units.Pressure as HCPressure
 import androidx.health.connect.client.units.Temperature as HCTemperature
+import androidx.health.connect.client.units.Volume as HCVolume
 
 // region Write
 @SuppressLint("RestrictedApi")
@@ -101,6 +109,15 @@ internal fun HealthRecord.toHCRecord(
         startZoneOffset = null,
         endZoneOffset = null,
         energy = HCEnergy.kilocalories(record.energy.inKilocalories),
+        metadata = record.metadata.toHCMetadata(),
+    )
+
+    is BasalEnergyBurnedRecord -> HCBasalMetabolicRateRecord(
+        time = record.startTime.toJavaInstant(),
+        zoneOffset = null,
+        basalMetabolicRate = HCPower.kilocaloriesPerDay(
+            record.energy.inKilocalories * (86400.0 / (record.endTime - record.startTime).inWholeSeconds.coerceAtLeast(1))
+        ),
         metadata = record.metadata.toHCMetadata(),
     )
 
@@ -122,6 +139,7 @@ internal fun HealthRecord.toHCRecord(
             MealType.Lunch -> HCMealType.MEAL_TYPE_LUNCH
             MealType.Dinner -> HCMealType.MEAL_TYPE_DINNER
             MealType.Snack -> HCMealType.MEAL_TYPE_SNACK
+            MealType.Unknown -> HCMealType.MEAL_TYPE_UNKNOWN
             null -> HCMealType.MEAL_TYPE_UNKNOWN
         },
         relationToMeal = when (relationToMeal) {
@@ -381,6 +399,15 @@ internal fun HealthRecord.toHCRecord(
         metadata = record.metadata.toHCMetadata(),
     )
 
+    is HydrationRecord -> HCHydrationRecord(
+        startTime = record.startTime.toJavaInstant(),
+        startZoneOffset = null,
+        endTime = record.endTime.toJavaInstant(),
+        endZoneOffset = null,
+        volume = HCVolume.liters(record.volume.inLiters),
+        metadata = record.metadata.toHCMetadata(),
+    )
+
     is LeanBodyMassRecord -> HCLeanBodyMassRecord(
         time = record.time.toJavaInstant(),
         zoneOffset = null,
@@ -405,6 +432,35 @@ internal fun HealthRecord.toHCRecord(
         endTime = record.endTime.toJavaInstant(),
         startZoneOffset = null,
         endZoneOffset = null,
+        metadata = record.metadata.toHCMetadata(),
+    )
+
+    is NutritionRecord -> HCNutritionRecord(
+        startTime = record.startTime.toJavaInstant(),
+        startZoneOffset = null,
+        endTime = record.endTime.toJavaInstant(),
+        endZoneOffset = null,
+        mealType = when (record.mealType) {
+            MealType.Breakfast -> HCMealType.MEAL_TYPE_BREAKFAST
+            MealType.Lunch -> HCMealType.MEAL_TYPE_LUNCH
+            MealType.Dinner -> HCMealType.MEAL_TYPE_DINNER
+            MealType.Snack -> HCMealType.MEAL_TYPE_SNACK
+            MealType.Unknown -> HCMealType.MEAL_TYPE_UNKNOWN
+        },
+        name = record.name,
+        energy = record.energy?.let { HCEnergy.kilocalories(it.inKilocalories) },
+        energyFromFat = record.energyFromFat?.let { HCEnergy.kilocalories(it.inKilocalories) },
+        totalFat = record.totalFat?.toHCMass(),
+        saturatedFat = record.saturatedFat?.toHCMass(),
+        unsaturatedFat = record.unsaturatedFat?.toHCMass(),
+        monounsaturatedFat = record.monounsaturatedFat?.toHCMass(),
+        polyunsaturatedFat = record.polyunsaturatedFat?.toHCMass(),
+        transFat = record.transFat?.toHCMass(),
+        protein = record.protein?.toHCMass(),
+        totalCarbohydrate = record.totalCarbohydrate?.toHCMass(),
+        dietaryFiber = record.dietaryFiber?.toHCMass(),
+        sugar = record.sugar?.toHCMass(),
+        sodium = record.sodium?.toHCMass(),
         metadata = record.metadata.toHCMetadata(),
     )
 
@@ -549,6 +605,13 @@ internal fun HCRecord.toHealthRecord(
         startTime = record.startTime.toKotlinInstant(),
         endTime = record.endTime.toKotlinInstant(),
         energy = record.energy.toEnergy(),
+        metadata = record.metadata.toMetadata(),
+    )
+
+    is HCBasalMetabolicRateRecord -> BasalEnergyBurnedRecord(
+        startTime = record.time.toKotlinInstant(),
+        endTime = record.time.toKotlinInstant() + 24.hours,
+        energy = Energy.kilocalories(record.basalMetabolicRate.inKilocaloriesPerDay),
         metadata = record.metadata.toMetadata(),
     )
 
@@ -844,6 +907,13 @@ internal fun HCRecord.toHealthRecord(
         metadata = record.metadata.toMetadata(),
     )
 
+    is HCHydrationRecord -> HydrationRecord(
+        startTime = record.startTime.toKotlinInstant(),
+        endTime = record.endTime.toKotlinInstant(),
+        volume = record.volume.inLiters.liters,
+        metadata = record.metadata.toMetadata(),
+    )
+
     is HCLeanBodyMassRecord -> LeanBodyMassRecord(
         time = record.time.toKotlinInstant(),
         mass = record.mass.toMass(),
@@ -864,6 +934,33 @@ internal fun HCRecord.toHealthRecord(
     is HCMenstruationPeriodRecord -> MenstruationPeriodRecord(
         startTime = record.startTime.toKotlinInstant(),
         endTime = record.endTime.toKotlinInstant(),
+        metadata = record.metadata.toMetadata(),
+    )
+
+    is HCNutritionRecord -> NutritionRecord(
+        startTime = record.startTime.toKotlinInstant(),
+        endTime = record.endTime.toKotlinInstant(),
+        mealType = when (record.mealType) {
+            HCMealType.MEAL_TYPE_BREAKFAST -> MealType.Breakfast
+            HCMealType.MEAL_TYPE_LUNCH -> MealType.Lunch
+            HCMealType.MEAL_TYPE_DINNER -> MealType.Dinner
+            HCMealType.MEAL_TYPE_SNACK -> MealType.Snack
+            else -> MealType.Unknown
+        },
+        name = record.name,
+        energy = record.energy?.toEnergy(),
+        energyFromFat = record.energyFromFat?.toEnergy(),
+        totalFat = record.totalFat?.toMass(),
+        saturatedFat = record.saturatedFat?.toMass(),
+        unsaturatedFat = record.unsaturatedFat?.toMass(),
+        monounsaturatedFat = record.monounsaturatedFat?.toMass(),
+        polyunsaturatedFat = record.polyunsaturatedFat?.toMass(),
+        transFat = record.transFat?.toMass(),
+        protein = record.protein?.toMass(),
+        totalCarbohydrate = record.totalCarbohydrate?.toMass(),
+        dietaryFiber = record.dietaryFiber?.toMass(),
+        sugar = record.sugar?.toMass(),
+        sodium = record.sodium?.toMass(),
         metadata = record.metadata.toMetadata(),
     )
 

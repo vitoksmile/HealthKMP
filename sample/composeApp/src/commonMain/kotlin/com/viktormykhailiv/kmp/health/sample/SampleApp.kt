@@ -31,6 +31,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.viktormykhailiv.kmp.health.HealthDataType.ActiveEnergyBurned
+import com.viktormykhailiv.kmp.health.HealthDataType.BasalEnergyBurned
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodPressure
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyFat
@@ -41,9 +42,11 @@ import com.viktormykhailiv.kmp.health.HealthDataType.Exercise
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.HeartRateVariability
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
+import com.viktormykhailiv.kmp.health.HealthDataType.Hydration
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
+import com.viktormykhailiv.kmp.health.HealthDataType.Nutrition
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
@@ -56,6 +59,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.VO2Max
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import com.viktormykhailiv.kmp.health.HealthManagerFactory
 import com.viktormykhailiv.kmp.health.sample.dataType.ActiveEnergyBurnedScreen
+import com.viktormykhailiv.kmp.health.sample.dataType.BasalEnergyBurnedScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.BloodGlucoseScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.BloodPressureScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.BodyFatScreen
@@ -65,11 +69,12 @@ import com.viktormykhailiv.kmp.health.sample.dataType.DistanceScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.ExerciseScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.HeartRateScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.HeartRateVariabilityScreen
-import com.viktormykhailiv.kmp.health.sample.dataType.RestingHeartRateScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.HeightScreen
+import com.viktormykhailiv.kmp.health.sample.dataType.HydrationScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.LeanBodyMassScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.MenstruationFlowScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.MenstruationPeriodScreen
+import com.viktormykhailiv.kmp.health.sample.dataType.NutritionScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.OvulationTestScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.OxygenSaturationScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.PowerScreen
@@ -95,6 +100,7 @@ fun SampleApp() {
     val readTypes = remember {
         listOf(
             ActiveEnergyBurned,
+            BasalEnergyBurned,
             BloodGlucose,
             BloodPressure,
             BodyFat,
@@ -105,9 +111,11 @@ fun SampleApp() {
             HeartRate,
             HeartRateVariability,
             Height,
+            Hydration,
             LeanBodyMass,
             MenstruationFlow,
             MenstruationPeriod,
+            Nutrition,
             OvulationTest,
             OxygenSaturation,
             Power,
@@ -123,6 +131,7 @@ fun SampleApp() {
     val writeTypes = remember {
         listOf(
             ActiveEnergyBurned,
+            BasalEnergyBurned,
             BloodGlucose,
             BloodPressure,
             BodyFat,
@@ -133,9 +142,11 @@ fun SampleApp() {
             HeartRate,
             HeartRateVariability,
             Height,
+            Hydration,
             LeanBodyMass,
             MenstruationFlow,
             MenstruationPeriod,
+            Nutrition,
             OvulationTest,
             OxygenSaturation,
             Power,
@@ -329,6 +340,7 @@ fun SampleApp() {
                                 ) {
                                     mapOf(
                                         "Active energy burned" to NavDestinations.ActiveEnergyBurned,
+                                        "Basal energy burned" to NavDestinations.BasalEnergyBurned,
                                         "Blood glucose" to NavDestinations.BloodGlucose,
                                         "Blood pressure" to NavDestinations.BloodPressure,
                                         "Body fat" to NavDestinations.BodyFat,
@@ -339,9 +351,11 @@ fun SampleApp() {
                                         "Heart rate" to NavDestinations.HeartRate,
                                         "Heart rate variability" to NavDestinations.HeartRateVariability,
                                         "Height" to NavDestinations.Height,
+                                        "Hydration" to NavDestinations.Hydration,
                                         "Lean body mass" to NavDestinations.LeanBodyMass,
                                         "Menstruation flow" to NavDestinations.MenstruationFlow,
                                         "Menstruation period" to NavDestinations.MenstruationPeriod,
+                                        "Nutrition" to NavDestinations.Nutrition,
                                         "Ovulation test" to NavDestinations.OvulationTest,
                                         "Oxygen saturation" to NavDestinations.OxygenSaturation,
                                         "Power" to NavDestinations.Power,
@@ -365,6 +379,7 @@ fun SampleApp() {
                 }
 
                 composable<NavDestinations.ActiveEnergyBurned> { ActiveEnergyBurnedScreen() }
+                composable<NavDestinations.BasalEnergyBurned> { BasalEnergyBurnedScreen() }
                 composable<NavDestinations.BloodGlucose> { BloodGlucoseScreen() }
                 composable<NavDestinations.BloodPressure> { BloodPressureScreen() }
                 composable<NavDestinations.BodyFat> { BodyFatScreen() }
@@ -375,9 +390,11 @@ fun SampleApp() {
                 composable<NavDestinations.HeartRate> { HeartRateScreen() }
                 composable<NavDestinations.HeartRateVariability> { HeartRateVariabilityScreen() }
                 composable<NavDestinations.Height> { HeightScreen() }
+                composable<NavDestinations.Hydration> { HydrationScreen() }
                 composable<NavDestinations.LeanBodyMass> { LeanBodyMassScreen() }
                 composable<NavDestinations.MenstruationFlow> { MenstruationFlowScreen() }
                 composable<NavDestinations.MenstruationPeriod> { MenstruationPeriodScreen() }
+                composable<NavDestinations.Nutrition> { NutritionScreen() }
                 composable<NavDestinations.OvulationTest> { OvulationTestScreen() }
                 composable<NavDestinations.OxygenSaturation> { OxygenSaturationScreen() }
                 composable<NavDestinations.Power> { PowerScreen() }

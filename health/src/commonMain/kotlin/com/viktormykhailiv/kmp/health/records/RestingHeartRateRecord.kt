@@ -9,11 +9,11 @@ import com.viktormykhailiv.kmp.health.requireNotMore
 import kotlin.time.Instant
 
 /**
- * Captures the user's resting heart rate
- * Each record represents a single instantaneous measurement
+ * Captures the user's resting heart rate.
+ * Each record represents a single instantaneous measurement.
  *
- * @param time Time the record happened
- * @param beatsPerMinute Heart beats per minute, range: 1-300
+ * @param time Time the record happened.
+ * @param beatsPerMinute Heart beats per minute. Validation range: 1-300.
  */
 data class RestingHeartRateRecord(
     override val time: Instant,
