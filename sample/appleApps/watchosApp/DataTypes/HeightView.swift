@@ -66,15 +66,13 @@ struct HeightView : View {
         Task {
             isLoading = true
             do {
-                let aggregated = try await health.aggregate(
+                let aggregated = try await health.aggregateHeight(
                     startTime: Calendar.current.date(byAdding: .day, value: -7, to: Date.now)!,
-                    endTime: Date.now,
-                    type: HealthDataTypeHeight()
+                    endTime: Date.now
                 )
-                let aggregatedHeight = aggregated as! HeightAggregatedRecord
-                heightAvg = aggregatedHeight.avg
-                heightMin = aggregatedHeight.min
-                heightMax = aggregatedHeight.max
+                heightAvg = aggregated.avg
+                heightMin = aggregated.min
+                heightMax = aggregated.max
             } catch {
                 readError = error.localizedDescription
             }

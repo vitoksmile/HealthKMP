@@ -12,6 +12,7 @@ enum Destination: Hashable {
     case heartRateVariability
     case height
     case oxygenSaturation
+    case respiratoryRate
     case restingHeartRate
     case steps
     case weight
@@ -28,7 +29,7 @@ struct ContentView: View {
     @State private var isLoading: Bool = true
     @State private var isAvailable: Bool = false
     @State private var isAuthorized: Bool = false
-    @State private var temperaturePreference: HealthKMP.TemperatureRegionalPreference? = nil
+    @State private var temperaturePreference: TemperatureRegionalPreference? = nil
     @State private var error: String? = nil
     
     var body: some View {
@@ -67,6 +68,7 @@ struct ContentView: View {
                             navigateToHeartRateVariability: { navigation.append(Destination.heartRateVariability) },
                             navigateToHeight: { navigation.append(Destination.height) },
                             navigateToOxygenSaturation: { navigation.append(Destination.oxygenSaturation) },
+                            navigateToRespiratoryRate: { navigation.append(Destination.respiratoryRate) },
                             navigateToRestingHeartRate: { navigation.append(Destination.restingHeartRate) },
                             navigateToSleep: {},
                             navigateToSteps: { navigation.append(Destination.steps) },
@@ -98,6 +100,8 @@ struct ContentView: View {
                     HeightView()
                 case .oxygenSaturation:
                     OxygenSaturationView()
+                case .respiratoryRate:
+                    RespiratoryRateView()
                 case .restingHeartRate:
                     RestingHeartRateView()
                 case .steps:

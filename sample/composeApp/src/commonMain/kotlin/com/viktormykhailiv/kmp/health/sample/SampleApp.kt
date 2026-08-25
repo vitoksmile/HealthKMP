@@ -47,6 +47,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RespiratoryRate
 import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
@@ -71,6 +72,7 @@ import com.viktormykhailiv.kmp.health.sample.dataType.MenstruationPeriodScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.OvulationTestScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.OxygenSaturationScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.PowerScreen
+import com.viktormykhailiv.kmp.health.sample.dataType.RespiratoryRateScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.RestingHeartRateScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.SexualActivityScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.SleepScreen
@@ -107,6 +109,7 @@ fun SampleApp() {
             OvulationTest,
             OxygenSaturation,
             Power,
+            RespiratoryRate,
             RestingHeartRate,
             SexualActivity,
             Sleep,
@@ -133,6 +136,7 @@ fun SampleApp() {
             OvulationTest,
             OxygenSaturation,
             Power,
+            RespiratoryRate,
             RestingHeartRate,
             SexualActivity,
             Sleep,
@@ -337,6 +341,7 @@ fun SampleApp() {
                                         "Ovulation test" to NavDestinations.OvulationTest,
                                         "Oxygen saturation" to NavDestinations.OxygenSaturation,
                                         "Power" to NavDestinations.Power,
+                                        "Respiratory rate" to NavDestinations.RespiratoryRate,
                                         "Resting heart rate" to NavDestinations.RestingHeartRate,
                                         "Sexual activity" to NavDestinations.SexualActivity,
                                         "Sleep" to NavDestinations.Sleep,
@@ -371,6 +376,7 @@ fun SampleApp() {
                 composable<NavDestinations.OvulationTest> { OvulationTestScreen() }
                 composable<NavDestinations.OxygenSaturation> { OxygenSaturationScreen() }
                 composable<NavDestinations.Power> { PowerScreen() }
+                composable<NavDestinations.RespiratoryRate> { RespiratoryRateScreen() }
                 composable<NavDestinations.RestingHeartRate> { RestingHeartRateScreen() }
                 composable<NavDestinations.SexualActivity> { SexualActivityScreen() }
                 composable<NavDestinations.Sleep> { SleepScreen() }

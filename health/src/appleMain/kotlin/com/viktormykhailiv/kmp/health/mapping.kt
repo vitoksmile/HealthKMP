@@ -22,6 +22,7 @@ import com.viktormykhailiv.kmp.health.records.HeightRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
+import com.viktormykhailiv.kmp.health.records.RespiratoryRateRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
@@ -102,6 +103,7 @@ import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
 import platform.HealthKit.HKQuantityTypeIdentifierOxygenSaturation
+import platform.HealthKit.HKQuantityTypeIdentifierRespiratoryRate
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
 import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
 import platform.HealthKit.HKUnit
@@ -267,6 +269,16 @@ internal fun HealthRecord.toHKObjects(): List<HKObject>? {
             quantity = HKQuantity.quantityWithUnit(
                 unit = percentUnit,
                 doubleValue = record.percentage.value / 100.0,
+            )
+            startDate = record.time.toNSDate()
+            endDate = record.time.toNSDate()
+        }
+
+        is RespiratoryRateRecord -> {
+            quantityTypeIdentifier = HKQuantityTypeIdentifierRespiratoryRate
+            quantity = HKQuantity.quantityWithUnit(
+                unit = respiratoryRateUnit,
+                doubleValue = record.rate,
             )
             startDate = record.time.toNSDate()
             endDate = record.time.toNSDate()
@@ -863,6 +875,16 @@ internal suspend fun List<HKQuantitySample>.toHealthRecord(
             }
         }
 
+        HKQuantityTypeIdentifierRespiratoryRate -> {
+            map { sample ->
+                RespiratoryRateRecord(
+                    time = sample.startDate.toKotlinInstant(),
+                    rate = sample.quantity.respiratoryRateValue,
+                    metadata = sample.toMetadata(),
+                )
+            }
+        }
+
         HKQuantityTypeIdentifierStepCount -> {
             map { sample ->
                 StepsRecord(
@@ -1034,6 +1056,12 @@ internal val HKQuantity?.heartRateValue: Long
     get() = this?.doubleValueForUnit(heartRateUnit)?.toLong() ?: 0L
 
 private val heartRateUnit: HKUnit
+    get() = HKUnit.countUnit().unitDividedByUnit(HKUnit.minuteUnit())
+
+internal val HKQuantity?.respiratoryRateValue: Double
+    get() = this?.doubleValueForUnit(respiratoryRateUnit) ?: 0.0
+
+private val respiratoryRateUnit: HKUnit
     get() = HKUnit.countUnit().unitDividedByUnit(HKUnit.minuteUnit())
 
 internal val HKQuantity?.heartRateVariabilityValue: Double

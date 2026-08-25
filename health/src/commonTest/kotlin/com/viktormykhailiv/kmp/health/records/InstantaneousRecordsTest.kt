@@ -169,6 +169,19 @@ class InstantaneousRecordsTest {
     }
 
     @Test
+    fun respiratoryRateRecord_validation() {
+        val record = RespiratoryRateRecord(time = time, rate = 16.0, metadata = metadata)
+        assertEquals(16.0, record.rate)
+
+        assertFailsWith<IllegalArgumentException> {
+            RespiratoryRateRecord(time = time, rate = -0.1, metadata = metadata)
+        }
+        assertFailsWith<IllegalArgumentException> {
+            RespiratoryRateRecord(time = time, rate = 300.1, metadata = metadata)
+        }
+    }
+
+    @Test
     fun weightRecord_validation() {
         val record = WeightRecord(time = time, weight = 70.kilograms, metadata = metadata)
         assertEquals(70.kilograms, record.weight)

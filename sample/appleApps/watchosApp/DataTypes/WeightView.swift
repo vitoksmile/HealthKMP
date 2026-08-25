@@ -66,15 +66,13 @@ struct WeightView : View {
         Task {
             isLoading = true
             do {
-                let aggregated = try await health.aggregate(
+                let aggregated = try await health.aggregateWeight(
                     startTime: Calendar.current.date(byAdding: .day, value: -7, to: Date.now)!,
-                    endTime: Date.now,
-                    type: HealthDataTypeWeight()
+                    endTime: Date.now
                 )
-                let aggregatedWeight = aggregated as! WeightAggregatedRecord
-                weightAvg = aggregatedWeight.avg
-                weightMin = aggregatedWeight.min
-                weightMax = aggregatedWeight.max
+                weightAvg = aggregated.avg
+                weightMin = aggregated.min
+                weightMax = aggregated.max
             } catch {
                 readError = error.localizedDescription
             }

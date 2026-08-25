@@ -59,12 +59,11 @@ struct StepsView : View {
         Task {
             isLoading = true
             do {
-                let aggregated = try await health.aggregate(
+                let aggregated = try await health.aggregateSteps(
                     startTime: Calendar.current.date(byAdding: .day, value: -7, to: Date.now)!,
-                    endTime: Date.now,
-                    type: HealthDataTypeSteps()
+                    endTime: Date.now
                 )
-                steps = (aggregated as! StepsAggregatedRecord).count
+                steps = aggregated.count
             } catch {
                 readError = error.localizedDescription
             }

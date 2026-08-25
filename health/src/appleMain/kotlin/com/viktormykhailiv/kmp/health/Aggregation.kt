@@ -20,6 +20,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RespiratoryRate
 import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
@@ -38,6 +39,7 @@ import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.OxygenSaturationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.RespiratoryRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
@@ -64,6 +66,7 @@ import platform.HealthKit.HKQuantityTypeIdentifierHeartRateVariabilitySDNN
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
 import platform.HealthKit.HKQuantityTypeIdentifierOxygenSaturation
+import platform.HealthKit.HKQuantityTypeIdentifierRespiratoryRate
 import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
 import platform.HealthKit.HKStatistics
@@ -128,6 +131,9 @@ internal fun HealthDataType.toHKQuantityType(): List<HKQuantityType?> = when (th
 
     Power ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierCyclingPower))
+
+    RespiratoryRate ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierRespiratoryRate))
 
     RestingHeartRate ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierRestingHeartRate))
@@ -198,6 +204,9 @@ internal fun HealthDataType.toHKStatisticOptions(): HKStatisticsOptions = when (
         discreteStatisticsOptions()
 
     Power ->
+        discreteStatisticsOptions()
+
+    RespiratoryRate ->
         discreteStatisticsOptions()
 
     RestingHeartRate ->
@@ -377,6 +386,16 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
                 avg = record.averageQuantity().wattValue.watts,
                 min = record.minimumQuantity().wattValue.watts,
                 max = record.maximumQuantity().wattValue.watts,
+            )
+        }
+
+        HKQuantityTypeIdentifierRespiratoryRate -> {
+            RespiratoryRateAggregatedRecord(
+                startTime = record.startDate.toKotlinInstant(),
+                endTime = record.endDate.toKotlinInstant(),
+                avg = record.averageQuantity().respiratoryRateValue,
+                min = record.minimumQuantity().respiratoryRateValue,
+                max = record.maximumQuantity().respiratoryRateValue,
             )
         }
 

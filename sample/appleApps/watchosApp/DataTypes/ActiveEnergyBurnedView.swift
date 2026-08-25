@@ -54,12 +54,11 @@ struct ActiveEnergyBurnedView : View {
         Task {
             isLoading = true
             do {
-                let aggregated = try await health.aggregate(
+                let aggregated = try await health.aggregateActiveEnergyBurned(
                     startTime: Calendar.current.date(byAdding: .day, value: -7, to: Date.now)!,
-                    endTime: Date.now,
-                    type: HealthDataTypeActiveEnergyBurned()
+                    endTime: Date.now
                 )
-                energy = (aggregated as! ActiveEnergyBurnedAggregatedRecord).energy.inKilocalories
+                energy = aggregated.energy.inKilocalories
             } catch {
                 readError = error.localizedDescription
             }

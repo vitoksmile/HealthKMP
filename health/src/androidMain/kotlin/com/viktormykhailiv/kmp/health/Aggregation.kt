@@ -9,6 +9,7 @@ import androidx.health.connect.client.records.DistanceRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeightRecord
 import androidx.health.connect.client.records.PowerRecord
+import androidx.health.connect.client.records.RespiratoryRateRecord
 import androidx.health.connect.client.records.RestingHeartRateRecord
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
@@ -31,6 +32,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RespiratoryRate
 import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
@@ -50,6 +52,7 @@ import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.OxygenSaturationAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.RespiratoryRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
@@ -83,6 +86,7 @@ internal val HealthDataType.isCustomAggregate: Boolean
         HeartRateVariability,
         LeanBodyMass,
         OxygenSaturation,
+        RespiratoryRate,
             -> true
 
         else -> false
@@ -154,6 +158,9 @@ internal fun HealthDataType.toAggregateMetrics(): Set<AggregateMetric<Any>> = wh
 
     Power ->
         setOf(PowerRecord.POWER_AVG, PowerRecord.POWER_MIN, PowerRecord.POWER_MAX)
+
+    RespiratoryRate ->
+        throw IllegalArgumentException("Aggregated RespiratoryRate is not supported and must be aggregated manually")
 
     RestingHeartRate ->
         setOf(
@@ -294,6 +301,9 @@ internal fun AggregationResult.toHealthAggregatedRecord(
             max = get(PowerRecord.POWER_MAX)?.toPower() ?: 0.watts,
         )
     }
+
+    is RespiratoryRate ->
+        throw IllegalArgumentException("Aggregated RespiratoryRate is not supported and must be aggregated manually")
 
     is RestingHeartRate -> {
         RestingHeartRateAggregatedRecord(
@@ -453,5 +463,22 @@ internal suspend fun HealthConnectManager.aggregateOxygenSaturation(
             avg = records.map { it.percentage.value }.average().percent,
             min = records.minOfOrNull { it.percentage.value }?.percent ?: 0.percent,
             max = records.maxOfOrNull { it.percentage.value }?.percent ?: 0.percent,
+        )
+    }.getOrThrow()
+
+internal suspend fun HealthConnectManager.aggregateRespiratoryRate(
+    startTime: Instant,
+    endTime: Instant,
+): RespiratoryRateAggregatedRecord =
+    readRespiratoryRate(
+        startTime = startTime,
+        endTime = endTime,
+    ).mapCatching { records ->
+        RespiratoryRateAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            avg = records.map { it.rate }.average(),
+            min = records.minOfOrNull { it.rate } ?: 0.0,
+            max = records.maxOfOrNull { it.rate } ?: 0.0,
         )
     }.getOrThrow()

@@ -78,18 +78,16 @@ struct BloodPressureView : View {
         Task {
             isLoading = true
             do {
-                let aggregated = try await health.aggregate(
+                let aggregated = try await health.aggregateBloodPressure(
                     startTime: Calendar.current.date(byAdding: .day, value: -7, to: Date.now)!,
-                    endTime: Date.now,
-                    type: HealthDataTypeBloodPressure()
+                    endTime: Date.now
                 )
-                let aggregatedBloodPressure = aggregated as! BloodPressureAggregatedRecord
-                systolicAvg = aggregatedBloodPressure.systolic.avg
-                systolicMin = aggregatedBloodPressure.systolic.min
-                systolicMax = aggregatedBloodPressure.systolic.max
-                diastolicAvg = aggregatedBloodPressure.diastolic.avg
-                diastolicMin = aggregatedBloodPressure.diastolic.min
-                diastolicMax = aggregatedBloodPressure.diastolic.max
+                systolicAvg = aggregated.systolic.avg
+                systolicMin = aggregated.systolic.min
+                systolicMax = aggregated.systolic.max
+                diastolicAvg = aggregated.diastolic.avg
+                diastolicMin = aggregated.diastolic.min
+                diastolicMax = aggregated.diastolic.max
             } catch {
                 readError = error.localizedDescription
             }

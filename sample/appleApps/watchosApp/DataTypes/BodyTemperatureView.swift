@@ -66,15 +66,13 @@ struct BodyTemperatureView : View {
         Task {
             isLoading = true
             do {
-                let aggregated = try await health.aggregate(
+                let aggregated = try await health.aggregateBodyTemperature(
                     startTime: Calendar.current.date(byAdding: .day, value: -7, to: Date.now)!,
-                    endTime: Date.now,
-                    type: HealthDataTypeBodyTemperature()
+                    endTime: Date.now
                 )
-                let aggregatedTemperature = aggregated as! BodyTemperatureAggregatedRecord
-                temperatureAvg = aggregatedTemperature.avg
-                temperatureMin = aggregatedTemperature.min
-                temperatureMax = aggregatedTemperature.max
+                temperatureAvg = aggregated.avg
+                temperatureMin = aggregated.min
+                temperatureMax = aggregated.max
             } catch {
                 readError = error.localizedDescription
             }

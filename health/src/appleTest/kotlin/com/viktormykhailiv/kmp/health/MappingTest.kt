@@ -24,6 +24,7 @@ import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
+import com.viktormykhailiv.kmp.health.records.RespiratoryRateRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
@@ -348,6 +349,18 @@ class MappingTest {
 
         val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as OxygenSaturationRecord
         assertEquals(common.percentage, mappedBack.percentage)
+    }
+
+    @Test
+    fun respiratoryRateMapping() = runTest {
+        val common = RespiratoryRateRecord(time = time, rate = 16.0, metadata = metadata)
+        val hkList = common.toHKObjects()!!
+        val hk = hkList.first() as HKQuantitySample
+        val respiratoryRateUnit = HKUnit.countUnit().unitDividedByUnit(HKUnit.minuteUnit())
+        assertEquals(16.0, hk.quantity.doubleValueForUnit(respiratoryRateUnit))
+
+        val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as RespiratoryRateRecord
+        assertEquals(common.rate, mappedBack.rate)
     }
 
     @Test

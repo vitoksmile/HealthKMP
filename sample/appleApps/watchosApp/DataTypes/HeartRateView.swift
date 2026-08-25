@@ -66,15 +66,13 @@ struct HeartRateView : View {
         Task {
             isLoading = true
             do {
-                let aggregated = try await health.aggregate(
+                let aggregated = try await health.aggregateHeartRate(
                     startTime: Calendar.current.date(byAdding: .day, value: -7, to: Date.now)!,
-                    endTime: Date.now,
-                    type: HealthDataTypeHeartRate()
+                    endTime: Date.now
                 )
-                let aggregatedHeartRate = aggregated as! HeartRateAggregatedRecord
-                heartRateAvg = aggregatedHeartRate.avg
-                heartRateMin = aggregatedHeartRate.min
-                heartRateMax = aggregatedHeartRate.max
+                heartRateAvg = aggregated.avg
+                heartRateMin = aggregated.min
+                heartRateMax = aggregated.max
             } catch {
                 readError = error.localizedDescription
             }

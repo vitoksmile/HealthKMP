@@ -60,15 +60,13 @@ struct OxygenSaturationView : View {
         Task {
             isLoading = true
             do {
-                let aggregated = try await health.aggregate(
+                let aggregated = try await health.aggregateOxygenSaturation(
                     startTime: Calendar.current.date(byAdding: .day, value: -7, to: Date.now)!,
-                    endTime: Date.now,
-                    type: HealthDataTypeOxygenSaturation()
+                    endTime: Date.now
                 )
-                let aggregatedOxygenSat = aggregated as! OxygenSaturationAggregatedRecord
-                avg = aggregatedOxygenSat.avg
-                min = aggregatedOxygenSat.min
-                max = aggregatedOxygenSat.max
+                avg = aggregated.avg
+                min = aggregated.min
+                max = aggregated.max
             } catch {
                 readError = error.localizedDescription
             }

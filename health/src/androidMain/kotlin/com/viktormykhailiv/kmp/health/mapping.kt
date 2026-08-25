@@ -24,6 +24,7 @@ import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.OxygenSaturationRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
+import com.viktormykhailiv.kmp.health.records.RespiratoryRateRecord
 import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
@@ -70,6 +71,7 @@ import androidx.health.connect.client.records.OvulationTestRecord as HCOvulation
 import androidx.health.connect.client.records.OxygenSaturationRecord as HCOxygenSaturationRecord
 import androidx.health.connect.client.records.PowerRecord as HCPowerRecord
 import androidx.health.connect.client.records.Record as HCRecord
+import androidx.health.connect.client.records.RespiratoryRateRecord as HCRespiratoryRateRecord
 import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestingHeartRateRecord
 import androidx.health.connect.client.records.SexualActivityRecord as HCSexualActivityRecord
 import androidx.health.connect.client.records.SleepSessionRecord as HCSleepSessionRecord
@@ -421,6 +423,13 @@ internal fun HealthRecord.toHCRecord(
         time = record.time.toJavaInstant(),
         zoneOffset = null,
         percentage = HCPercentage(record.percentage.value),
+        metadata = record.metadata.toHCMetadata(),
+    )
+
+    is RespiratoryRateRecord -> HCRespiratoryRateRecord(
+        time = record.time.toJavaInstant(),
+        zoneOffset = null,
+        rate = record.rate,
         metadata = record.metadata.toHCMetadata(),
     )
 
@@ -856,6 +865,12 @@ internal fun HCRecord.toHealthRecord(
     is HCOxygenSaturationRecord -> OxygenSaturationRecord(
         time = record.time.toKotlinInstant(),
         percentage = record.percentage.value.percent,
+        metadata = record.metadata.toMetadata(),
+    )
+
+    is HCRespiratoryRateRecord -> RespiratoryRateRecord(
+        time = record.time.toKotlinInstant(),
+        rate = record.rate,
         metadata = record.metadata.toMetadata(),
     )
 

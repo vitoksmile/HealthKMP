@@ -54,12 +54,11 @@ struct DistanceView : View {
         Task {
             isLoading = true
             do {
-                let aggregated = try await health.aggregate(
+                let aggregated = try await health.aggregateDistance(
                     startTime: Calendar.current.date(byAdding: .day, value: -7, to: Date.now)!,
-                    endTime: Date.now,
-                    type: HealthDataTypeDistance()
+                    endTime: Date.now
                 )
-                distance = (aggregated as! DistanceAggregatedRecord).distance.inMeters
+                distance = aggregated.distance.inMeters
             } catch {
                 readError = error.localizedDescription
             }

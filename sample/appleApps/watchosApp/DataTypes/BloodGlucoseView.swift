@@ -66,15 +66,13 @@ struct BloodGlucoseView : View {
         Task {
             isLoading = true
             do {
-                let aggregated = try await health.aggregate(
+                let aggregated = try await health.aggregateBloodGlucose(
                     startTime: Calendar.current.date(byAdding: .day, value: -7, to: Date.now)!,
-                    endTime: Date.now,
-                    type: HealthDataTypeBloodGlucose()
+                    endTime: Date.now
                 )
-                let aggregatedBloodGlucose = aggregated as! BloodGlucoseAggregatedRecord
-                bloodGlucoseAvg = aggregatedBloodGlucose.avg
-                bloodGlucoseMin = aggregatedBloodGlucose.min
-                bloodGlucoseMax = aggregatedBloodGlucose.max
+                bloodGlucoseAvg = aggregated.avg
+                bloodGlucoseMin = aggregated.min
+                bloodGlucoseMax = aggregated.max
             } catch {
                 readError = error.localizedDescription
             }

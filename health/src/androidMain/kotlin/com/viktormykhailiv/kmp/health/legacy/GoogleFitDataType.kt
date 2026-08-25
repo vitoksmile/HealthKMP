@@ -21,6 +21,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.OxygenSaturation
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RespiratoryRate
 import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
@@ -81,6 +82,8 @@ internal fun HealthDataType.toDataType(): DataType = when (this) {
     is OxygenSaturation -> throw IllegalArgumentException("OxygenSaturation is not supported")
 
     is Power -> throw IllegalArgumentException("Power is not supported")
+
+    is RespiratoryRate -> throw IllegalArgumentException("RespiratoryRate is not supported")
 
     is RestingHeartRate -> throw IllegalArgumentException("RestingHeartRate is not supported")
 
