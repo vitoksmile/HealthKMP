@@ -45,6 +45,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
@@ -65,6 +66,7 @@ import com.viktormykhailiv.kmp.health.sample.dataType.MenstruationFlowScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.MenstruationPeriodScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.OvulationTestScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.PowerScreen
+import com.viktormykhailiv.kmp.health.sample.dataType.RestingHeartRateScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.SexualActivityScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.SleepScreen
 import com.viktormykhailiv.kmp.health.sample.dataType.StepsScreen
@@ -98,6 +100,7 @@ fun SampleApp() {
             MenstruationPeriod,
             OvulationTest,
             Power,
+            RestingHeartRate,
             SexualActivity,
             Sleep,
             Steps,
@@ -322,6 +325,7 @@ fun SampleApp() {
                                         "Menstruation period" to NavDestinations.MenstruationPeriod,
                                         "Ovulation test" to NavDestinations.OvulationTest,
                                         "Power" to NavDestinations.Power,
+                                        "Resting heart rate" to NavDestinations.RestingHeartRate,
                                         "Sexual activity" to NavDestinations.SexualActivity,
                                         "Sleep" to NavDestinations.Sleep,
                                         "Steps" to NavDestinations.Steps,
@@ -353,6 +357,7 @@ fun SampleApp() {
                 composable<NavDestinations.MenstruationPeriod> { MenstruationPeriodScreen() }
                 composable<NavDestinations.OvulationTest> { OvulationTestScreen() }
                 composable<NavDestinations.Power> { PowerScreen() }
+                composable<NavDestinations.RestingHeartRate> { RestingHeartRateScreen() }
                 composable<NavDestinations.SexualActivity> { SexualActivityScreen() }
                 composable<NavDestinations.Sleep> { SleepScreen() }
                 composable<NavDestinations.Steps> { StepsScreen() }

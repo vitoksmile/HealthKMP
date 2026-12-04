@@ -8,6 +8,7 @@ import androidx.health.connect.client.records.DistanceRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeightRecord
 import androidx.health.connect.client.records.PowerRecord
+import androidx.health.connect.client.records.RestingHeartRateRecord
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
@@ -27,6 +28,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
@@ -42,6 +44,7 @@ import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
@@ -134,6 +137,13 @@ internal fun HealthDataType.toAggregateMetrics(): Set<AggregateMetric<Any>> = wh
 
     Power ->
         setOf(PowerRecord.POWER_AVG, PowerRecord.POWER_MIN, PowerRecord.POWER_MAX)
+
+    RestingHeartRate ->
+        setOf(
+            RestingHeartRateRecord.BPM_AVG,
+            RestingHeartRateRecord.BPM_MIN,
+            RestingHeartRateRecord.BPM_MAX,
+        )
 
     SexualActivity ->
         throw IllegalArgumentException("Aggregated SexualActivity is not supported and must be aggregated manually")
@@ -258,6 +268,16 @@ internal fun AggregationResult.toHealthAggregatedRecord(
             avg = get(PowerRecord.POWER_AVG)?.toPower() ?: 0.watts,
             min = get(PowerRecord.POWER_MIN)?.toPower() ?: 0.watts,
             max = get(PowerRecord.POWER_MAX)?.toPower() ?: 0.watts,
+        )
+    }
+
+    is RestingHeartRate -> {
+        RestingHeartRateAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            avg = get(RestingHeartRateRecord.BPM_AVG) ?: 0L,
+            min = get(RestingHeartRateRecord.BPM_MIN) ?: 0L,
+            max = get(RestingHeartRateRecord.BPM_MAX) ?: 0L,
         )
     }
 

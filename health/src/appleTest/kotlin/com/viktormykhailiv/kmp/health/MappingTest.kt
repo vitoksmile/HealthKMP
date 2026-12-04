@@ -15,6 +15,7 @@ import com.viktormykhailiv.kmp.health.records.ExerciseSegment
 import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseType
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
@@ -383,6 +384,22 @@ class MappingTest {
 
         val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as StepsRecord
         assertEquals(common.count, mappedBack.count)
+    }
+
+    @Test
+    fun restingHeartRateMapping() = runTest {
+        val common = RestingHeartRateRecord(
+            time = time,
+            beatsPerMinute = 55,
+            metadata = metadata
+        )
+        val hkList = common.toHKObjects()!!
+        val hk = hkList.first() as HKQuantitySample
+        val heartRateUnit = HKUnit.countUnit().unitDividedByUnit(HKUnit.minuteUnit())
+        assertEquals(55.0, hk.quantity.doubleValueForUnit(heartRateUnit))
+
+        val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as RestingHeartRateRecord
+        assertEquals(common.beatsPerMinute, mappedBack.beatsPerMinute)
     }
 
     @Test

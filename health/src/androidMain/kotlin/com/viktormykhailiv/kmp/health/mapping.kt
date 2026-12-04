@@ -21,6 +21,7 @@ import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.SleepStageType
@@ -61,6 +62,7 @@ import androidx.health.connect.client.records.MenstruationPeriodRecord as HCMens
 import androidx.health.connect.client.records.MenstruationFlowRecord as HCMenstruationFlowRecord
 import androidx.health.connect.client.records.OvulationTestRecord as HCOvulationTestRecord
 import androidx.health.connect.client.records.PowerRecord as HCPowerRecord
+import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestingHeartRateRecord
 import androidx.health.connect.client.records.Record as HCRecord
 import androidx.health.connect.client.records.SexualActivityRecord as HCSexualActivityRecord
 import androidx.health.connect.client.records.SleepSessionRecord as HCSleepSessionRecord
@@ -468,6 +470,13 @@ internal fun HealthRecord.toHCRecord(
         metadata = record.metadata.toHCMetadata(),
     )
 
+    is RestingHeartRateRecord -> HCRestingHeartRateRecord(
+        time = record.time.toJavaInstant(),
+        zoneOffset = null,
+        beatsPerMinute = record.beatsPerMinute.toLong(),
+        metadata = record.metadata.toHCMetadata(),
+    )
+
     is CyclingPedalingCadenceRecord -> HCPedalingCadenceRecord(
         startTime = record.startTime.toJavaInstant(),
         endTime = record.endTime.toJavaInstant(),
@@ -827,6 +836,12 @@ internal fun HCRecord.toHealthRecord(
                 power = sample.power.toPower(),
             )
         },
+        metadata = record.metadata.toMetadata(),
+    )
+
+    is HCRestingHeartRateRecord -> RestingHeartRateRecord(
+        time = record.time.toKotlinInstant(),
+        beatsPerMinute = record.beatsPerMinute.toInt(),
         metadata = record.metadata.toMetadata(),
     )
 
