@@ -11,6 +11,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.HeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.Height
 import com.viktormykhailiv.kmp.health.HealthDataType.LeanBodyMass
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
@@ -26,6 +27,7 @@ import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.records.BloodGlucoseRecord
@@ -40,6 +42,7 @@ import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.WeightRecord
@@ -215,6 +218,17 @@ suspend fun SwiftHealthManager.readPower(
     ).filterIsInstance<PowerRecord>()
 
 @Throws(Throwable::class)
+suspend fun SwiftHealthManager.readRestingHeartRate(
+    startTime: NSDate,
+    endTime: NSDate,
+): List<RestingHeartRateRecord> =
+    readData(
+        startTime = startTime,
+        endTime = endTime,
+        type = RestingHeartRate,
+    ).filterIsInstance<RestingHeartRateRecord>()
+
+@Throws(Throwable::class)
 suspend fun SwiftHealthManager.readSexualActivity(
     startTime: NSDate,
     endTime: NSDate,
@@ -347,6 +361,17 @@ suspend fun SwiftHealthManager.aggregatePower(
         endTime = endTime,
         type = Power,
     ) as PowerAggregatedRecord
+
+@Throws(Throwable::class)
+suspend fun SwiftHealthManager.aggregateRestingHeartRate(
+    startTime: NSDate,
+    endTime: NSDate,
+): RestingHeartRateAggregatedRecord =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = RestingHeartRate,
+    ) as RestingHeartRateAggregatedRecord
 
 @Throws(Throwable::class)
 suspend fun SwiftHealthManager.aggregateSleep(

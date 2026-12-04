@@ -15,6 +15,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
@@ -113,6 +114,9 @@ internal fun HealthDataType.toHKSampleType(): List<HKSampleType?> = when (this) 
 
     Power ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierCyclingPower))
+
+    RestingHeartRate ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierRestingHeartRate))
 
     SexualActivity ->
         listOf(HKCategoryType.categoryTypeForIdentifier(HKCategoryTypeIdentifierSexualActivity))

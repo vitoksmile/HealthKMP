@@ -356,6 +356,20 @@ class MappingTest {
     }
 
     @Test
+    fun restingHeartRateMapping() {
+        val common = RestingHeartRateRecord(
+            time = time,
+            beatsPerMinute = 55,
+            metadata = metadata
+        )
+        val hc = common.toHCRecord(tempPreference) as HCRestingHeartRateRecord
+        assertEquals(55L, hc.beatsPerMinute)
+
+        val mappedBack = hc.toHealthRecord(tempPreference) as RestingHeartRateRecord
+        assertEquals(common.beatsPerMinute, mappedBack.beatsPerMinute)
+    }
+
+    @Test
     fun weightMapping() {
         val common = WeightRecord(time = time, weight = 80.kilograms, metadata = metadata)
         val hc = common.toHCRecord(tempPreference) as HCWeightRecord

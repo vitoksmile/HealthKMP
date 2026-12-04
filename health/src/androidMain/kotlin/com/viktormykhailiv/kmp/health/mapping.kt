@@ -468,6 +468,13 @@ internal fun HealthRecord.toHCRecord(
         metadata = record.metadata.toHCMetadata(),
     )
 
+    is RestingHeartRateRecord -> HCRestingHeartRateRecord(
+        time = record.time.toJavaInstant(),
+        zoneOffset = null,
+        beatsPerMinute = record.beatsPerMinute.toLong(),
+        metadata = record.metadata.toHCMetadata(),
+    )
+
     is CyclingPedalingCadenceRecord -> HCPedalingCadenceRecord(
         startTime = record.startTime.toJavaInstant(),
         endTime = record.endTime.toJavaInstant(),
@@ -827,6 +834,12 @@ internal fun HCRecord.toHealthRecord(
                 power = sample.power.toPower(),
             )
         },
+        metadata = record.metadata.toMetadata(),
+    )
+
+    is HCRestingHeartRateRecord -> RestingHeartRateRecord(
+        time = record.time.toKotlinInstant(),
+        beatsPerMinute = record.beatsPerMinute.toInt(),
         metadata = record.metadata.toMetadata(),
     )
 

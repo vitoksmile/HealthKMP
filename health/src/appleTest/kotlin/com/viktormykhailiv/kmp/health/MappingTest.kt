@@ -386,6 +386,22 @@ class MappingTest {
     }
 
     @Test
+    fun restingHeartRateMapping() = runTest {
+        val common = RestingHeartRateRecord(
+            time = time,
+            beatsPerMinute = 55,
+            metadata = metadata
+        )
+        val hkList = common.toHKObjects()!!
+        val hk = hkList.first() as HKQuantitySample
+        val heartRateUnit = HKUnit.countUnit().unitDividedByUnit(HKUnit.minuteUnit())
+        assertEquals(55.0, hk.quantity.doubleValueForUnit(heartRateUnit))
+
+        val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as RestingHeartRateRecord
+        assertEquals(common.beatsPerMinute, mappedBack.beatsPerMinute)
+    }
+
+    @Test
     fun weightMapping() = runTest {
         val common = WeightRecord(time = time, weight = 80.kilograms, metadata = metadata)
         val hkList = common.toHKObjects()!!

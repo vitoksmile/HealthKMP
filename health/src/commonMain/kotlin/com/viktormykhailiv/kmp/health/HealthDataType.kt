@@ -66,6 +66,9 @@ sealed interface HealthDataType {
     /** Power measurement (e.g., cycling power). */
     data object Power : HealthDataType
 
+    /** Resting heart rate measurement in beats per minute. */
+    data object RestingHeartRate : HealthDataType
+
     /** Sexual activity record. */
     data object SexualActivity : HealthDataType
 

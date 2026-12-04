@@ -22,6 +22,7 @@ import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.SleepStageType
@@ -93,6 +94,7 @@ import platform.HealthKit.HKQuantityTypeIdentifierBodyTemperature
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingCadence
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingPower
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
+import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
@@ -443,6 +445,23 @@ internal fun HealthRecord.toHKObjects(): List<HKObject>? {
                     metadata = metadata,
                 )
             }.filterNotNull()
+        }
+
+        is RestingHeartRateRecord -> {
+            return listOf(
+                HKQuantitySample.quantitySampleWithType(
+                    quantityType = HKQuantityType.quantityTypeForIdentifier(
+                        HKQuantityTypeIdentifierRestingHeartRate
+                    )!!,
+                    quantity = HKQuantity.quantityWithUnit(
+                        unit = heartRateUnit,
+                        doubleValue = record.beatsPerMinute.toDouble(),
+                    ),
+                    startDate = record.time.toNSDate(),
+                    endDate = record.time.toNSDate(),
+                    metadata = metadata,
+                )
+            )
         }
 
         is SexualActivityRecord -> {
@@ -812,6 +831,16 @@ internal suspend fun List<HKQuantitySample>.toHealthRecord(
                     startTime = sample.startDate.toKotlinInstant(),
                     endTime = sample.endDate.toKotlinInstant(),
                     count = sample.quantity.stepsValue.toInt(),
+                    metadata = sample.toMetadata(),
+                )
+            }
+        }
+
+        HKQuantityTypeIdentifierRestingHeartRate -> {
+            map { sample ->
+                RestingHeartRateRecord(
+                    time = sample.startDate.toKotlinInstant(),
+                    beatsPerMinute = sample.quantity.heartRateValue.toInt(),
                     metadata = sample.toMetadata(),
                 )
             }
