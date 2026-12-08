@@ -42,6 +42,7 @@ import com.viktormykhailiv.kmp.health.units.percent
 import com.viktormykhailiv.kmp.health.units.kilocalories
 import kotlin.time.toJavaInstant
 import kotlin.time.toKotlinInstant
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord as HCActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.BloodGlucoseRecord as HCBloodGlucoseRecord
 import androidx.health.connect.client.records.BloodPressureRecord as HCBloodPressureRecord
 import androidx.health.connect.client.records.BodyFatRecord as HCBodyFatRecord
@@ -67,7 +68,6 @@ import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestin
 import androidx.health.connect.client.records.SexualActivityRecord as HCSexualActivityRecord
 import androidx.health.connect.client.records.SleepSessionRecord as HCSleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord as HCStepsRecord
-import androidx.health.connect.client.records.TotalCaloriesBurnedRecord as HCTotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.WeightRecord as HCWeightRecord
 import androidx.health.connect.client.records.metadata.Metadata as HCMetadata
 import androidx.health.connect.client.records.metadata.Device as HCDevice
@@ -85,7 +85,7 @@ import androidx.health.connect.client.units.Temperature as HCTemperature
 internal fun HealthRecord.toHCRecord(
     temperaturePreference: () -> TemperatureRegionalPreference,
 ): HCRecord? = when (val record = this) {
-    is ActiveEnergyBurnedRecord -> HCTotalCaloriesBurnedRecord(
+    is ActiveEnergyBurnedRecord -> HCActiveCaloriesBurnedRecord(
         startTime = record.startTime.toJavaInstant(),
         endTime = record.endTime.toJavaInstant(),
         startZoneOffset = null,
@@ -499,7 +499,7 @@ internal fun HealthRecord.toHCRecord(
 internal fun HCRecord.toHealthRecord(
     temperaturePreference: () -> TemperatureRegionalPreference,
 ): HealthRecord? = when (val record = this) {
-    is HCTotalCaloriesBurnedRecord -> ActiveEnergyBurnedRecord(
+    is HCActiveCaloriesBurnedRecord -> ActiveEnergyBurnedRecord(
         startTime = record.startTime.toKotlinInstant(),
         endTime = record.endTime.toKotlinInstant(),
         energy = record.energy.toEnergy(),

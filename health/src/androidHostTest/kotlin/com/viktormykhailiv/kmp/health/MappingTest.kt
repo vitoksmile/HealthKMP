@@ -38,6 +38,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Instant
 import kotlin.time.toJavaInstant
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord as HCActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.BloodGlucoseRecord as HCBloodGlucoseRecord
 import androidx.health.connect.client.records.BloodPressureRecord as HCBloodPressureRecord
 import androidx.health.connect.client.records.BodyFatRecord as HCBodyFatRecord
@@ -56,7 +57,6 @@ import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestin
 import androidx.health.connect.client.records.SexualActivityRecord as HCSexualActivityRecord
 import androidx.health.connect.client.records.SleepSessionRecord as HCSleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord as HCStepsRecord
-import androidx.health.connect.client.records.TotalCaloriesBurnedRecord as HCTotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.WeightRecord as HCWeightRecord
 
 class MappingTest {
@@ -76,11 +76,20 @@ class MappingTest {
             energy = 100.kilocalories,
             metadata = metadata
         )
-        val hc = common.toHCRecord(tempPreference) as HCTotalCaloriesBurnedRecord
+        val hc = common.toHCRecord(tempPreference) as HCActiveCaloriesBurnedRecord
         assertEquals(100.0, hc.energy.inKilocalories)
 
         val mappedBack = hc.toHealthRecord(tempPreference) as ActiveEnergyBurnedRecord
         assertEquals(common.energy, mappedBack.energy)
+
+        assertEquals(
+            expected = HCActiveCaloriesBurnedRecord::class,
+            actual = HealthDataType.ActiveEnergyBurned.toRecordType(),
+        )
+        assertEquals(
+            expected = setOf(HCActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL),
+            actual = HealthDataType.ActiveEnergyBurned.toAggregateMetrics(),
+        )
     }
 
     @Test

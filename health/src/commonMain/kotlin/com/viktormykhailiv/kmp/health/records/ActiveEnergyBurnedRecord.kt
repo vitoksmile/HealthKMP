@@ -11,8 +11,8 @@ import com.viktormykhailiv.kmp.health.units.kilocalories
 import kotlin.time.Instant
 
 /**
- * Total energy burned by the user (in kilocalories), including active & basal energy burned (BMR).
- * Each record represents the total kilocalories burned over a time interval.
+ * Active energy burned by the user (in kilocalories).
+ * Each record represents the active kilocalories burned over a time interval.
  */
 data class ActiveEnergyBurnedRecord(
     override val startTime: Instant,

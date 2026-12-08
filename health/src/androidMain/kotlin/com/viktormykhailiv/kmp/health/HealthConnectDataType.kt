@@ -1,6 +1,7 @@
 package com.viktormykhailiv.kmp.health
 
 import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.BloodGlucoseRecord
 import androidx.health.connect.client.records.BloodPressureRecord
 import androidx.health.connect.client.records.BodyFatRecord
@@ -20,7 +21,6 @@ import androidx.health.connect.client.records.RestingHeartRateRecord
 import androidx.health.connect.client.records.SexualActivityRecord
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
-import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.WeightRecord
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
 import com.viktormykhailiv.kmp.health.HealthDataType.Distance
@@ -45,7 +45,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.Weight
 import kotlin.reflect.KClass
 
 internal fun HealthDataType.toRecordType(): KClass<out Record> = when (this) {
-    ActiveEnergyBurned -> TotalCaloriesBurnedRecord::class
+    ActiveEnergyBurned -> ActiveCaloriesBurnedRecord::class
 
     BloodGlucose -> BloodGlucoseRecord::class
 
