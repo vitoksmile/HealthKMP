@@ -120,6 +120,15 @@ class AggregatedRecordsTest {
         )
         assertEquals(HealthDataType.Power, power.dataType)
 
+        val restingHeartRate = RestingHeartRateAggregatedRecord(
+            startTime = startTime,
+            endTime = endTime,
+            avg = 55L,
+            min = 50L,
+            max = 60L,
+        )
+        assertEquals(HealthDataType.RestingHeartRate, restingHeartRate.dataType)
+
         val sleep = SleepAggregatedRecord(
             startTime = startTime,
             endTime = endTime,

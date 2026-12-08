@@ -3,8 +3,10 @@
 package com.viktormykhailiv.kmp.health
 
 import com.viktormykhailiv.kmp.health.HealthDataType.BodyTemperature
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.region.RegionalPreferences
 import com.viktormykhailiv.kmp.health.region.TemperatureRegionalPreference
 import kotlinx.cinterop.UnsafeNumber
@@ -62,7 +64,7 @@ internal class HealthKitManager : HealthManager {
         writeTypes: List<HealthDataType>,
     ): Result<Boolean> = suspendCancellableCoroutine { continuation ->
         healthStore.getRequestStatusForAuthorizationToShareTypes(
-            typesToShare = writeTypes.flatMap { it.toHKSampleType() }.filterNotNull().toSet(),
+            typesToShare = writeTypes.toHKShareTypes(),
             readTypes = readTypes.flatMap { it.toHKSampleType() }.filterNotNull().toSet(),
         ) { status, error ->
             if (continuation.isCancelled) return@getRequestStatusForAuthorizationToShareTypes
@@ -82,7 +84,7 @@ internal class HealthKitManager : HealthManager {
         requestReadHealthDataHistory: Boolean,
     ): Result<Boolean> = suspendCancellableCoroutine { continuation ->
         healthStore.requestAuthorizationToShareTypes(
-            typesToShare = writeTypes.flatMap { it.toHKSampleType() }.filterNotNull().toSet(),
+            typesToShare = writeTypes.toHKShareTypes(),
             readTypes = readTypes.flatMap { it.toHKSampleType() }.filterNotNull().toSet(),
         ) { _, error ->
             if (continuation.isCancelled) return@requestAuthorizationToShareTypes
@@ -167,6 +169,15 @@ internal class HealthKitManager : HealthManager {
     override suspend fun writeData(
         records: List<HealthRecord>,
     ): Result<Unit> {
+        if (records.any { it is RestingHeartRateRecord }) {
+            return Result.failure(
+                UnsupportedOperationException(
+                    "Writing $RestingHeartRate is not supported on Apple platforms, " +
+                        "HealthKit calculates it automatically and exposes it as read-only",
+                ),
+            )
+        }
+
         val data = withContext(Dispatchers.Default) {
             records.associateWith { it.toHKObjects() }
         }

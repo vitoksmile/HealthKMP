@@ -5,7 +5,7 @@ import com.viktormykhailiv.kmp.health.units.Temperature
 /**
  * Represents the preferred unit for temperature in a specific region.
  */
-enum class TemperatureRegionalPreference {
+public enum class TemperatureRegionalPreference {
     /** Celsius. */
     Celsius,
 

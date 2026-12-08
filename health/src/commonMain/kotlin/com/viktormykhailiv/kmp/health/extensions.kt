@@ -17,6 +17,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
@@ -32,6 +33,7 @@ import com.viktormykhailiv.kmp.health.aggregate.CyclingPedalingCadenceAggregated
 import com.viktormykhailiv.kmp.health.aggregate.DistanceAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.ActiveEnergyBurnedAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
@@ -50,6 +52,7 @@ import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
 import com.viktormykhailiv.kmp.health.records.SleepSessionRecord
 import com.viktormykhailiv.kmp.health.records.StepsRecord
@@ -336,6 +339,23 @@ suspend fun HealthManager.readPower(
     ).map { it.filterIsInstance<PowerRecord>() }
 
 /**
+ * Reads [RestingHeartRateRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a list of [RestingHeartRateRecord]s.
+ */
+suspend fun HealthManager.readRestingHeartRate(
+    startTime: Instant,
+    endTime: Instant,
+): Result<List<RestingHeartRateRecord>> =
+    readData(
+        startTime = startTime,
+        endTime = endTime,
+        type = RestingHeartRate,
+    ).map { it.filterIsInstance<RestingHeartRateRecord>() }
+
+/**
  * Reads [SexualActivityRecord]s within the specified time range.
  *
  * @param startTime The start time of the range (inclusive).
@@ -591,6 +611,23 @@ suspend fun HealthManager.aggregatePower(
         endTime = endTime,
         type = Power,
     ).mapCatching { it as PowerAggregatedRecord }
+
+/**
+ * Aggregates [RestingHeartRateRecord]s within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @return A [Result] containing a [RestingHeartRateAggregatedRecord].
+ */
+suspend fun HealthManager.aggregateRestingHeartRate(
+    startTime: Instant,
+    endTime: Instant,
+): Result<RestingHeartRateAggregatedRecord> =
+    aggregate(
+        startTime = startTime,
+        endTime = endTime,
+        type = RestingHeartRate,
+    ).mapCatching { it as RestingHeartRateAggregatedRecord }
 
 /**
  * Aggregates [SleepSessionRecord]s within the specified time range.
@@ -864,6 +901,26 @@ suspend fun HealthManager.aggregatePowerGroupByDuration(
         sliceWidth = sliceWidth,
         type = Power,
     ).map { it.filterIsInstance<PowerAggregatedRecord>() }
+
+/**
+ * Slices [RestingHeartRateRecord]s aggregate data within the specified time range.
+ *
+ * @param startTime The start time of the range (inclusive).
+ * @param endTime The end time of the range (exclusive).
+ * @param sliceWidth The width of an individual slice of [startTime, endTime).
+ * @return A [Result] containing a [RestingHeartRateAggregatedRecord].
+ */
+suspend fun HealthManager.aggregateRestingHeartRateGroupByDuration(
+    startTime: Instant,
+    endTime: Instant,
+    sliceWidth: Duration,
+): Result<List<RestingHeartRateAggregatedRecord>> =
+    aggregateGroupByDuration(
+        startTime = startTime,
+        endTime = endTime,
+        sliceWidth = sliceWidth,
+        type = RestingHeartRate,
+    ).map { it.filterIsInstance<RestingHeartRateAggregatedRecord>() }
 
 /**
  * Slices [SleepSessionRecord]s aggregate data within the specified time range.

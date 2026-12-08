@@ -17,6 +17,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
@@ -32,6 +33,7 @@ import com.viktormykhailiv.kmp.health.aggregate.HeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.HeightAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.LeanBodyMassAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.PowerAggregatedRecord
+import com.viktormykhailiv.kmp.health.aggregate.RestingHeartRateAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.SleepAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.StepsAggregatedRecord
 import com.viktormykhailiv.kmp.health.aggregate.WeightAggregatedRecord
@@ -55,6 +57,7 @@ import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
+import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
 import platform.HealthKit.HKStatistics
 import platform.HealthKit.HKStatisticsOptionCumulativeSum
@@ -112,6 +115,9 @@ internal fun HealthDataType.toHKQuantityType(): List<HKQuantityType?> = when (th
 
     Power ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierCyclingPower))
+
+    RestingHeartRate ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierRestingHeartRate))
 
     SexualActivity ->
         throw IllegalArgumentException("SexualActivity is not supported for aggregation")
@@ -173,6 +179,9 @@ internal fun HealthDataType.toHKStatisticOptions(): HKStatisticsOptions = when (
         throw IllegalArgumentException("OvulationTest is not supported for aggregation")
 
     Power ->
+        discreteStatisticsOptions()
+
+    RestingHeartRate ->
         discreteStatisticsOptions()
 
     SexualActivity ->
@@ -308,6 +317,16 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
                 avg = record.averageQuantity().massValue,
                 min = record.minimumQuantity().massValue,
                 max = record.maximumQuantity().massValue,
+            )
+        }
+
+        HKQuantityTypeIdentifierRestingHeartRate -> {
+            RestingHeartRateAggregatedRecord(
+                startTime = record.startDate.toKotlinInstant(),
+                endTime = record.endDate.toKotlinInstant(),
+                avg = record.averageQuantity().heartRateValue,
+                min = record.minimumQuantity().heartRateValue,
+                max = record.maximumQuantity().heartRateValue,
             )
         }
 

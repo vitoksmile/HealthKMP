@@ -15,6 +15,7 @@ import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationFlow
 import com.viktormykhailiv.kmp.health.HealthDataType.MenstruationPeriod
 import com.viktormykhailiv.kmp.health.HealthDataType.OvulationTest
 import com.viktormykhailiv.kmp.health.HealthDataType.Power
+import com.viktormykhailiv.kmp.health.HealthDataType.RestingHeartRate
 import com.viktormykhailiv.kmp.health.HealthDataType.SexualActivity
 import com.viktormykhailiv.kmp.health.HealthDataType.Sleep
 import com.viktormykhailiv.kmp.health.HealthDataType.Steps
@@ -41,10 +42,21 @@ import platform.HealthKit.HKQuantityTypeIdentifierFlightsClimbed
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
+import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierRunningSpeed
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
 import platform.HealthKit.HKSampleType
 import platform.HealthKit.HKSeriesType
+
+/**
+ * Maps data types to HealthKit types the app may request permission to share (write).
+ * [RestingHeartRate] is excluded, because HealthKit calculates it and it is read-only for apps.
+ */
+internal fun List<HealthDataType>.toHKShareTypes(): Set<HKSampleType> =
+    filterNot { it == RestingHeartRate }
+        .flatMap { it.toHKSampleType() }
+        .filterNotNull()
+        .toSet()
 
 internal fun HealthDataType.toHKSampleType(): List<HKSampleType?> = when (this) {
     ActiveEnergyBurned ->
@@ -113,6 +125,9 @@ internal fun HealthDataType.toHKSampleType(): List<HKSampleType?> = when (this) 
 
     Power ->
         listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierCyclingPower))
+
+    RestingHeartRate ->
+        listOf(HKQuantityType.quantityTypeForIdentifier(HKQuantityTypeIdentifierRestingHeartRate))
 
     SexualActivity ->
         listOf(HKCategoryType.categoryTypeForIdentifier(HKCategoryTypeIdentifierSexualActivity))
