@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "com.viktormykhailiv.kmp.health.sample.app"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.viktormykhailiv.kmp.health"
