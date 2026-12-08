@@ -66,7 +66,12 @@ sealed interface HealthDataType {
     /** Power measurement (e.g., cycling power). */
     data object Power : HealthDataType
 
-    /** Resting heart rate measurement in beats per minute. */
+    /**
+     * Resting heart rate measurement in beats per minute.
+     *
+     * Note: On Apple platforms it is read-only, HealthKit calculates it automatically
+     * and writing it fails with [UnsupportedOperationException].
+     */
     data object RestingHeartRate : HealthDataType
 
     /** Sexual activity record. */

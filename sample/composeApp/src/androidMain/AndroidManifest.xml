@@ -29,6 +29,8 @@
     <uses-permission android:name="android.permission.health.WRITE_OVULATION_TEST" />
     <uses-permission android:name="android.permission.health.READ_POWER" />
     <uses-permission android:name="android.permission.health.WRITE_POWER" />
+    <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.WRITE_RESTING_HEART_RATE" />
     <uses-permission android:name="android.permission.health.READ_SEXUAL_ACTIVITY" />
     <uses-permission android:name="android.permission.health.WRITE_SEXUAL_ACTIVITY" />
     <uses-permission android:name="android.permission.health.READ_SLEEP" />

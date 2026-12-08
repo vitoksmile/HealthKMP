@@ -11,10 +11,6 @@ struct RestingHeartRateView : View {
     @State private var max: Int64 = 0
     @State private var readError: String? = nil
     
-    @State private var isWriting: Bool = false
-    @State private var inputValue: String = Int.random(in: 40..<120).formatted()
-    @State private var writeError: String? = nil
-    
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
@@ -29,29 +25,6 @@ struct RestingHeartRateView : View {
                         Text("- Average \(avg)")
                         Text("- Min \(min)")
                         Text("- Max \(max)")
-                    }
-                }
-                
-                Text("Write resting heart rate")
-                    .font(.caption)
-                TextField("Enter resting heart rate here...", text: $inputValue)
-                    .padding(.horizontal)
-                    .onChange(of: $inputValue) { oldValue, newValue in
-                        let filtered = newValue.filter { $0.isNumber }
-                        if filtered != newValue {
-                            self.inputValue = filtered
-                        }
-                    }
-                if (isWriting) {
-                    ProgressView()
-                } else {
-                    if (writeError != nil) {
-                        Text("Failed to write resting heart rate: \(writeError ?? "")")
-                            .foregroundColor(.red)
-                    }
-                    
-                    Button("Write resting heart rate") {
-                        writeRestingHeartRate()
                     }
                 }
             }
@@ -79,31 +52,6 @@ struct RestingHeartRateView : View {
                 readError = error.localizedDescription
             }
             isLoading = false
-        }
-    }
-    
-    private func writeRestingHeartRate() {
-        let bpm = Int32(inputValue)
-        if (bpm == nil) {
-            writeError = "Can't convert resting heart rate into Int32"
-            return
-        }
-        writeError = nil
-        
-        Task {
-            isWriting = true
-            do {
-                try await health.writeData(records: [RestingHeartRateRecord(
-                    time: Date.now.toKotlinInstant(),
-                    beatsPerMinute: bpm!,
-                    metadata: generateManualEntryMetadata(),
-                )])
-                inputValue = ""
-                loadRestingHeartRate()
-            } catch {
-                writeError = error.localizedDescription
-            }
-            isWriting = false
         }
     }
 }

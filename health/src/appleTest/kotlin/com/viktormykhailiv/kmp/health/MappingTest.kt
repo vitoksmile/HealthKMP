@@ -15,11 +15,11 @@ import com.viktormykhailiv.kmp.health.records.ExerciseSegment
 import com.viktormykhailiv.kmp.health.records.ExerciseSessionRecord
 import com.viktormykhailiv.kmp.health.records.ExerciseType
 import com.viktormykhailiv.kmp.health.records.HeartRateRecord
-import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.HeightRecord
 import com.viktormykhailiv.kmp.health.records.LeanBodyMassRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationFlowRecord
 import com.viktormykhailiv.kmp.health.records.MenstruationPeriodRecord
+import com.viktormykhailiv.kmp.health.records.RestingHeartRateRecord
 import com.viktormykhailiv.kmp.health.records.OvulationTestRecord
 import com.viktormykhailiv.kmp.health.records.PowerRecord
 import com.viktormykhailiv.kmp.health.records.SexualActivityRecord
@@ -400,6 +400,13 @@ class MappingTest {
 
         val mappedBack = (hkList as List<HKQuantitySample>).toHealthRecord(temperaturePreference = tempPreference).first() as RestingHeartRateRecord
         assertEquals(common.beatsPerMinute, mappedBack.beatsPerMinute)
+    }
+
+    @Test
+    fun restingHeartRateIsExcludedFromShareTypes() {
+        val shareTypes = listOf(HealthDataType.HeartRate, HealthDataType.RestingHeartRate).toHKShareTypes()
+
+        assertEquals(HealthDataType.HeartRate.toHKSampleType().filterNotNull().toSet(), shareTypes)
     }
 
     @Test

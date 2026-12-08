@@ -55,9 +55,9 @@ import platform.HealthKit.HKQuantityTypeIdentifierCyclingCadence
 import platform.HealthKit.HKQuantityTypeIdentifierCyclingPower
 import platform.HealthKit.HKQuantityTypeIdentifierDistanceWalkingRunning
 import platform.HealthKit.HKQuantityTypeIdentifierHeartRate
-import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierHeight
 import platform.HealthKit.HKQuantityTypeIdentifierLeanBodyMass
+import platform.HealthKit.HKQuantityTypeIdentifierRestingHeartRate
 import platform.HealthKit.HKQuantityTypeIdentifierStepCount
 import platform.HealthKit.HKStatistics
 import platform.HealthKit.HKStatisticsOptionCumulativeSum
@@ -324,9 +324,9 @@ internal suspend fun List<HKStatistics>.toHealthAggregatedRecord(
             RestingHeartRateAggregatedRecord(
                 startTime = record.startDate.toKotlinInstant(),
                 endTime = record.endDate.toKotlinInstant(),
-                avg = record.averageQuantity().heartRateValue.toLong(),
-                min = record.minimumQuantity().heartRateValue.toLong(),
-                max = record.maximumQuantity().heartRateValue.toLong(),
+                avg = record.averageQuantity().heartRateValue,
+                min = record.minimumQuantity().heartRateValue,
+                max = record.maximumQuantity().heartRateValue,
             )
         }
 

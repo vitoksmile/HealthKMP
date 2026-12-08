@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added **`resting heart rate`** data type
+
 ## [1.7.0](https://github.com/vitoksmile/HealthKMP/releases/tag/1.7.0)
 
 - Added support for Android Health Connect **`PERMISSION_READ_HEALTH_DATA_HISTORY`** permission (`hasReadHealthDataHistoryPermission` & `requestReadHealthDataHistoryPermission`) (#15)

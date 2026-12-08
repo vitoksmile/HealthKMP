@@ -20,7 +20,7 @@ fun RestingHeartRateScreen() {
             listOf(
                 RestingHeartRateRecord(
                     time = Clock.System.now(),
-                    beatsPerMinute = Random.nextInt(40, 120),
+                    beatsPerMinute = Random.nextInt(40, 90),
                     metadata = generateManualEntryMetadata(),
                 ),
             )

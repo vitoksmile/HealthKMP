@@ -62,8 +62,8 @@ import androidx.health.connect.client.records.MenstruationPeriodRecord as HCMens
 import androidx.health.connect.client.records.MenstruationFlowRecord as HCMenstruationFlowRecord
 import androidx.health.connect.client.records.OvulationTestRecord as HCOvulationTestRecord
 import androidx.health.connect.client.records.PowerRecord as HCPowerRecord
-import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestingHeartRateRecord
 import androidx.health.connect.client.records.Record as HCRecord
+import androidx.health.connect.client.records.RestingHeartRateRecord as HCRestingHeartRateRecord
 import androidx.health.connect.client.records.SexualActivityRecord as HCSexualActivityRecord
 import androidx.health.connect.client.records.SleepSessionRecord as HCSleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord as HCStepsRecord

@@ -38,6 +38,7 @@ Note that for Android, the target device **needs** to have [Google Fit](https://
 - Menstruation
 - Ovulation test
 - Power
+- Resting heart rate (read-only on iOS and watchOS)
 - Sexual activity
 - Sleep
 - Steps
