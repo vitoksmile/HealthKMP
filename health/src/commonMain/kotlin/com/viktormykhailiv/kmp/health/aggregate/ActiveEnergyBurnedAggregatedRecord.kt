@@ -7,7 +7,7 @@ import com.viktormykhailiv.kmp.health.units.Energy
 import kotlin.time.Instant
 
 /**
- * Captures the aggregated user's total energy burned.
+ * Captures the aggregated user's active energy burned.
  */
 data class ActiveEnergyBurnedAggregatedRecord(
     val startTime: Instant,

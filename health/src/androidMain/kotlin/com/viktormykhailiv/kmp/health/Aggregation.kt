@@ -2,6 +2,7 @@ package com.viktormykhailiv.kmp.health
 
 import androidx.health.connect.client.aggregate.AggregateMetric
 import androidx.health.connect.client.aggregate.AggregationResult
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.BloodPressureRecord
 import androidx.health.connect.client.records.CyclingPedalingCadenceRecord
 import androidx.health.connect.client.records.DistanceRecord
@@ -10,7 +11,6 @@ import androidx.health.connect.client.records.HeightRecord
 import androidx.health.connect.client.records.PowerRecord
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
-import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.WeightRecord
 import com.viktormykhailiv.kmp.health.HealthDataType.ActiveEnergyBurned
 import com.viktormykhailiv.kmp.health.HealthDataType.BloodGlucose
@@ -72,6 +72,7 @@ internal val HealthDataType.isCustomAggregate: Boolean
         BodyFat,
         BodyTemperature,
         LeanBodyMass -> true
+
         else -> false
     }
 
@@ -81,12 +82,13 @@ internal val HealthDataType.isCustomAggregate: Boolean
  * @throws IllegalArgumentException if `HealthDataType` can't be aggregated.
  */
 internal fun HealthDataType.toAggregateMetrics(): Set<AggregateMetric<Any>> = when (this) {
+    ActiveEnergyBurned ->
+        setOf(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL)
+
     BloodGlucose ->
         throw IllegalArgumentException("Aggregated BloodGlucose is not supported and must be aggregated manually")
 
     Distance -> setOf(DistanceRecord.DISTANCE_TOTAL)
-
-    ActiveEnergyBurned -> setOf(TotalCaloriesBurnedRecord.ENERGY_TOTAL)
 
     BloodPressure ->
         setOf(
@@ -162,7 +164,8 @@ internal fun AggregationResult.toHealthAggregatedRecord(
         ActiveEnergyBurnedAggregatedRecord(
             startTime = startTime,
             endTime = endTime,
-            energy = get(TotalCaloriesBurnedRecord.ENERGY_TOTAL)?.toEnergy() ?: 0.kilocalories,
+            energy = get(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL)?.toEnergy()
+                ?: 0.kilocalories,
         )
     }
 
