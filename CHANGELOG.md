@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## [1.8.0](https://github.com/vitoksmile/HealthKMP/releases/tag/1.8.0)
 
-- Added **`resting heart rate`** data type
+- Added new data types: **`basal energy burned`**, **`heart rate variability`**, **`hydration`**, **`nutrition`**, **`oxygen saturation`**, **`respiratory rate`**, **`resting heart rate`** (#16, read-only on iOS and watchOS), and **`VO2 max`**
+- Added **`Volume`** unit (`liters`, `milliliters`)
+- Fixed **`active energy burned`** mapping on Android Health Connect to use `ActiveCaloriesBurnedRecord` instead of `TotalCaloriesBurnedRecord` (#17)
+- Updated Gradle (`9.6.0`), AGP (`9.5.3`), Kotlin (`2.4.21`), Compose Multiplatform (`1.13.0`), SKIE (`0.10.16`), and dependencies
 
 ## [1.7.0](https://github.com/vitoksmile/HealthKMP/releases/tag/1.7.0)
 
